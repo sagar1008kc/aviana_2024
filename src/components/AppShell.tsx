@@ -182,8 +182,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <footer className="no-print mx-auto max-w-6xl space-y-1 px-4 pb-28 text-sm text-ink-mute lg:pb-10">
-        <p>Avianaa is free, has no ads and no accounts. Learning progress is saved only on this device. <Link className="link" href="/grown-ups/">For grown-ups</Link></p>
-        <p>© {new Date().getFullYear()} Avianaa.com · Aviana Creation. All rights reserved.</p>
+        <p>For learning and fun. Content is general information for practice, not professional advice.</p>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>© {new Date().getFullYear()} Aviana Creation. All rights reserved.</span>
+          <Link className="link" href="/legal/">Terms &amp; Privacy</Link>
+          <Link className="link" href="/grown-ups/">For grown-ups</Link>
+        </p>
       </footer>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ACCOMMODATIONS, ASSESSMENT_RULES, LEVELS, SUBJECTS } from "@/content/catalog";
 import { hasBank } from "@/content/banks";
@@ -25,7 +26,7 @@ function Gate({ onPass }: { onPass: () => void }) {
         </label>
         {wrong && <p className="font-bold text-coral-700" role="alert">Not quite — try again.</p>}
         <button className="btn btn-primary w-full">Continue</button>
-        <p id="gate-note" className="text-xs text-ink-mute">This is a simple check to keep little explorers out of the settings. It is not a password, and there are no accounts on Avianaa.</p>
+        <p id="gate-note" className="text-xs text-ink-mute">This is a simple check to keep little explorers out of the settings. It is not a password.</p>
       </form>
     </div>
   );
@@ -65,7 +66,7 @@ export default function GrownUps() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageTitle eyebrow="Grown-ups" title="Settings & data">Everything here is stored only in this browser. No accounts, no ads, no tracking.</PageTitle>
+      <PageTitle eyebrow="Grown-ups" title="Settings & data">Settings and learning data for this device and browser.</PageTitle>
 
       <Section id="profile" title="Learner">
         <label className="block">
@@ -162,18 +163,17 @@ export default function GrownUps() {
 
       <Section id="privacy" title="Privacy & safety">
         <ul className="list-inside list-disc space-y-1.5 text-ink-soft">
-          <li>No accounts, logins, subscriptions, payments or advertising.</li>
-          <li>No analytics identifiers, behavioral tracking, location or messaging. No public profiles.</li>
-          <li>Challenges, results, certificates, Brain Gym scores and diary entries are stored in this browser&apos;s IndexedDB. Simple display settings use local storage.</li>
-          <li>Diary entries are private on this device and are never sent to any server or AI service.</li>
-          <li>No AI runs while your child learns: questions come from reviewed, versioned banks, and scoring and mastery are calculated by fixed, explainable rules.</li>
-          <li>The only name we ask for is an optional display name for certificates.</li>
-          <li>Superpower Academy saves badge progress only. Safety powers never ask children to type or store personal details; the phone-number practice is never saved. &ldquo;Read to me&rdquo; uses only voices built into the device.</li>
+          <li>Learning progress, certificates, scores, diary entries and settings are currently stored in this browser on this device.</li>
+          <li>Clearing this browser&apos;s data, or using Delete all progress above, removes them. Download a backup first if you want to keep them.</li>
+          <li>The optional name for certificates is the only name the app asks for. Children should not enter personal details such as full names, addresses or phone numbers.</li>
+          <li>Safety lessons never ask children to type or save personal details. &ldquo;Read to me&rdquo; uses voices built into the device.</li>
+          <li>Some pages link to other websites, such as Amazon and YouTube, which have their own terms and privacy policies.</li>
         </ul>
+        <p className="mt-3 text-ink-soft">How the site works may change over time. The <Link className="link" href="/legal/">Terms &amp; Privacy</Link> page explains how information is handled and is updated when anything changes.</p>
       </Section>
 
       <Section id="about" title="About levels, standards & certificates">
-        <p className="text-ink-soft">Levels 1–12 follow American grade-level expectations, informed by the Common Core State Standards (Mathematics) and the Next Generation Science Standards. There is no single curriculum for every state, and Avianaa isn&apos;t officially approved by any school or state. Certificates celebrate learning achievements — they are not transcripts, accredited qualifications or official grade placement.</p>
+        <p className="text-ink-soft">Levels 1–12 are learning practice, informed by widely used education standards. Avianaa is not affiliated with, approved by or endorsed by any school, district, state or government body. Certificates celebrate learning achievements; they are not transcripts, accredited qualifications or official placement.</p>
         <p className="text-ink-soft">A level is completed with at least {Math.round(ASSESSMENT_RULES.passingThreshold * 100)}% overall and at least {Math.round(ASSESSMENT_RULES.topicMinimum * 100)}% in every skill on a formal challenge. Up to {ASSESSMENT_RULES.maxFormalAttemptsPerDay} formal challenges per level per day.</p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[28rem] text-left text-sm">

@@ -13,11 +13,12 @@ test("diary: write, save, read, edit, search", async ({ page }) => {
   await expect(page.getByText("How magnets repel each other")).toBeVisible();
   await expect(page.getByText("I felt happy")).toBeVisible();
 
-  await page.getByRole("link", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Edit" }).click();
   await page.getByRole("button", { name: /more questions/ }).click();
   await page.getByLabel("Something I am thankful for…").fill("Grandpa's garden");
   await page.getByRole("button", { name: "Save my diary" }).click();
   await expect(page.getByText("Grandpa's garden")).toBeVisible();
+  await expect(page).not.toHaveURL(/edit=1/); // the address switches back to the reading page
   await page.reload();
   await expect(page.getByText("Grandpa's garden")).toBeVisible();
 
@@ -74,6 +75,13 @@ test("brain gym: a workout records a result", async ({ page }) => {
   await expect(page.getByText("1 workout today")).toBeVisible();
 });
 
+test("footer links to Terms & Privacy", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Terms & Privacy" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Terms & Privacy" })).toBeVisible();
+  await expect(page.getByText(/not medical, psychological, safety, legal/)).toBeVisible();
+});
+
 test("grown-ups is not in the navigation", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: /Grown-ups/ })).toHaveCount(0);
@@ -103,7 +111,7 @@ test("navigation reaches every main section", async ({ page }, info) => {
   }
 });
 
-for (const path of ["/", "/quest/", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", ...["tic-tac-toe", "memory", "trivia", "emoji", "hangman", "puzzle-master", "word-hint", "spinner", "rock-paper-scissors", "calculator", "survey"].map((g) => `/games/${g}/`)]) {
+for (const path of ["/", "/quest/", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", "/legal/", ...["tic-tac-toe", "memory", "trivia", "emoji", "hangman", "puzzle-master", "word-hint", "spinner", "rock-paper-scissors", "calculator", "survey"].map((g) => `/games/${g}/`)]) {
   test(`accessibility: no serious axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");

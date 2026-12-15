@@ -49,7 +49,7 @@ export default function Survey() {
             <p className="text-ink-soft">{empty(answers[q.id]) ? "No answer" : Array.isArray(answers[q.id]) ? (answers[q.id] as string[]).join(", ") : answers[q.id]}</p>
           </div>
         ))}
-        <p className="text-sm text-ink-mute">Your answers stay in this browser tab. Nothing is sent anywhere.</p>
+        <p className="text-sm text-ink-mute">Your answers stay on this page.</p>
         <button type="button" className="btn btn-primary" onClick={() => { setAnswers({}); setSubmitted(false); }}>Take it again</button>
       </div>
     );
@@ -57,7 +57,7 @@ export default function Survey() {
 
   return (
     <form onSubmit={submit} className="mx-auto max-w-xl space-y-3" noValidate>
-      <p className="text-ink-soft">We&apos;d love to hear from you. Questions with * are required. Answers stay in this browser tab and aren&apos;t sent anywhere.</p>
+      <p className="text-ink-soft">We&apos;d love to hear from you. Questions with * are required. Answers stay on this page.</p>
       {QUESTIONS.map((q) => {
         const bad = missing.includes(q.id) && empty(answers[q.id]);
         return (

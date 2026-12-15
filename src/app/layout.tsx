@@ -4,13 +4,13 @@ import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: { default: "Avianaa — Learn, Play and Grow", template: "%s · Avianaa" },
-  description: "Free, ad-free learning for kids: Quizzy Quest Levels 1–12, Superpower Academy life skills, mini games and Aviana Creation books. Progress stays on your device.",
+  description: "Learning adventures for kids: Quizzy Quest Levels 1–12, Superpower Academy life skills, mini games and Aviana Creation books.",
   applicationName: "Avianaa",
   metadataBase: new URL("https://www.avianaa.com"),
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Avianaa", statusBarStyle: "default" },
-  openGraph: { title: "Avianaa — Learn, Play and Grow", description: "Quizzy Quest, Superpower Academy, mini games and books for kids. Free, with no ads.", siteName: "Avianaa", type: "website", images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Avianaa" }] },
+  openGraph: { title: "Avianaa — Learn, Play and Grow", description: "Quizzy Quest, Superpower Academy, mini games and books for kids.", siteName: "Avianaa", type: "website", images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Avianaa" }] },
   twitter: { card: "summary_large_image", images: ["/brand/og-image.png"] },
 };
 

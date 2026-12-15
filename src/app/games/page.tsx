@@ -4,7 +4,7 @@ import { GAMES } from "@/content/games";
 import { PageTitle } from "@/components/ui";
 import { RateGames, TodayLine } from "./extras";
 
-export const metadata: Metadata = { title: "Games", description: "Free mini games for kids: Tic-Tac-Toe, Memory Match, Trivia, Hangman and more. No ads, no accounts." };
+export const metadata: Metadata = { title: "Games", description: "Mini games for kids: Tic-Tac-Toe, Memory Match, Trivia, Hangman and more." };
 
 export default function GamesPage() {
   const kids = GAMES.filter((g) => !g.grownUps);
@@ -12,7 +12,7 @@ export default function GamesPage() {
   return (
     <div className="space-y-8">
       <PageTitle eyebrow="Avianaa games" title="Ready to play?">
-        <p>Pick a game and dive in. Every game is free, with no ads and no sign-up.</p>
+        <p>Pick a game and dive in. Have fun!</p>
         <TodayLine />
       </PageTitle>
 
