@@ -31,7 +31,7 @@ export function QuestHome() {
           <div className="min-w-0 flex-1">
             <p className="font-display text-base font-semibold tracking-wide text-sun-200 sm:text-lg">QUIZZY QUEST</p>
             <h1 className="mt-1 text-balance text-3xl font-bold leading-tight sm:text-5xl">Discover Your Level. Challenge Your Brain. Level Up!</h1>
-            <p className="mt-3 max-w-xl text-white sm:text-lg">Think you know your grade? Let&apos;s find out! Take the challenge, learn something new and unlock your next level.</p>
+            <p className="mt-3 max-w-xl text-white sm:text-lg">Which level are you? Let&apos;s find out! Take the challenge, learn something new and unlock your next level.</p>
           </div>
           <Quizzy mood="cheer" size={92} className="shrink-0 animate-float sm:hidden" />
           <Quizzy mood="cheer" size={170} className="hidden shrink-0 animate-float sm:block" title="Quizzy cheering you on" />
@@ -107,7 +107,6 @@ export function QuestHome() {
                   </span>
                   <span>
                     <span className="block font-display text-xl font-semibold">Level {l.level}</span>
-                    <span className="block text-sm font-bold text-ink-soft">{l.gradeLabel}</span>
                     <span className="block text-xs font-bold text-ink-mute">{l.questionCount} questions</span>
                     <span className="block text-xs font-bold text-ink-mute">Up to {l.timeLimitMinutes} min</span>
                     <span className={`mt-1 block text-xs font-extrabold ${ready ? "text-grape-600" : "text-ink-mute"}`}>{ready ? "Ready to play →" : "Being built"}</span>

@@ -86,7 +86,7 @@ function Lesson() {
       <header className="card flex flex-col gap-4 bg-grape-50 p-5 sm:flex-row sm:items-center sm:p-6">
         <SubjectIcon subject={subject} size={30} />
         <div className="flex-1">
-          <p className="eyebrow">{subject.shortName} · Grade {skill.grade} · {skill.topic}</p>
+          <p className="eyebrow">{subject.shortName} · Level {skill.grade} · {skill.topic}</p>
           <h1 className="text-3xl font-bold sm:text-4xl">{lesson.title}</h1>
           <p className="mt-1 text-ink-soft">{skill.objective}</p>
         </div>

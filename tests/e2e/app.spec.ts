@@ -2,19 +2,24 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 
-test("diary: create, autosave, edit, search", async ({ page }) => {
+test("diary: write, save, read, edit, search", async ({ page }) => {
   await page.goto("/diary/");
-  await page.getByRole("link", { name: /My Daily Diary/ }).first().click();
+  await page.getByRole("link", { name: /Write today/ }).click();
   await page.getByLabel("Today I learned…").fill("How magnets repel each other");
   await page.getByRole("radio", { name: /Happy/ }).click();
-  await expect(page.getByText("✓ Saved on this device")).toBeVisible();
+  await page.getByRole("button", { name: "Sticker ⭐" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page).toHaveURL(/\/diary\/entry\/\?id=dia_/);
+  await expect(page.getByText("How magnets repel each other")).toBeVisible();
+  await expect(page.getByText("I felt happy")).toBeVisible();
 
-  await page.reload();
-  await expect(page.getByLabel("Today I learned…")).toHaveValue("How magnets repel each other");
-  await page.getByRole("button", { name: /more prompts/ }).click();
+  await page.getByRole("link", { name: "Edit" }).click();
+  await page.getByRole("button", { name: /more questions/ }).click();
   await page.getByLabel("Something I am thankful for…").fill("Grandpa's garden");
-  await expect(page.getByText("✓ Saved on this device")).toBeVisible();
+  await page.getByRole("button", { name: "Save my diary" }).click();
+  await expect(page.getByText("Grandpa's garden")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Grandpa's garden")).toBeVisible();
 
   await page.goto("/diary/");
   await page.getByPlaceholder("Search your entries…").fill("magnets");
@@ -23,6 +28,12 @@ test("diary: create, autosave, edit, search", async ({ page }) => {
   await expect(page.getByText("No entries match")).toBeVisible();
   await page.getByRole("tab", { name: "Calendar" }).click();
   await expect(page.getByRole("link", { name: /1 entry/ })).toBeVisible();
+});
+
+test("diary: Save with nothing written asks for something first", async ({ page }) => {
+  await page.goto("/diary/entry/?new=1&template=daily");
+  await page.getByRole("button", { name: "Save my diary" }).click();
+  await expect(page.getByText(/Write something or pick a mood first/)).toBeVisible();
 });
 
 test("grown-ups: gate, profile, backup export & import, delete", async ({ page }) => {
@@ -63,6 +74,12 @@ test("brain gym: a workout records a result", async ({ page }) => {
   await expect(page.getByText("1 workout today")).toBeVisible();
 });
 
+test("grown-ups is not in the navigation", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: /Grown-ups/ })).toHaveCount(0);
+  await expect(page.getByRole("banner").getByRole("link", { name: /Grown-ups/ })).toHaveCount(0);
+});
+
 test("navigation reaches every main section", async ({ page }, info) => {
   const mobile = info.project.name === "mobile";
   await page.goto("/");
@@ -74,8 +91,8 @@ test("navigation reaches every main section", async ({ page }, info) => {
     ["Games", "Ready to play?", false, false],
     ["Books", "Books for kids and families", false, false],
     ["Brain Gym", "Warm up your brain", true, true],
-    [mobile ? "My Diary" : "My Diary", "Daily life & learning journal", true, true],
-    ["My Progress", "Look how you're growing", true, true],
+    ["My Diary", "Daily life & learning journal", true, true],
+    [mobile ? "Progress" : "My Progress", "Look how you're growing", false, true],
     ["Home", /Ready to learn/, false, false],
   ];
   for (const [name, heading, moreMobile, moreDesktop] of sections) {

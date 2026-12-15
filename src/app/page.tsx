@@ -69,9 +69,9 @@ export default function Home() {
       <section aria-label="Start playing" className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Link href="/quest/" className="card group relative flex items-center gap-3 overflow-hidden bg-grape-600 p-5 text-white">
           <div className="min-w-0 flex-1">
-            <p className="font-display text-sm font-semibold tracking-wide text-sun-200">THE GRADE-UP CHALLENGE</p>
+            <p className="font-display text-sm font-semibold tracking-wide text-sun-200">THE LEVEL-UP CHALLENGE</p>
             <h2 className="mt-1 text-3xl font-bold">Quizzy Quest</h2>
-            <p className="mt-1 text-white">Find your level in 12 levels, Grades 1–12.</p>
+            <p className="mt-1 text-white">12 levels to discover. Find yours and level up!</p>
             <span className="btn btn-sun btn-sm mt-3">Start a quest <Icon name="arrowRight" size={18} /></span>
           </div>
           <Quizzy mood="cheer" size={104} className="shrink-0 transition-transform group-hover:scale-105" />

@@ -16,6 +16,7 @@ const MOBILE: NavItem[] = [
   { href: "/powers/", label: "Powers", icon: "shield" },
   { href: "/games/", label: "Games", icon: "gamepad" },
   { href: "/books/", label: "Books", icon: "book" },
+  { href: "/progress/", label: "Progress", icon: "progress" },
 ];
 /** Top bar on large screens. */
 const DESKTOP: NavItem[] = [
@@ -30,10 +31,12 @@ const MORE_MOBILE: NavItem[] = [
   { href: "/learn/", label: "Learning Lab", icon: "learn" },
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
-  { href: "/progress/", label: "My Progress", icon: "progress" },
-  { href: "/grown-ups/", label: "Grown-ups", icon: "settings" },
 ];
-const MORE_DESKTOP: NavItem[] = MORE_MOBILE.filter((n) => !["/learn/", "/grown-ups/"].includes(n.href));
+const MORE_DESKTOP: NavItem[] = [
+  { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
+  { href: "/diary/", label: "My Diary", icon: "diary" },
+  { href: "/progress/", label: "My Progress", icon: "progress" },
+];
 
 /**
  * Paint-splash highlight for the active navigation item: a light-blue blob
@@ -155,16 +158,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
             <MoreMenu items={MORE_DESKTOP} pathname={pathname} variant="top" />
           </nav>
-          <Link href="/grown-ups/" className="ml-auto flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-ink-soft hover:bg-white lg:ml-0" aria-current={isActive(pathname, "/grown-ups/") ? "page" : undefined}>
-            <Icon name="settings" size={18} /> <span>Grown-ups</span>
-          </Link>
         </div>
       </header>
 
       <main id="main" className="mx-auto max-w-6xl px-4 pb-32 pt-5 lg:pb-16">{children}</main>
 
-      <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-white lg:hidden">
-        <ul className="mx-auto grid max-w-2xl grid-cols-6">
+      <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-sky-200 bg-white lg:hidden">
+        <ul className="mx-auto grid max-w-2xl grid-cols-7">
           {MOBILE.map((n, i) => {
             const active = isActive(pathname, n.href);
             return (
@@ -182,7 +182,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <footer className="no-print mx-auto max-w-6xl space-y-1 px-4 pb-28 text-sm text-ink-mute lg:pb-10">
-        <p>Avianaa is free, has no ads and no accounts. Learning progress is saved only on this device. <Link className="link" href="/grown-ups/#privacy">Privacy</Link></p>
+        <p>Avianaa is free, has no ads and no accounts. Learning progress is saved only on this device. <Link className="link" href="/grown-ups/">For grown-ups</Link></p>
         <p>© {new Date().getFullYear()} Avianaa.com · Aviana Creation. All rights reserved.</p>
       </footer>
     </div>

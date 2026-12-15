@@ -62,7 +62,7 @@ export function isSubjectId(id: string): id is SubjectId {
   return SUBJECTS.some((s) => s.id === id);
 }
 
-const gradeLabel = (g: number) => `Grade ${g}`;
+const gradeLabel = (g: number) => `Level ${g}`;
 
 export const LEVELS: LevelDefinition[] = Array.from({ length: 12 }, (_, i) => {
   const grade = i + 1;
