@@ -28,7 +28,7 @@ export const GAMES: GameInfo[] = [
   { slug: "spinner", title: "Emoji Spinner", blurb: "Spin, stop and try to land on diamonds.", image: "/images/games/spinner.webp", tag: "Luck", color: "bg-amber-100" },
   { slug: "rock-paper-scissors", title: "Rock, Paper, Scissors", blurb: "Pick one and see if you beat the computer.", image: "/images/games/rock-paper-scissors.webp", tag: "Quick play", color: "bg-leaf-100" },
   { slug: "calculator", title: "Calculator", blurb: "A handy calculator for quick sums.", image: "/images/games/calculator.webp", tag: "Tool", color: "bg-slate-100" },
-  { slug: "survey", title: "Coding Survey", blurb: "A short survey about programming, for grown-ups.", image: "/images/games/survey.webp", tag: "Grown-ups", color: "bg-slate-100", grownUps: true },
+  { slug: "survey", title: "Coding Survey", blurb: "A short survey about programming.", image: "/images/games/survey.webp", tag: "Survey", color: "bg-slate-100", grownUps: true },
 ];
 
 export const getGame = (slug: string) => GAMES.find((g) => g.slug === slug);

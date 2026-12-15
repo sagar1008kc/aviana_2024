@@ -82,6 +82,6 @@ export function getLevel(grade: number): LevelDefinition | undefined {
 }
 
 export const ACCOMMODATIONS = {
-  /** Extended-time multipliers a grown-up can enable in the Grown-ups area. */
+  /** Extended-time multipliers that can be turned on in Settings. */
   timeMultipliers: [1, 1.5, 2] as const,
 };

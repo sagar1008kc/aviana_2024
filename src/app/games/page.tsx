@@ -37,7 +37,7 @@ export default function GamesPage() {
       </section>
 
       <section aria-labelledby="grown-h" className="card-flat p-4 sm:p-5">
-        <h2 id="grown-h" className="text-xl font-bold">For grown-ups</h2>
+        <h2 id="grown-h" className="text-xl font-bold">More</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {grownUps.map((g) => (
             <li key={g.slug}>

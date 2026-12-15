@@ -52,7 +52,7 @@ export default function Home() {
       {!noticeSeen && (
         <div className="flex flex-wrap items-start gap-3 rounded-blob border-2 border-sky-600 bg-sky-50 p-4" role="note">
           <Icon name="shield" className="mt-0.5 shrink-0 text-sky-700" />
-          <p className="flex-1 text-sm sm:text-base"><strong>Your progress is saved on this device.</strong> It won&apos;t move to another browser or device by itself. Grown-ups can save a backup in <Link className="link" href="/grown-ups/">Grown-ups</Link>.</p>
+          <p className="flex-1 text-sm sm:text-base"><strong>Your progress is saved on this device.</strong> It won&apos;t move to another browser or device by itself. You can save a backup in <Link className="link" href="/settings/">Settings</Link>.</p>
           <button className="btn btn-ghost btn-sm" onClick={async () => { await setMeta("storageNoticeSeen", true); reload(); }}>Got it</button>
         </div>
       )}
@@ -126,7 +126,7 @@ export default function Home() {
         <section className="card p-5 lg:col-span-2" aria-labelledby="mission-h">
           <div className="mb-3 flex items-baseline justify-between gap-2">
             <h2 id="mission-h" className="text-2xl font-bold">Today&apos;s Mission</h2>
-            <Link href="/grown-ups/#plan" className="inline-flex min-h-11 items-center text-sm font-bold text-ink-mute underline">Change plan</Link>
+            <Link href="/settings/#plan" className="inline-flex min-h-11 items-center text-sm font-bold text-ink-mute underline">Change plan</Link>
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {profile.dailyPlan.filter((p) => p.minutes > 0).map((p) => {

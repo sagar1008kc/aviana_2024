@@ -37,8 +37,8 @@ test("diary: Save with nothing written asks for something first", async ({ page 
   await expect(page.getByText(/Write something or pick a mood first/)).toBeVisible();
 });
 
-test("grown-ups: gate, profile, backup export & import, delete", async ({ page }) => {
-  await page.goto("/grown-ups/");
+test("settings: gate, profile, backup export & import, delete", async ({ page }) => {
+  await page.goto("/settings/");
   await page.getByLabel("What is 7 × 8?").fill("56");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel(/Name shown on certificates/).fill("Aviana");
@@ -82,10 +82,19 @@ test("footer links to Terms & Privacy", async ({ page }) => {
   await expect(page.getByText(/not medical, psychological, safety, legal/)).toBeVisible();
 });
 
-test("grown-ups is not in the navigation", async ({ page }) => {
+test("settings are not in the navigation; phone header has the Daily Challenge", async ({ page }, info) => {
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: /Grown-ups/ })).toHaveCount(0);
-  await expect(page.getByRole("banner").getByRole("link", { name: /Grown-ups/ })).toHaveCount(0);
+  await expect(page.getByRole("banner").getByRole("link", { name: /Grown-ups|Settings/ })).toHaveCount(0);
+  if (info.project.name === "mobile") {
+    await page.getByRole("banner").getByRole("link", { name: "Daily Challenge" }).click();
+    await expect(page).toHaveURL(/\/quest\/play\/\?new=daily/);
+  }
+});
+
+test("old Grown-ups address opens Settings", async ({ page }) => {
+  await page.goto("/grown-ups/");
+  await expect(page).toHaveURL(/\/settings\/$/);
 });
 
 test("navigation reaches every main section", async ({ page }, info) => {
