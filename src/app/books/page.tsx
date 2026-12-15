@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BOOKS, YOUTUBE_URL } from "@/content/books";
 import { Icon } from "@/components/Icon";
 import { PageTitle } from "@/components/ui";
@@ -20,19 +21,20 @@ export default function BooksPage() {
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {BOOKS.map((b) => (
           <li key={b.title} className="card flex flex-col overflow-hidden">
-            <img src={b.image} alt={`Cover of ${b.title}`} width={720} height={900} loading="lazy" className="aspect-[4/5] w-full border-b-2 border-ink bg-paper-deep object-cover" />
+            <div className="relative border-b-2 border-ink bg-sky-50 p-4">
+              <img src={b.image} alt={`Cover of ${b.title}`} width={720} height={1080} loading="lazy" className="mx-auto aspect-[2/3] w-full max-w-64 rounded-lg object-contain drop-shadow-md" />
+              {b.badge && <span className={`absolute left-3 top-3 rounded-full border-2 border-ink px-3 py-1 font-display text-sm font-semibold ${b.link ? "bg-sun-500 text-ink" : "bg-white text-ink"}`}>{b.badge}</span>}
+            </div>
             <div className="flex flex-1 flex-col gap-2 p-4">
               <h2 className="text-2xl font-bold leading-tight">{b.title}</h2>
               <p className="flex-1 text-ink-soft">{b.blurb}</p>
-              <a href={b.link} target="_blank" rel="noopener noreferrer" className="btn btn-sun mt-2">Buy on Amazon <Icon name="arrowRight" size={18} /><span className="sr-only"> (opens in a new tab)</span></a>
+              {b.link
+                ? <a href={b.link} target="_blank" rel="noopener noreferrer" className="btn btn-sun mt-2">Buy on Amazon <Icon name="arrowRight" size={18} /><span className="sr-only"> (opens in a new tab)</span></a>
+                : <p className="mt-2 rounded-2xl border-2 border-dashed border-ink/25 px-4 py-3 text-center font-display text-lg font-semibold text-ink-soft">Coming soon to Amazon</p>}
+              {b.related && <Link href={b.related.href} className="btn btn-ghost btn-sm">{b.related.label} <Icon name="arrowRight" size={18} /></Link>}
             </div>
           </li>
         ))}
-        <li className="flex flex-col items-center justify-center gap-3 rounded-blob border-2 border-dashed border-ink/25 p-8 text-center">
-          <span className="text-5xl" aria-hidden="true">📚</span>
-          <h2 className="text-2xl font-bold">More books coming soon</h2>
-          <p className="text-ink-soft">New stories from Aviana Creation are on the way.</p>
-        </li>
       </ul>
 
       <section className="card flex flex-col items-start gap-3 bg-coral-50 p-5 sm:flex-row sm:items-center" aria-labelledby="yt-h">
