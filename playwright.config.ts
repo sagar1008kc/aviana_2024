@@ -11,7 +11,9 @@ export default defineConfig({
   timeout: 90_000,
   fullyParallel: false,
   workers: 1,
-  reporter: [["list"]],
+  // On CI: retry flaky tests and report failures as GitHub annotations.
+  retries: process.env.CI ? 2 : 0,
+  reporter: process.env.CI ? [["github"], ["list"]] : [["list"]],
   use: {
     baseURL: "http://localhost:4173",
     launchOptions,
