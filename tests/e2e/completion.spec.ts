@@ -41,7 +41,7 @@ async function startChallenge(page: Page) {
 }
 
 test("passing a level awards a printable certificate", async ({ page }) => {
-  await page.goto("/grown-ups/");
+  await page.goto("/settings/");
   await page.getByLabel("What is 7 × 8?").fill("56");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel(/Name shown on certificates/).fill("Aviana");

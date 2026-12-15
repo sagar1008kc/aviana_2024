@@ -34,7 +34,7 @@ export function GamePlayer({ slug }: { slug: string }) {
       <header className="flex items-center gap-4">
         <img src={game.image} alt="" width={72} height={72} className="h-16 w-16 shrink-0 rounded-2xl border-2 border-ink object-cover sm:h-20 sm:w-20" />
         <div className="min-w-0">
-          <p className="eyebrow">{game.grownUps ? "For grown-ups" : `Avianaa games · ${game.tag}`}</p>
+          <p className="eyebrow">{`Avianaa games · ${game.tag}`}</p>
           <h1 className="text-balance text-3xl font-bold sm:text-4xl">{game.title}</h1>
           <p className="text-ink-soft">{game.blurb}</p>
         </div>

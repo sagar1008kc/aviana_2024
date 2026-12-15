@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Brand";
 import { Icon } from "./Icon";
 import { applyPreferences, readPreferences } from "@/lib/preferences";
+import { getProfile } from "@/lib/db";
+import { dailyChallengeTarget } from "@/lib/quest";
 
 interface NavItem { href: string; label: string; icon: string }
 
@@ -60,6 +62,22 @@ function PaintBlob({ seed, className = "" }: { seed: number; className?: string 
       <path d={BLOBS[seed % BLOBS.length]} fill="currentColor" />
       <path d={BLOBS[seed % BLOBS.length]} fill="none" stroke="#3AA8F5" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="10 6 2 6" vectorEffect="non-scaling-stroke" />
     </svg>
+  );
+}
+
+/** Bright "Daily Challenge" button for the phone header: 5 quick questions at the child's usual level. */
+function DailyChallengeButton() {
+  const [href, setHref] = useState("/quest/");
+  useEffect(() => {
+    getProfile().then((p) => {
+      const t = dailyChallengeTarget(p.homeGrade);
+      if (t) setHref(`/quest/play/?new=daily&subject=${t.subject}&grade=${t.grade}`);
+    }, () => {});
+  }, []);
+  return (
+    <Link href={href} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-sun-500 px-3.5 py-1.5 font-display text-base font-semibold text-ink shadow-pop-sm transition active:translate-y-[2px] active:shadow-none lg:hidden">
+      <Icon name="star" size={18} className="animate-twinkle" /> Daily Challenge
+    </Link>
   );
 }
 
@@ -142,7 +160,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
-      <header className="no-print sticky top-0 z-30 border-b-2 border-paper-line bg-paper/90 backdrop-blur">
+      <header className="no-print sticky top-0 z-30 border-b-2 border-sky-200 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
           <Link href="/" aria-label="Avianaa home" className="flex min-h-11 items-center rounded-xl"><Logo /></Link>
           <nav aria-label="Main" className="ml-4 hidden flex-1 items-center gap-0.5 lg:flex">
@@ -158,6 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
             <MoreMenu items={MORE_DESKTOP} pathname={pathname} variant="top" />
           </nav>
+          <DailyChallengeButton />
         </div>
       </header>
 
@@ -186,7 +205,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>© {new Date().getFullYear()} Aviana Creation. All rights reserved.</span>
           <Link className="link" href="/legal/">Terms &amp; Privacy</Link>
-          <Link className="link" href="/grown-ups/">For grown-ups</Link>
+          <Link className="link" href="/settings/">Settings</Link>
         </p>
       </footer>
     </div>
