@@ -1,0 +1,77 @@
+@import "@fontsource-variable/fredoka";
+@import "@fontsource-variable/nunito";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-text-scale: 1;
+  color-scheme: light;
+}
+html[data-text-size="large"] { --app-text-scale: 1.15; }
+html { font-size: calc(100% * var(--app-text-scale)); -webkit-tap-highlight-color: transparent; }
+
+@layer base {
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(131, 88, 240, 0.08) 0 120px, transparent 121px),
+      radial-gradient(circle at 92% 30%, rgba(255, 196, 61, 0.12) 0 90px, transparent 91px);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-4 ring-sky-500 ring-offset-2 ring-offset-paper rounded-lg; }
+  ::selection { @apply bg-sun-200; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 select-none items-center justify-center gap-2 rounded-2xl border-2 border-ink px-5 py-3 font-display text-lg font-semibold leading-none shadow-pop transition-[transform,box-shadow] duration-100 active:translate-y-[3px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0 disabled:active:shadow-pop;
+  }
+  .btn-primary { @apply bg-grape-500 text-white hover:bg-grape-600; }
+  .btn-sun { @apply bg-sun-500 text-ink hover:bg-sun-200; }
+  .btn-mint { @apply bg-mint-500 text-ink hover:bg-mint-200; }
+  .btn-ghost { @apply bg-white text-ink hover:bg-paper-deep; }
+  .btn-danger { @apply bg-coral-500 text-white hover:bg-coral-600; }
+  .btn-sm { @apply min-h-11 rounded-xl px-3 py-2 text-base shadow-pop-sm active:translate-y-[2px]; }
+
+  .card { @apply rounded-blob border-2 border-ink bg-white shadow-pop; }
+  .card-flat { @apply rounded-blob border-2 border-paper-line bg-white; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border-2 border-ink/10 bg-white px-3 py-1 text-sm font-bold; }
+  .eyebrow { @apply font-display text-sm font-semibold uppercase tracking-[0.14em] text-ink-mute; }
+  .field { @apply w-full rounded-2xl border-2 border-ink/20 bg-white px-4 py-3 text-lg text-ink placeholder:text-ink-mute/70 focus:border-grape-500 focus:outline-none focus:ring-4 focus:ring-grape-200; }
+  .link { @apply font-bold text-grape-600 underline decoration-2 underline-offset-4 hover:text-grape-700; }
+  .tap { @apply min-h-12 min-w-12; }
+}
+
+@layer utilities {
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+  .text-balance { text-wrap: balance; }
+}
+
+/* Reduced motion: honour the OS setting and the in-app preference. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) *, html:not([data-motion="on"]) *::before, html:not([data-motion="on"]) *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+  }
+}
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+
+/* Print: certificates and diary entries print cleanly on their own. */
+@media print {
+  @page { margin: 12mm; }
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-plain { box-shadow: none !important; border-color: #ccc !important; }
+}
+.print-only { display: none; }
+
+/* Mini-game confetti */
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0.9; }
+}

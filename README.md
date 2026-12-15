@@ -1,46 +1,73 @@
-# Welcome to Avianaa Creation React Games App
+<img src="public/brand/avianaa-logo.svg" alt="Avianaa" height="56">
 
-This app is a simple React application showcasing state management with Redux, UI components with Material-UI (MUI), and a theme switcher for light and dark modes. It features a game selection interface allowing users to switch between different games. The Redux store manages the state, specifically which game is selected. The Home component handles rendering the selected game, such as a Tic-Tac-Tooe game, based on the state. The theme switcher enables toggling between light and dark themes, enhancing user experience. This project demonstrates efficient state management and responsive, visually appealing UI design using MUI and Redux.
+# Avianaa — Learn, Play and Grow
 
-## Available Scripts
+The source of **www.avianaa.com**: Quizzy Quest, Superpower Academy, the Avianaa mini games and Aviana Creation books in one kid-friendly, mobile-first site.
 
-In the project directory, you can run:
+Avianaa is a free, mobile-first learning and assessment app for children in American Grades 1–12. Kids pick a subject and a level, take a friendly challenge, see exactly which skills are strong and which are growing, learn through short interactive lessons, practice, retake, earn printable certificates, play Brain Gym workouts and keep a private daily diary.
 
-### `npm start`
+- No accounts, logins, subscriptions, payments, ads or tracking.
+- All progress stays on the device (IndexedDB), with backup export/import.
+- Superpower Academy adapts the 12 chapters of *Brave, Kind and Strong* (Dr. SK, Aviana Creation Kids Series) and adds money, self-control, self-talk and teamwork powers.
+- No AI runs while children learn. Questions come from validated, versioned banks, and scoring and mastery use explainable rules.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## What's in this release
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| | |
+|---|---|
+| **Quizzy Quest** | 12 levels (35 questions / 90 min for Grades 1–3, 50 / 120 min for Grades 4–12), Explore, Level Challenge, Practice Again, Mastery Challenge |
+| **Playable levels** | Math Level 1, 3 and 5 and Science Level 3. Every other level shows "being built" and can't start until its bank is complete. |
+| **Assessment player** | Timestamp-based timer, breaks that pause the clock, autosave and refresh recovery, flags, question navigator, review and submit, time-expiry handling |
+| **Results** | Score, correct / incorrect / unanswered, time, skill and topic analysis, learning path, explanations |
+| **Learning Lab** | 25 nine-step lessons with interactive widgets, warm-up, mini quiz and mastery check |
+| **Certificates** | Issued only on formal completion (≥ 80% overall and ≥ 50% per skill, both configurable). Printable or save as PDF. |
+| **Superpower Academy** | 18 life-skill "powers" in 6 realms (Heart, Friend, Safety, Choice, Leader, Money). Each is played, not read: interactive scene choices, flip-card tips, a hands-on training game, a Boss Challenge and a real-life mission. Badges level up bronze → silver → gold; gold needs a grown-up-confirmed mission and a review on a later day. Includes ranks, mood-based suggestions, on-device "Read to me" and a Champion certificate. |
+| **Brain Gym** | Patterns, Memory Lights, Odd One Out, Word Builder, Logic Lab, Imagine It |
+| **Diary** | 5 templates, mood, tags, stickers, drawing, calendar, search, filter, print, export |
+| **Games** (`/games/`) | The original avianaa.com games, rebuilt mobile-first: Tic-Tac-Toe, Memory Match, Trivia (Open Trivia DB, with built-in questions offline), Emoji Game, Hangman, Puzzle Master, Word Hint, Emoji Spinner, Rock-Paper-Scissors, Calculator and a Coding Survey for grown-ups. The old `/home` address redirects here. |
+| **Books** (`/books/`) | Aviana Creation books with Amazon links and the YouTube channel (open in a new tab, with an "ask a grown-up" note). |
+| **Grown-ups** | Display name, extended time, daily plan, text size, motion, backup / restore / delete |
 
-### `npm test`
+Brand: logo files, colours and kid-friendly UI rules are in [`docs/BRAND.md`](docs/BRAND.md). It can be installed to a phone home screen (web app manifest).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full Phase 0 plan: architecture, data model, curriculum structure, persistence, design system and phase status.
 
-### `npm run build`
+## Deploy
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Merging to `main` runs `.github/workflows/firebase-hosting-merge.yml`: install, typecheck, unit tests, `next build`, then deploy `./out` to Firebase Hosting (project `avianaaworld`, live channel). Pull requests get a preview channel. Hosting config is in `firebase.json` (static files, `/home` → `/games/` redirect, caching and security headers).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run it
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # static export in ./out
+npm start            # serve ./out on :3000
+```
 
-### `npm run eject`
+## Quality checks
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+npm run content:validate   # every blueprint satisfied by approved questions + lessons present
+npm run typecheck
+npm test                   # Vitest: engine, timer, scoring, mastery, certificates, storage, backup, diary
+npm run test:e2e           # Playwright (mobile + desktop): full journeys + axe accessibility
+pip install -r content-tools/requirements.txt
+python3 content-tools/validate_banks.py && python3 -m pytest -q content-tools/tests
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Content
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- Banks live in `src/content/banks/*.json` and are generated by `npm run content:generate`.
+- Math questions are template-generated with **computed** answer keys. Science Grade 3 is hand-authored.
+- Each question stores its standards alignment (CCSS Mathematics / NGSS), content version and publication status. Only `approved` questions enter formal assessments.
+- Educator review of wording is recommended before a wide public launch. The review method is recorded in each bank.
+- `content-tools/` (Python + Pydantic) validates banks and offers an **optional, offline** AI drafting pipeline. It uses structured output, safety, age-level and answer checks, prompt versioning, caching, rate limiting and cost tracking, and **always** writes `status: "draft"` for human review.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Important notes
 
-## Learn More
+Avianaa certificates celebrate learning achievements. They are not school transcripts, accredited qualifications or official grade placement. Avianaa is not officially approved by any school or state, and there is no single curriculum across all states.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Avianaa — Discover. Learn. Challenge. Improve. Achieve.
