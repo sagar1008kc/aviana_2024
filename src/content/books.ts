@@ -13,6 +13,13 @@ export interface Book {
 
 export const BOOKS: Book[] = [
   {
+    title: "Aviana and Aviyan's Happy Holidays",
+    blurb: "From the last day of school to a brand-new year: a cozy holiday story with 43 pictures to color inside.",
+    image: "/images/books/happy-holidays.webp",
+    link: "https://www.amazon.com/s?k=Aviana+and+Aviyan%27s+Happy+Holidays+Dr.+SK",
+    badge: "New",
+  },
+  {
     title: "Aviana's Brave Heart Stories",
     blurb: "20 motivational stories for ages 6–10 about courage, kindness, happiness and believing in yourself, with a Brave Heart Corner and sketches to color.",
     image: "/images/books/brave-heart-stories.webp",
