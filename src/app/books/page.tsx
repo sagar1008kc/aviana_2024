@@ -29,8 +29,8 @@ export default function BooksPage() {
               <h2 className="text-2xl font-bold leading-tight">{b.title}</h2>
               <p className="flex-1 text-ink-soft">{b.blurb}</p>
               {b.link
-                ? <a href={b.link} target="_blank" rel="noopener noreferrer" className="btn btn-sun mt-2">Buy on Amazon <Icon name="arrowRight" size={18} /><span className="sr-only"> (opens in a new tab)</span></a>
-                : <p className="mt-2 rounded-2xl border-2 border-dashed border-ink/25 px-4 py-3 text-center font-display text-lg font-semibold text-ink-soft">Coming soon to Amazon</p>}
+                ? <a href={b.link} target="_blank" rel="noopener noreferrer" className="btn btn-sun mt-2">Check it out <Icon name="arrowRight" size={18} /><span className="sr-only"> on Amazon (opens in a new tab)</span></a>
+                : <p className="mt-2 rounded-2xl border-2 border-dashed border-ink/25 px-4 py-3 text-center font-display text-lg font-semibold text-ink-soft">Coming soon</p>}
               {b.related && <Link href={b.related.href} className="btn btn-ghost btn-sm">{b.related.label} <Icon name="arrowRight" size={18} /></Link>}
             </div>
           </li>

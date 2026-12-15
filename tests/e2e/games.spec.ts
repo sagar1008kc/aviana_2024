@@ -103,10 +103,10 @@ test("survey asks for required answers", async ({ page }) => {
 
 test("books link out to Amazon and YouTube in a new tab", async ({ page }) => {
   await page.goto("/books/");
-  const amazon = page.getByRole("link", { name: /Buy on Amazon/ });
+  const amazon = page.getByRole("link", { name: /Check it out/ });
   await expect(amazon).toHaveCount(5);
   await expect(page.getByRole("img", { name: "Cover of Aviana's Brave Heart Stories" })).toBeVisible();
-  await expect(page.getByText("Coming soon to Amazon")).toBeVisible();
+  await expect(page.getByText("Coming soon", { exact: true }).first()).toBeVisible();
   await expect(amazon.first()).toHaveAttribute("target", "_blank");
   await expect(amazon.first()).toHaveAttribute("rel", /noopener/);
   await expect(page.getByRole("link", { name: /Watch on YouTube/ })).toHaveAttribute("href", "https://www.youtube.com/@avianacreation");
