@@ -83,12 +83,12 @@ def i_dot(x: float, y: float = BASE) -> tuple[float, float, float]:
 
 
 def face(cx: float, cy: float, r: float, color: str) -> str:
-    """A clean happy face inside the 'a' bowl: two eyes and a smile."""
-    e, w = 0.13 * r, 0.13 * r
+    """A clean happy face inside the 'a' bowl: two eyes and a gentle smile."""
+    e, w = 0.13 * r, 0.11 * r
     return (
         f'<circle cx="{cx - 0.36 * r:.2f}" cy="{cy - 0.06 * r:.2f}" r="{e:.2f}" fill="{color}"/>'
         f'<circle cx="{cx + 0.36 * r:.2f}" cy="{cy - 0.06 * r:.2f}" r="{e:.2f}" fill="{color}"/>'
-        f'<path d="M{cx - 0.36 * r:.2f} {cy + 0.3 * r:.2f}Q{cx:.2f} {cy + 0.66 * r:.2f} {cx + 0.36 * r:.2f} {cy + 0.3 * r:.2f}" fill="none" stroke="{color}" stroke-width="{w:.2f}" stroke-linecap="round"/>'
+        f'<path d="M{cx - 0.24 * r:.2f} {cy + 0.3 * r:.2f}Q{cx:.2f} {cy + 0.48 * r:.2f} {cx + 0.24 * r:.2f} {cy + 0.3 * r:.2f}" fill="none" stroke="{color}" stroke-width="{w:.2f}" stroke-linecap="round"/>'
     )
 
 
