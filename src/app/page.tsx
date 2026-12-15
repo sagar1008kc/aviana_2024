@@ -113,8 +113,8 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-3 gap-2" aria-hidden="true">
-            {BOOKS.map((b) => (
-              <img key={b.title} src={b.image} alt="" width={240} height={300} loading="lazy" className="aspect-[4/5] w-full rounded-xl border-2 border-ink/10 bg-paper-deep object-cover" />
+            {BOOKS.slice(0, 3).map((b) => (
+              <img key={b.title} src={b.image} alt="" width={240} height={360} loading="lazy" className="aspect-[2/3] w-full rounded-xl border-2 border-ink/10 bg-sky-50 object-contain p-1" />
             ))}
           </div>
           <span className="btn btn-sm btn-sun self-start">See the books <Icon name="arrowRight" size={18} /></span>

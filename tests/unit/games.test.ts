@@ -5,6 +5,7 @@ import { spinPoints } from "@/components/games/SpinnerGame";
 import { computerMove, winnerOf } from "@/components/games/TicTacToe";
 import { makePuzzle } from "@/components/games/PuzzleMaster";
 import { GAMES } from "@/content/games";
+import { BOOKS } from "@/content/books";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -52,5 +53,14 @@ describe("games catalog", () => {
   it("has unique slugs and every tile image exists", () => {
     expect(new Set(GAMES.map((g) => g.slug)).size).toBe(GAMES.length);
     for (const g of GAMES) expect(fs.existsSync(path.resolve(__dirname, "../../public", g.image.slice(1))), g.image).toBe(true);
+  });
+});
+
+describe("books", () => {
+  it("every cover exists and links are https", () => {
+    for (const b of BOOKS) {
+      expect(fs.existsSync(path.resolve(__dirname, "../../public", b.image.slice(1))), b.image).toBe(true);
+      if (b.link) expect(b.link.startsWith("https://")).toBe(true);
+    }
   });
 });
