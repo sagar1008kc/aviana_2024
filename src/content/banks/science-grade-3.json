@@ -1,0 +1,1688 @@
+{
+ "subject": "science",
+ "grade": 3,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "hand-authored, structurally validated",
+  "notes": "Recommend science-educator review before wide release."
+ },
+ "questions": [
+  {
+   "id": "science-g3-life-cycles-d1-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 1,
+   "type": "ordering",
+   "style": "scenario",
+   "prompt": "Put the stages of a frog's life cycle in order, starting with the first.",
+   "items": [
+    "adult frog",
+    "tadpole",
+    "egg",
+    "froglet"
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "egg",
+     "tadpole",
+     "froglet",
+     "adult frog"
+    ]
+   },
+   "explanation": "A frog starts as an egg, hatches into a tadpole, grows legs as a froglet, and becomes an adult frog that can lay eggs.",
+   "hint": "What hatches out of a frog egg?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-life-cycles-d1-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which of these is a stage in a butterfly's life cycle?",
+   "options": [
+    {
+     "id": "a",
+     "text": "caterpillar"
+    },
+    {
+     "id": "b",
+     "text": "tadpole"
+    },
+    {
+     "id": "c",
+     "text": "seedling"
+    },
+    {
+     "id": "d",
+     "text": "chick"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Butterflies go egg → caterpillar (larva) → chrysalis (pupa) → adult butterfly.",
+   "hint": "Think about what hungry creature eats leaves before becoming a butterfly.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-life-cycles-d1-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: All plants and animals have a life cycle — they are born, grow, reproduce, and die.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Every living thing has a life cycle, even though the stages look different for different organisms.",
+   "hint": "Does this happen to both plants and animals?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-life-cycles-d2-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A puppy has floppy ears just like its mother. This is an example of…",
+   "options": [
+    {
+     "id": "a",
+     "text": "an inherited trait"
+    },
+    {
+     "id": "b",
+     "text": "a learned behavior"
+    },
+    {
+     "id": "c",
+     "text": "a weather pattern"
+    },
+    {
+     "id": "d",
+     "text": "a life cycle stage"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Traits passed from parents to offspring, like ear shape, are inherited traits.",
+   "hint": "Did the puppy learn to have floppy ears?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-life-cycles-d2-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which of these is a learned behavior, not an inherited trait?",
+   "options": [
+    {
+     "id": "a",
+     "text": "riding a bicycle"
+    },
+    {
+     "id": "b",
+     "text": "eye color"
+    },
+    {
+     "id": "c",
+     "text": "the shape of your nose"
+    },
+    {
+     "id": "d",
+     "text": "the color of a flower's petals"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Riding a bicycle is learned by practicing. Eye color and nose shape come from parents.",
+   "hint": "Which one did someone have to practice?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-life-cycles-d2-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 2,
+   "type": "ordering",
+   "style": "scenario",
+   "prompt": "Put the stages of a flowering plant's life cycle in order.",
+   "items": [
+    "fruit with new seeds",
+    "seedling",
+    "seed",
+    "adult plant with flowers"
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "seed",
+     "seedling",
+     "adult plant with flowers",
+     "fruit with new seeds"
+    ]
+   },
+   "explanation": "A seed sprouts into a seedling, grows into an adult plant that flowers, and the flowers make fruit with new seeds.",
+   "hint": "Start with something tiny you can plant in soil.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-life-cycles-d3-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Two tomato plants grew from seeds of the same parent plant. One grew in full sun and became tall. The other grew in deep shade and stayed short. What best explains the difference?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The environment affected how each plant grew"
+    },
+    {
+     "id": "b",
+     "text": "They inherited completely different heights"
+    },
+    {
+     "id": "c",
+     "text": "Shade turns tomato seeds into a different plant"
+    },
+    {
+     "id": "d",
+     "text": "Tall plants are always older than short plants"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The plants had the same parent, so the big difference came from their environment — the amount of sunlight.",
+   "hint": "What was different about where they grew?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-life-cycles-d3-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Describe life cycles and how offspring inherit traits from parents.",
+   "skill": "g3s.life-cycles",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are inherited traits in a dog? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "fur color"
+    },
+    {
+     "id": "b",
+     "text": "number of legs"
+    },
+    {
+     "id": "c",
+     "text": "a trick its owner taught it"
+    },
+    {
+     "id": "d",
+     "text": "a scar from an old scrape"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Fur color and number of legs come from the parents. Tricks are learned, and scars come from the environment.",
+   "hint": "Which ones was the dog born with?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-LS1-1",
+    "NGSS.3-LS3-1",
+    "NGSS.3-LS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d1-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which animal is best suited to live in a hot, dry desert?",
+   "media": {
+    "kind": "scene",
+    "scene": "desert",
+    "alt": "A sunny desert with sand dunes and a cactus"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "camel"
+    },
+    {
+     "id": "b",
+     "text": "polar bear"
+    },
+    {
+     "id": "c",
+     "text": "penguin"
+    },
+    {
+     "id": "d",
+     "text": "walrus"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Camels can go a long time without water and have wide feet for walking on sand.",
+   "hint": "Which animal can handle heat and little water?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d1-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: A habitat is the place where a plant or animal lives and gets what it needs to survive.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "A habitat gives a living thing food, water, shelter and space.",
+   "hint": "Think of a habitat as a home.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d1-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What do animals need to survive?",
+   "options": [
+    {
+     "id": "a",
+     "text": "food, water, air and shelter"
+    },
+    {
+     "id": "b",
+     "text": "only sunlight"
+    },
+    {
+     "id": "c",
+     "text": "only sand"
+    },
+    {
+     "id": "d",
+     "text": "only rocks"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Animals need food for energy, water, air to breathe and shelter for safety.",
+   "hint": "What do YOU need every day?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d2-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Why does an arctic fox grow thick white fur in winter?",
+   "media": {
+    "kind": "scene",
+    "scene": "arctic",
+    "alt": "A snowy arctic landscape"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "To stay warm and blend in with the snow"
+    },
+    {
+     "id": "b",
+     "text": "To swim faster in warm water"
+    },
+    {
+     "id": "c",
+     "text": "To keep sand out of its eyes"
+    },
+    {
+     "id": "d",
+     "text": "To look bigger in the summer"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Thick fur keeps heat in, and white fur is camouflage in the snow — two adaptations that help it survive.",
+   "hint": "Think about cold and about hiding.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d2-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Why do wolves often hunt in packs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Working together helps them catch large animals"
+    },
+    {
+     "id": "b",
+     "text": "Packs keep them dry when it rains"
+    },
+    {
+     "id": "c",
+     "text": "Wolves cannot see when they are alone"
+    },
+    {
+     "id": "d",
+     "text": "Packs make every wolf grow bigger"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Living and hunting in groups helps some animals get food, stay safe and care for their young.",
+   "hint": "Is it easier to do a big job alone or with a team?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d2-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "A pond dries up during a very long drought. What will most likely happen to the fish living there?",
+   "media": {
+    "kind": "scene",
+    "scene": "pond",
+    "alt": "A small pond with fish"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "Many fish will not survive"
+    },
+    {
+     "id": "b",
+     "text": "The fish will grow legs and walk away"
+    },
+    {
+     "id": "c",
+     "text": "The fish will turn into frogs"
+    },
+    {
+     "id": "d",
+     "text": "Nothing will change for the fish"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "When an environment changes a lot, some organisms survive, some move, and some die. Fish need water to survive.",
+   "hint": "What do fish need most?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d3-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Fossils of sea shells are found on top of a mountain. What does this evidence suggest?",
+   "options": [
+    {
+     "id": "a",
+     "text": "That area was once covered by water"
+    },
+    {
+     "id": "b",
+     "text": "Sea shells can climb mountains"
+    },
+    {
+     "id": "c",
+     "text": "Mountains make new sea shells"
+    },
+    {
+     "id": "d",
+     "text": "The shells fell from the clouds"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Fossils tell us about past environments. Sea shells on a mountain mean the land was once under water.",
+   "hint": "Where do sea shells usually come from?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-environments-d3-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Life science",
+   "objective": "Explain how living things survive, adapt and live in groups in their environments.",
+   "skill": "g3s.environments",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "scenario",
+   "prompt": "A new road is built that splits a forest in half. Which problems might the forest animals face? Choose all that apply.",
+   "options": [
+    {
+     "id": "a",
+     "text": "It may be harder to find food"
+    },
+    {
+     "id": "b",
+     "text": "Crossing the road can be dangerous"
+    },
+    {
+     "id": "c",
+     "text": "Their habitat becomes smaller"
+    },
+    {
+     "id": "d",
+     "text": "More snow will fall on the forest"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "explanation": "Splitting a habitat can make food harder to reach, add dangers and shrink the space animals have. A road does not change snowfall.",
+   "hint": "Think about what the animals need and where they need to go.",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-LS2-1",
+    "NGSS.3-LS4-3",
+    "NGSS.3-LS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d1-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Opening a drawer by moving it toward you is an example of a…",
+   "media": {
+    "kind": "scene",
+    "scene": "push-pull",
+    "alt": "A hand pulling a drawer open"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "pull"
+    },
+    {
+     "id": "b",
+     "text": "push"
+    },
+    {
+     "id": "c",
+     "text": "magnet"
+    },
+    {
+     "id": "d",
+     "text": "balanced force"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A pull moves something toward you. A push moves something away.",
+   "hint": "Is the drawer coming closer or moving away?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d1-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "image",
+   "prompt": "True or false: A magnet can attract a steel paper clip.",
+   "media": {
+    "kind": "scene",
+    "scene": "magnet",
+    "alt": "A horseshoe magnet near paper clips"
+   },
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Magnets attract objects made of iron or steel, like paper clips.",
+   "hint": "What are paper clips made of?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d1-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which object will a magnet pick up?",
+   "options": [
+    {
+     "id": "a",
+     "text": "an iron nail"
+    },
+    {
+     "id": "b",
+     "text": "a wooden spoon"
+    },
+    {
+     "id": "c",
+     "text": "a plastic cup"
+    },
+    {
+     "id": "d",
+     "text": "a glass marble"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Magnets attract iron and steel. Wood, plastic and glass are not magnetic.",
+   "hint": "Which one is made of metal that has iron in it?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d2-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Two teams pull on a rope with exactly equal force. What happens to the rope?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It does not move"
+    },
+    {
+     "id": "b",
+     "text": "It moves toward the left team"
+    },
+    {
+     "id": "c",
+     "text": "It flies up into the air"
+    },
+    {
+     "id": "d",
+     "text": "It gets longer and longer"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Equal forces in opposite directions are balanced forces. Balanced forces do not change an object's motion.",
+   "hint": "If nobody is stronger, who wins?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d2-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Two bar magnets are placed so their north poles face each other. What happens?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They push apart (repel)"
+    },
+    {
+     "id": "b",
+     "text": "They pull together (attract)"
+    },
+    {
+     "id": "c",
+     "text": "Nothing happens at all"
+    },
+    {
+     "id": "d",
+     "text": "They melt into one magnet"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Like poles repel; opposite poles attract.",
+   "hint": "Same poles… friends or not?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d2-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "A ball rolls down a ramp, across the carpet, and slowly stops. Which force slows the ball down?",
+   "media": {
+    "kind": "scene",
+    "scene": "ramp",
+    "alt": "A ball rolling down a ramp onto the floor"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "friction"
+    },
+    {
+     "id": "b",
+     "text": "magnetism"
+    },
+    {
+     "id": "c",
+     "text": "electricity"
+    },
+    {
+     "id": "d",
+     "text": "sunlight"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Friction between the ball and the carpet acts against the motion and slows the ball down.",
+   "hint": "Rough surfaces rub against moving things.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d3-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A swing is pushed once and then left alone. Which prediction about its motion is best?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It moves back and forth in the same pattern, slowly swinging less"
+    },
+    {
+     "id": "b",
+     "text": "It suddenly starts swinging sideways"
+    },
+    {
+     "id": "c",
+     "text": "It swings higher every time on its own"
+    },
+    {
+     "id": "d",
+     "text": "It stops at the very top and stays there"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Pendulums like swings move in a pattern we can predict. Without new pushes, friction and air slowly make the swings smaller.",
+   "hint": "Have you ever stopped pumping your legs on a swing?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-forces-d3-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Physical science",
+   "objective": "Describe pushes, pulls, balanced forces and magnetic forces.",
+   "skill": "g3s.forces",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Ana wants to find out if the distance between two magnets changes how strongly they pull. What should she change in her test?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only the distance between the magnets"
+    },
+    {
+     "id": "b",
+     "text": "The size of the magnets each time"
+    },
+    {
+     "id": "c",
+     "text": "The color of the table each time"
+    },
+    {
+     "id": "d",
+     "text": "Everything at once to save time"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "In a fair test you change one variable — here, the distance — and keep everything else the same.",
+   "hint": "What question is she trying to answer?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-PS2-1",
+    "NGSS.3-PS2-2",
+    "NGSS.3-PS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d1-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which tool measures temperature?",
+   "media": {
+    "kind": "scene",
+    "scene": "thermometer",
+    "alt": "A thermometer"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "thermometer"
+    },
+    {
+     "id": "b",
+     "text": "rain gauge"
+    },
+    {
+     "id": "c",
+     "text": "ruler"
+    },
+    {
+     "id": "d",
+     "text": "magnifying glass"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A thermometer measures how hot or cold something is.",
+   "hint": "Thermo- means heat.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d1-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which tool measures how much rain has fallen?",
+   "media": {
+    "kind": "scene",
+    "scene": "rain-gauge",
+    "alt": "A rain gauge collecting rain"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "rain gauge"
+    },
+    {
+     "id": "b",
+     "text": "thermometer"
+    },
+    {
+     "id": "c",
+     "text": "compass"
+    },
+    {
+     "id": "d",
+     "text": "balance scale"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A rain gauge collects rain so you can measure how much fell.",
+   "hint": "Look for the word rain.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d1-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: Weather describes what the air outside is like at a certain time and place.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Weather includes temperature, wind, clouds and precipitation right now in one place.",
+   "hint": "Think about a weather report.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d2-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the difference between weather and climate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Weather changes day to day; climate is the usual weather over many years"
+    },
+    {
+     "id": "b",
+     "text": "They mean exactly the same thing"
+    },
+    {
+     "id": "c",
+     "text": "Climate changes every hour; weather lasts for years"
+    },
+    {
+     "id": "d",
+     "text": "Weather only happens in winter"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Weather is short-term. Climate is the pattern of weather in a place over a long time.",
+   "hint": "Which one is about a long time?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d2-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Which day had the warmest high temperature?",
+   "passage": "A class recorded the high temperature each school day: Monday 62°F, Tuesday 65°F, Wednesday 70°F, Thursday 68°F, Friday 75°F.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Friday"
+    },
+    {
+     "id": "b",
+     "text": "Monday"
+    },
+    {
+     "id": "c",
+     "text": "Wednesday"
+    },
+    {
+     "id": "d",
+     "text": "Thursday"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "75°F is the greatest temperature in the table, recorded on Friday.",
+   "hint": "Find the biggest number.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d2-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "reading-comprehension",
+   "prompt": "How many degrees warmer was Friday than Monday?",
+   "passage": "A class recorded the high temperature each school day: Monday 62°F, Tuesday 65°F, Wednesday 70°F, Thursday 68°F, Friday 75°F.",
+   "answer": {
+    "kind": "number",
+    "value": 13
+   },
+   "explanation": "75 − 62 = 13 degrees warmer.",
+   "hint": "Subtract Monday's temperature from Friday's.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "unit": "°F",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d3-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "A coastal town often floods during hurricane season. Which design would best reduce flood damage to new homes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Build the homes raised up on strong stilts"
+    },
+    {
+     "id": "b",
+     "text": "Paint the homes a brighter color"
+    },
+    {
+     "id": "c",
+     "text": "Build the homes out of cardboard"
+    },
+    {
+     "id": "d",
+     "text": "Put the homes in the lowest spot in town"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Raising homes above where water usually reaches keeps flood water out. Engineers design solutions to weather hazards.",
+   "hint": "Where does flood water go — high or low?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-weather-d3-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Earth & space science",
+   "objective": "Use weather data and describe climates in different regions.",
+   "skill": "g3s.weather",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A place is hot and gets lots of rain almost all year long. Which climate does it have?",
+   "options": [
+    {
+     "id": "a",
+     "text": "tropical rainforest"
+    },
+    {
+     "id": "b",
+     "text": "polar"
+    },
+    {
+     "id": "c",
+     "text": "desert"
+    },
+    {
+     "id": "d",
+     "text": "snowy mountain top"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Tropical rainforests are warm and wet all year.",
+   "hint": "Hot + wet → lots of plants grow.",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-ESS2-1",
+    "NGSS.3-ESS2-2",
+    "NGSS.3-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d1-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "When a scientist carefully watches and writes down what happens, what are they doing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "making observations"
+    },
+    {
+     "id": "b",
+     "text": "guessing without looking"
+    },
+    {
+     "id": "c",
+     "text": "voting on the answer"
+    },
+    {
+     "id": "d",
+     "text": "decorating a poster"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Observations are information we gather using our senses and tools.",
+   "hint": "Watching closely is called…",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d1-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: In a fair test, you change only one thing at a time.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Changing one variable at a time lets you know what caused the result.",
+   "hint": "If you change two things, how would you know which one mattered?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d1-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is a safe rule during a science experiment?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wear safety goggles when an adult says to"
+    },
+    {
+     "id": "b",
+     "text": "Taste liquids to find out what they are"
+    },
+    {
+     "id": "c",
+     "text": "Run while carrying glass"
+    },
+    {
+     "id": "d",
+     "text": "Mix everything together to see what happens"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Scientists stay safe: they protect their eyes and never taste unknown substances.",
+   "hint": "Which choice protects your body?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d2-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Leo is testing which brand of paper towel soaks up the most water. What should stay the SAME for every towel?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The amount of water he uses"
+    },
+    {
+     "id": "b",
+     "text": "The brand of paper towel"
+    },
+    {
+     "id": "c",
+     "text": "Nothing needs to stay the same"
+    },
+    {
+     "id": "d",
+     "text": "The answer he hopes to get"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The brand is what he is testing, so it changes. The water amount must stay the same to keep the test fair.",
+   "hint": "Which thing is he testing? Everything else stays the same.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d2-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is a prediction?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A guess about what will happen, based on what you know"
+    },
+    {
+     "id": "b",
+     "text": "The final answer after an experiment"
+    },
+    {
+     "id": "c",
+     "text": "A list of materials"
+    },
+    {
+     "id": "d",
+     "text": "A drawing of the results"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A prediction is made before testing; then the test shows if it was right.",
+   "hint": "Pre- means before.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d2-03",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 2,
+   "type": "ordering",
+   "style": "scenario",
+   "prompt": "Put these investigation steps in a sensible order.",
+   "items": [
+    "Record the results",
+    "Ask a question",
+    "Do a fair test",
+    "Share what you learned",
+    "Make a prediction"
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "Ask a question",
+     "Make a prediction",
+     "Do a fair test",
+     "Record the results",
+     "Share what you learned"
+    ]
+   },
+   "explanation": "Scientists ask a question, predict, test, record, then share.",
+   "hint": "What do you need before you can test anything?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d3-01",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Which conclusion does Maya's data support best?",
+   "passage": "Maya grew four bean plants for two weeks. She gave each a different amount of water every day. 0 mL → grew 0 cm. 20 mL → grew 6 cm. 40 mL → grew 11 cm. 400 mL → grew 2 cm (the soil was soggy).",
+   "options": [
+    {
+     "id": "a",
+     "text": "The plants grew best with a medium amount of water"
+    },
+    {
+     "id": "b",
+     "text": "More water always means more growth"
+    },
+    {
+     "id": "c",
+     "text": "Water does not affect how plants grow"
+    },
+    {
+     "id": "d",
+     "text": "Plants grow best with no water"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Growth went up from 0 to 40 mL but dropped at 400 mL. A medium amount worked best — too little or too much was a problem.",
+   "hint": "Look at what happened with the MOST water.",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g3-investigation-d3-02",
+   "subject": "science",
+   "grade": 3,
+   "topic": "Scientific reasoning",
+   "objective": "Plan fair tests, make observations and use evidence.",
+   "skill": "g3s.investigation",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Two bridge designs were each tested three times. Design A held about 12 blocks. Design B held about 20 blocks. They cost the same. If the goal is to hold the most weight, which design should be chosen?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Design B"
+    },
+    {
+     "id": "b",
+     "text": "Design A"
+    },
+    {
+     "id": "c",
+     "text": "Neither design"
+    },
+    {
+     "id": "d",
+     "text": "You cannot compare them"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Engineers compare designs against the goal using test data. Design B held more weight at the same cost.",
+   "hint": "Which held more?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "NGSS.3-5-ETS1-1",
+    "NGSS.3-5-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}

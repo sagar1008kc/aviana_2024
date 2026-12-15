@@ -1,0 +1,98 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import fs from "node:fs";
+
+test("diary: create, autosave, edit, search", async ({ page }) => {
+  await page.goto("/diary/");
+  await page.getByRole("link", { name: /My Daily Diary/ }).first().click();
+  await page.getByLabel("Today I learned…").fill("How magnets repel each other");
+  await page.getByRole("radio", { name: /Happy/ }).click();
+  await expect(page.getByText("✓ Saved on this device")).toBeVisible();
+  await expect(page).toHaveURL(/\/diary\/entry\/\?id=dia_/);
+
+  await page.reload();
+  await expect(page.getByLabel("Today I learned…")).toHaveValue("How magnets repel each other");
+  await page.getByRole("button", { name: /more prompts/ }).click();
+  await page.getByLabel("Something I am thankful for…").fill("Grandpa's garden");
+  await expect(page.getByText("✓ Saved on this device")).toBeVisible();
+
+  await page.goto("/diary/");
+  await page.getByPlaceholder("Search your entries…").fill("magnets");
+  await expect(page.getByText("How magnets repel each other")).toBeVisible();
+  await page.getByPlaceholder("Search your entries…").fill("volcano");
+  await expect(page.getByText("No entries match")).toBeVisible();
+  await page.getByRole("tab", { name: "Calendar" }).click();
+  await expect(page.getByRole("link", { name: /1 entry/ })).toBeVisible();
+});
+
+test("grown-ups: gate, profile, backup export & import, delete", async ({ page }) => {
+  await page.goto("/grown-ups/");
+  await page.getByLabel("What is 7 × 8?").fill("56");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel(/Name shown on certificates/).fill("Aviana");
+  await page.getByRole("button", { name: "Save learner settings" }).click();
+  await expect(page.getByText("✓ Saved")).toBeVisible();
+
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download backup" }).click();
+  const file = await (await download).path();
+  const backup = JSON.parse(fs.readFileSync(file!, "utf8"));
+  expect(backup.format).toBe("avianaa-backup");
+
+  await page.getByRole("button", { name: "Delete all progress" }).click();
+  await page.getByLabel("Type DELETE to confirm").fill("DELETE");
+  await page.getByRole("button", { name: "Delete everything" }).click();
+  await expect(page.getByText(/has been deleted/)).toBeVisible();
+  await expect(page.getByLabel(/Name shown on certificates/)).toHaveValue("");
+
+  await page.locator('input[type="file"]').setInputFiles(file!);
+  await page.getByRole("button", { name: "Replace everything" }).click();
+  await expect(page.getByText(/Replaced all data/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel(/Name shown on certificates/)).toHaveValue("Aviana");
+});
+
+test("brain gym: a workout records a result", async ({ page }) => {
+  await page.goto("/brain-gym/?play=logic");
+  for (let i = 0; i < 5; i++) {
+    await page.locator("main .grid button").first().click();
+    await page.getByRole("button", { name: /Next|Finish/ }).click();
+  }
+  await expect(page.getByText(/\d \/ 5/)).toBeVisible();
+  await page.goto("/brain-gym/");
+  await expect(page.getByText("1 workout today")).toBeVisible();
+});
+
+test("navigation reaches every main section", async ({ page }, info) => {
+  const mobile = info.project.name === "mobile";
+  await page.goto("/");
+  // [link name, heading, lives under "More" on phones, lives under "More" on desktop]
+  const sections: [string, string | RegExp, boolean, boolean][] = [
+    ["Quest", /Discover Your Level/, false, false],
+    [mobile ? "Learning Lab" : "Learn", "Your Learning Lab", true, false],
+    ["Powers", /Be Brave/, false, false],
+    ["Games", "Ready to play?", false, false],
+    ["Books", "Books for kids and families", false, false],
+    ["Brain Gym", "Warm up your brain", true, true],
+    [mobile ? "My Diary" : "My Diary", "Daily life & learning journal", true, true],
+    ["My Progress", "Look how you're growing", true, true],
+    ["Home", /Ready to learn/, false, false],
+  ];
+  for (const [name, heading, moreMobile, moreDesktop] of sections) {
+    const nav = page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
+    if (mobile ? moreMobile : moreDesktop) await nav.getByRole("button", { name: "More" }).click();
+    await nav.getByRole("link", { name, exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+  }
+});
+
+for (const path of ["/", "/quest/", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", ...["tic-tac-toe", "memory", "trivia", "emoji", "hangman", "puzzle-master", "word-hint", "spinner", "rock-paper-scissors", "calculator", "survey"].map((g) => `/games/${g}/`)]) {
+  test(`accessibility: no serious axe violations on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(300);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+}
