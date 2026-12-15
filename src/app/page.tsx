@@ -52,7 +52,7 @@ export default function Home() {
       {!noticeSeen && (
         <div className="flex flex-wrap items-start gap-3 rounded-blob border-2 border-sky-600 bg-sky-50 p-4" role="note">
           <Icon name="shield" className="mt-0.5 shrink-0 text-sky-700" />
-          <p className="flex-1 text-sm sm:text-base"><strong>Your progress stays on this device.</strong> There are no accounts, so it won&apos;t move to another browser or device by itself. Grown-ups can save a backup in <Link className="link" href="/grown-ups/">Grown-ups</Link>.</p>
+          <p className="flex-1 text-sm sm:text-base"><strong>Your progress is saved on this device.</strong> It won&apos;t move to another browser or device by itself. Grown-ups can save a backup in <Link className="link" href="/grown-ups/">Grown-ups</Link>.</p>
           <button className="btn btn-ghost btn-sm" onClick={async () => { await setMeta("storageNoticeSeen", true); reload(); }}>Got it</button>
         </div>
       )}

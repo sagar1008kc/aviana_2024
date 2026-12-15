@@ -13,28 +13,37 @@ import { Dialog, ErrorNote, Loading } from "@/components/ui";
 /** Diary entry: a clean read-only page (?id=…) or the editor (?id=…&edit=1, or ?new=1 for a new entry). */
 function DiaryEntryPage() {
   const params = useSearchParams();
-  const id = params.get("id");
-  const editing = !id || params.get("edit") === "1";
+  // Read once on arrival. Switching between reading and editing then happens in this page,
+  // with the address updated via the History API (instant; no page navigation).
+  const [start] = useState(() => ({ id: params.get("id"), edit: params.get("edit") === "1", template: params.get("template"), date: params.get("date") }));
+  const [isNew] = useState(!start.id);
+  const [mode, setMode] = useState<"view" | "edit">(!start.id || start.edit ? "edit" : "view");
   const [entry, setEntry] = useState<DiaryEntry | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (id) {
-      if (entry?.id === id) return; // already loaded (e.g. switching between view and edit)
-      getDiaryEntry(id).then((e) => (e ? setEntry(e) : setError("We couldn't find that diary entry on this device.")), (e) => setError(String(e)));
+    if (start.id) {
+      getDiaryEntry(start.id).then((e) => (e ? setEntry(e) : setError("We couldn't find that diary entry on this device.")), (e) => setError(String(e)));
     } else {
-      const date = params.get("date") ?? "";
-      setEntry(newDiaryEntry(params.get("template") ?? "daily", isValidDateKey(date) && date <= localDateKey() ? date : localDateKey(), Date.now()));
+      const date = start.date ?? "";
+      setEntry(newDiaryEntry(start.template ?? "daily", isValidDateKey(date) && date <= localDateKey() ? date : localDateKey(), Date.now()));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, params]);
+  }, [start]);
+
+  const show = (next: "view" | "edit", e: DiaryEntry) => {
+    window.history.replaceState(null, "", `/diary/entry/?id=${e.id}${next === "edit" ? "&edit=1" : ""}`);
+    setMode(next);
+    window.scrollTo({ top: 0 });
+  };
 
   if (error) return <ErrorNote error={new Error(error)} />;
   if (!entry) return <Loading />;
-  return editing ? <Editor key={entry.id} initial={entry} isNew={!id} onSaved={setEntry} /> : <EntryView entry={entry} />;
+  return mode === "edit"
+    ? <Editor key={`${entry.id}-${entry.updatedAt}`} initial={entry} isNew={isNew} onSaved={(e) => { setEntry(e); show("view", e); }} />
+    : <EntryView entry={entry} onEdit={() => show("edit", entry)} />;
 }
 
-function EntryView({ entry }: { entry: DiaryEntry }) {
+function EntryView({ entry, onEdit }: { entry: DiaryEntry; onEdit: () => void }) {
   const router = useRouter();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const t = getTemplate(entry.templateId);
@@ -45,7 +54,7 @@ function EntryView({ entry }: { entry: DiaryEntry }) {
     <article className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-center gap-2">
         <Link href="/diary/" className="mr-auto inline-flex min-h-11 items-center gap-1 font-bold text-ink-soft hover:text-ink"><Icon name="arrowLeft" size={20} /> My Diary</Link>
-        <Link href={`/diary/entry/?id=${entry.id}&edit=1`} className="btn btn-ghost btn-sm"><Icon name="pencil" size={18} /> Edit</Link>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onEdit}><Icon name="pencil" size={18} /> Edit</button>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmDelete(true)} aria-label="Delete entry"><Icon name="trash" size={18} /></button>
       </div>
 
@@ -124,21 +133,17 @@ function Editor({ initial, isNew, onSaved }: { initial: DiaryEntry; isNew: boole
     if (!entryHasContent(latest.current)) { setStatus("empty"); return; }
     await putDiaryEntry(latest.current);
     onSaved(latest.current);
-    // Native history update: instant, and Next.js keeps useSearchParams in sync (no network round trip).
-    window.history.replaceState(null, "", `/diary/entry/?id=${latest.current.id}`);
-    window.scrollTo({ top: 0 });
   };
 
   const t = getTemplate(entry.templateId);
   const toggleSticker = (s: string) => update({ stickers: entry.stickers.includes(s) ? entry.stickers.filter((x) => x !== s) : entry.stickers.length < 8 ? [...entry.stickers, s] : entry.stickers });
   const visible = t.fields.filter((f, i) => i < 4 || showAll || !!entry.fields[f.id]?.trim());
   const hidden = t.fields.length - visible.length;
-  const backHref = isNew && !stored.current ? "/diary/" : `/diary/entry/?id=${entry.id}`;
 
   return (
     <article className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-center gap-2">
-        <Link href={isNew ? "/diary/" : backHref} className="mr-auto inline-flex min-h-11 items-center gap-1 font-bold text-ink-soft hover:text-ink" aria-label="Back to My Diary"><Icon name="arrowLeft" size={20} /> Back</Link>
+        <Link href="/diary/" className="mr-auto inline-flex min-h-11 items-center gap-1 font-bold text-ink-soft hover:text-ink" aria-label="Back to My Diary"><Icon name="arrowLeft" size={20} /> Back</Link>
         <span className="text-sm font-bold text-ink-mute" role="status" aria-live="polite">{status === "draft" ? "Draft kept on this device" : ""}</span>
         <button type="button" className="btn btn-primary btn-sm" onClick={save}><Icon name="check" size={18} /> Save</button>
       </div>
