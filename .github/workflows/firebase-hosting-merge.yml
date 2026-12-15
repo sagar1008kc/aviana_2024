@@ -9,6 +9,8 @@ on:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    env:
+      FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AVIANAA2024 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,9 +20,16 @@ jobs:
       - run: npm ci
       - run: npm run typecheck && npm test
       - run: npm run build
+      # www.avianaa.com is served by the Firebase project avianaa2024.
+      # Add a service-account key for that project as the repository secret
+      # FIREBASE_SERVICE_ACCOUNT_AVIANAA2024 (e.g. with `firebase init hosting:github`).
+      - name: Explain skipped deploy
+        if: env.FIREBASE_SA == ''
+        run: echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT_AVIANAA2024 is not set, so this build was not deployed. Deploy with 'firebase deploy --only hosting' or add the secret."
       - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.FIREBASE_SA != ''
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AVIANAAWORLD }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AVIANAA2024 }}
           channelId: live
-          projectId: avianaaworld
+          projectId: avianaa2024
