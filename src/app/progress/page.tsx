@@ -86,7 +86,7 @@ export default function ProgressPage() {
               <li key={m.skill} className="card-flat flex items-start gap-3 p-3">
                 <div className="flex-1">
                   <Link href={`/learn/skill/?id=${m.skill}`} className="font-display text-lg font-semibold hover:underline">{getSkill(m.skill)?.name}</Link>
-                  <p className="text-xs font-bold text-ink-mute">{getSubject(getSkill(m.skill)!.subject)?.shortName} · Grade {getSkill(m.skill)?.grade}</p>
+                  <p className="text-xs font-bold text-ink-mute">{getSubject(getSkill(m.skill)!.subject)?.shortName} · Level {getSkill(m.skill)?.grade}</p>
                   <p className="mt-1 text-sm text-ink-soft">{m.reason}</p>
                 </div>
                 <MasteryChip status={m.status} />

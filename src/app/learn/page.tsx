@@ -40,7 +40,7 @@ export default function LearnPage() {
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-grape-500 font-display font-bold text-white">{i + 1}</span>
                     <span className="flex-1">
                       <span className="block font-display text-lg font-semibold">{skill.name}</span>
-                      <span className="block text-sm text-ink-soft">{getSubject(skill.subject)?.shortName} · Grade {skill.grade}</span>
+                      <span className="block text-sm text-ink-soft">{getSubject(skill.subject)?.shortName} · Level {skill.grade}</span>
                       <span className="mt-1 block"><MasteryChip status={m.status} /></span>
                       <span className="mt-1 block text-xs text-ink-mute">{m.reason}</span>
                     </span>
@@ -59,7 +59,7 @@ export default function LearnPage() {
           <section key={`${g.subject}-${g.grade}`} aria-labelledby={`g-${g.subject}-${g.grade}`}>
             <div className="mb-3 flex items-center gap-3">
               <SubjectIcon subject={subject} size={20} />
-              <h2 id={`g-${g.subject}-${g.grade}`} className="text-2xl font-bold">{subject.shortName} · Grade {g.grade}</h2>
+              <h2 id={`g-${g.subject}-${g.grade}`} className="text-2xl font-bold">{subject.shortName} · Level {g.grade}</h2>
             </div>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.skills.map((m) => {

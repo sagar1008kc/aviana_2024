@@ -73,7 +73,7 @@ export default function GrownUps() {
           <input className="field" maxLength={40} value={profile.displayName} onChange={(e) => change({ displayName: e.target.value })} placeholder="Quest Explorer" />
         </label>
         <label className="block">
-          <span className="mb-1 block font-bold">Usual grade (for Today&apos;s Challenge)</span>
+          <span className="mb-1 block font-bold">Usual level (for Today&apos;s Challenge)</span>
           <select className="field" value={profile.homeGrade} onChange={(e) => change({ homeGrade: Number(e.target.value) })}>
             {LEVELS.map((l) => <option key={l.grade} value={l.grade}>{l.gradeLabel}</option>)}
           </select>

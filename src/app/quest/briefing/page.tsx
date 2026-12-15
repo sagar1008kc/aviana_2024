@@ -56,7 +56,7 @@ function Briefing() {
           <div className="flex-1">
             <p className="eyebrow">{subject.name}</p>
             <h1 className="text-4xl font-bold">Level {level.level}</h1>
-            <p className="font-bold text-ink-soft">American {level.gradeLabel}</p>
+            <p className="font-bold text-ink-soft">Let&apos;s see what you know!</p>
           </div>
           <Quizzy mood={availability.available ? "wave" : "think"} size={96} className="hidden sm:block" />
         </div>
@@ -135,7 +135,7 @@ function Briefing() {
 
         </>
       )}
-      <p className="text-sm text-ink-mute">Avianaa levels follow American grade-level expectations for learning practice. They aren&apos;t official school placement tests.</p>
+      <p className="text-sm text-ink-mute">Levels go from 1 to 12. They are for learning practice, not official school tests.</p>
     </div>
   );
 }

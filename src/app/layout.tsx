@@ -4,7 +4,7 @@ import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: { default: "Avianaa — Learn, Play and Grow", template: "%s · Avianaa" },
-  description: "Free, ad-free learning for kids: Quizzy Quest levels for Grades 1–12, Superpower Academy life skills, mini games and Aviana Creation books. Progress stays on your device.",
+  description: "Free, ad-free learning for kids: Quizzy Quest Levels 1–12, Superpower Academy life skills, mini games and Aviana Creation books. Progress stays on your device.",
   applicationName: "Avianaa",
   metadataBase: new URL("https://www.avianaa.com"),
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
