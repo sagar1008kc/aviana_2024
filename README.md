@@ -34,7 +34,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full Phase 0 plan: ar
 
 ## Deploy
 
-Merging to `main` runs `.github/workflows/firebase-hosting-merge.yml`: install, typecheck, unit tests, `next build`, then deploy `./out` to Firebase Hosting (project `avianaaworld`, live channel). Pull requests get a preview channel. Hosting config is in `firebase.json` (static files, `/home` → `/games/` redirect, caching and security headers).
+Merging to `main` runs `.github/workflows/firebase-hosting-merge.yml`: install, typecheck, unit tests, `next build`, then deploy `./out` to Firebase Hosting (project `avianaa2024`, which serves www.avianaa.com). Automatic deploys need the repository secret `FIREBASE_SERVICE_ACCOUNT_AVIANAA2024`; without it the workflow builds and skips the deploy. To deploy by hand: `npm ci && npm run build && firebase deploy --only hosting`. Hosting config is in `firebase.json` (static files, `/home` → `/games/` redirect, caching and security headers).
 
 ## Run it
 
