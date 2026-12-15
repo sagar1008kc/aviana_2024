@@ -11,7 +11,7 @@ function Face({ cx, cy, r, color }: { cx: number; cy: number; r: number; color: 
     <>
       <circle cx={cx - 0.36 * r} cy={cy - 0.06 * r} r={w} fill={color} />
       <circle cx={cx + 0.36 * r} cy={cy - 0.06 * r} r={w} fill={color} />
-      <path d={`M${cx - 0.36 * r} ${cy + 0.3 * r}Q${cx} ${cy + 0.66 * r} ${cx + 0.36 * r} ${cy + 0.3 * r}`} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" />
+      <path d={`M${cx - 0.24 * r} ${cy + 0.3 * r}Q${cx} ${cy + 0.48 * r} ${cx + 0.24 * r} ${cy + 0.3 * r}`} fill="none" stroke={color} strokeWidth={0.11 * r} strokeLinecap="round" />
     </>
   );
 }
