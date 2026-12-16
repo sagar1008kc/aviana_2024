@@ -67,8 +67,8 @@ function PaintBlob({ seed, className = "" }: { seed: number; className?: string 
   );
 }
 
-/** Bright "Daily Challenge" button for the phone header: 5 quick questions at the child's usual level. */
-function DailyChallengeButton() {
+/** Daily Challenge link target: 5 quick questions at the child's usual level. */
+function useDailyHref() {
   const [href, setHref] = useState("/quest/");
   useEffect(() => {
     getProfile().then((p) => {
@@ -76,9 +76,41 @@ function DailyChallengeButton() {
       if (t) setHref(`/quest/play/?new=daily&subject=${t.subject}&grade=${t.grade}`);
     }, () => {});
   }, []);
+  return href;
+}
+
+/** Floating Daily Challenge button, bottom-right on every screen size. */
+function DailyChallengeFab() {
+  const href = useDailyHref();
   return (
-    <Link href={href} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-sun-500 px-3.5 py-1.5 font-display text-base font-semibold text-ink shadow-pop-sm transition active:translate-y-[2px] active:shadow-none lg:hidden">
-      <Icon name="star" size={18} className="animate-twinkle" /> Daily Challenge
+    <Link href={href} aria-label="Daily Challenge"
+      className="no-print group fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-3 z-30 flex items-center gap-2 rounded-full border-2 border-ink bg-sun-500 p-1.5 shadow-pop transition hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none lg:bottom-6 lg:right-6 lg:pr-5">
+      <span className="grid h-12 w-12 place-items-center rounded-full bg-white/70">
+        <Icon name="star" size={28} className="animate-twinkle text-ink" />
+      </span>
+      <span className="hidden font-display text-lg font-semibold text-ink lg:inline" aria-hidden="true">Daily Challenge</span>
+      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full border-2 border-ink bg-coral-600 px-1.5 text-[11px] font-extrabold uppercase leading-4 text-white lg:hidden" aria-hidden="true">Daily</span>
+    </Link>
+  );
+}
+
+/** Our own superpower badge (drawn here): a shield with a star. */
+function PowerBadge({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2.5 5 6.5v8c0 7 4.6 12.2 11 15 6.4-2.8 11-8 11-15v-8L16 2.5Z" fill="#FFC43D" stroke="#1D1640" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M16 6.2 8.4 9v5.6c0 5 3.1 8.8 7.6 11 4.5-2.2 7.6-6 7.6-11V9L16 6.2Z" fill="#FF6B57" />
+      <path d="m16 9.8 1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L16 9.8Z" fill="#fff" stroke="#1D1640" strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Eye-catching Superpowers button in the phone header. */
+function SuperpowersButton({ active }: { active: boolean }) {
+  return (
+    <Link href="/powers/" aria-current={active ? "page" : undefined}
+      className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-grape-600 py-1 pl-1.5 pr-3.5 font-display text-base font-semibold text-white shadow-pop-sm transition active:translate-y-[2px] active:shadow-none lg:hidden">
+      <PowerBadge /> Superpowers
     </Link>
   );
 }
@@ -178,11 +210,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
             <MoreMenu items={MORE_DESKTOP} pathname={pathname} variant="top" />
           </nav>
-          <DailyChallengeButton />
+          <SuperpowersButton active={isActive(pathname, "/powers/")} />
         </div>
       </header>
 
       <main id="main" className="mx-auto max-w-6xl px-4 pb-32 pt-5 lg:pb-16">{children}</main>
+      <DailyChallengeFab />
 
       <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-sky-200 bg-white lg:hidden">
         <ul className="mx-auto grid max-w-2xl grid-cols-7">

@@ -82,16 +82,20 @@ test("footer links to Terms & Privacy", async ({ page }) => {
   await expect(page.getByText(/not medical, psychological, safety, legal/)).toBeVisible();
 });
 
-test("settings are not in the navigation; phone header has the Daily Challenge", async ({ page }, info) => {
+test("settings are not in the navigation; Superpowers button and floating Daily Challenge", async ({ page }, info) => {
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: /Grown-ups/ })).toHaveCount(0);
   await expect(page.getByRole("banner").getByRole("link", { name: /Grown-ups|Settings/ })).toHaveCount(0);
+  const daily = page.getByRole("link", { name: "Daily Challenge" });
+  await expect(daily).toHaveAttribute("href", /new=daily/);
   if (info.project.name === "mobile") {
-    const daily = page.getByRole("banner").getByRole("link", { name: "Daily Challenge" });
-    await expect(daily).toHaveAttribute("href", /new=daily/);
-    await daily.click();
-    await expect(page).toHaveURL(/\/quest\/play\/\?new=daily/);
+    await page.getByRole("banner").getByRole("link", { name: "Superpowers" }).click();
+    await expect(page).toHaveURL(/\/powers\/$/);
+    await page.goto("/");
   }
+  await expect(daily).toHaveAttribute("href", /new=daily/);
+  await daily.click();
+  await expect(page).toHaveURL(/\/quest\/play\/\?new=daily/);
 });
 
 test("old Grown-ups address opens Settings", async ({ page }) => {

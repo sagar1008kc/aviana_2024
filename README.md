@@ -24,7 +24,8 @@ Avianaa is a free, mobile-first learning and assessment app for children in Amer
 | **Superpower Academy** | 18 life-skill "powers" in 6 realms (Heart, Friend, Safety, Choice, Leader, Money). Each is played, not read: interactive scene choices, flip-card tips, a hands-on training game, a Boss Challenge and a real-life mission. Badges level up bronze → silver → gold; gold needs a grown-up-confirmed mission and a review on a later day. Includes ranks, mood-based suggestions, on-device "Read to me" and a Champion certificate. |
 | **Brain Gym** | Patterns, Memory Lights, Odd One Out, Word Builder, Logic Lab, Imagine It |
 | **Diary** | 5 templates, mood, tags, stickers, drawing, calendar, search, filter, print, export |
-| **Games** (`/games/`) | The original avianaa.com games, rebuilt mobile-first: Tic-Tac-Toe, Memory Match, Trivia (Open Trivia DB, with built-in questions offline), Emoji Game, Hangman, Puzzle Master, Word Hint, Emoji Spinner, Rock-Paper-Scissors, Calculator and a Coding Survey for grown-ups. The old `/home` address redirects here. |
+| **Games** (`/games/`) | Connect Four, Picture Sudoku, Tic-Tac-Toe, Memory Match, Trivia (Avianaa's own questions), Hangman, Puzzle Master and Word Hint. The old `/home` address redirects here. |
+| **Tools** (`/tools/`) | Calculator, Timer & Stopwatch, Times Tables, Unit Converter, and Dice, Coin & Picker. |
 | **Books** (`/books/`) | Aviana Creation books with Amazon links and the YouTube channel (open in a new tab, with an "ask a grown-up" note). |
 | **Grown-ups** | Display name, extended time, daily plan, text size, motion, backup / restore / delete |
 
