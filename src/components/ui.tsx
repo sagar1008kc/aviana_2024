@@ -81,7 +81,7 @@ export function Dialog({ open, onClose, title, children, labelledBy = "dialog-ti
   }, [open]);
   return (
     <dialog ref={ref} aria-labelledby={labelledBy} onClose={onClose} onCancel={(e) => { e.preventDefault(); onClose(); }}
-      className="w-[min(92vw,32rem)] rounded-blob border-2 border-ink bg-white p-0 text-ink shadow-soft backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
+      className="max-h-[92dvh] w-[min(92vw,32rem)] overflow-y-auto rounded-blob border-2 border-ink bg-white p-0 text-ink shadow-soft backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
       {open && (
         <div className="animate-pop p-6">
           <h2 id={labelledBy} className="mb-3 text-2xl font-bold">{title}</h2>

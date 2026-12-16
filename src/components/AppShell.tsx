@@ -28,11 +28,13 @@ const DESKTOP: NavItem[] = [
   { href: "/powers/", label: "Powers", icon: "shield" },
   { href: "/games/", label: "Games", icon: "gamepad" },
   { href: "/books/", label: "Books", icon: "book" },
+  { href: "/tools/", label: "Tools", icon: "tools" },
 ];
 const MORE_MOBILE: NavItem[] = [
   { href: "/learn/", label: "Learning Lab", icon: "learn" },
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
+  { href: "/tools/", label: "Tools", icon: "tools" },
 ];
 const MORE_DESKTOP: NavItem[] = [
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },

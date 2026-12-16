@@ -8,25 +8,21 @@ import { Loading } from "@/components/ui";
 
 const loading = () => <Loading label="Loading game…" />;
 const COMPONENTS: Record<string, React.ComponentType> = {
+  "connect-four": dynamic(() => import("./ConnectFour"), { loading, ssr: false }),
+  "picture-sudoku": dynamic(() => import("./PictureSudoku"), { loading, ssr: false }),
   "tic-tac-toe": dynamic(() => import("./TicTacToe"), { loading, ssr: false }),
   memory: dynamic(() => import("./MemoryGame"), { loading, ssr: false }),
   trivia: dynamic(() => import("./Trivia"), { loading, ssr: false }),
-  emoji: dynamic(() => import("./EmojiGame"), { loading, ssr: false }),
   hangman: dynamic(() => import("./Hangman"), { loading, ssr: false }),
   "puzzle-master": dynamic(() => import("./PuzzleMaster"), { loading, ssr: false }),
   "word-hint": dynamic(() => import("./WordHint"), { loading, ssr: false }),
-  spinner: dynamic(() => import("./SpinnerGame"), { loading, ssr: false }),
-  "rock-paper-scissors": dynamic(() => import("./RockPaperScissors"), { loading, ssr: false }),
-  calculator: dynamic(() => import("./Calculator"), { loading, ssr: false }),
-  survey: dynamic(() => import("./Survey"), { loading, ssr: false }),
 };
 
 export function GamePlayer({ slug }: { slug: string }) {
   const game = getGame(slug)!;
   const Game = COMPONENTS[slug];
-  const kidGames = GAMES.filter((g) => !g.grownUps);
-  const i = kidGames.findIndex((g) => g.slug === slug);
-  const next = i >= 0 ? kidGames[(i + 1) % kidGames.length] : null;
+  const i = GAMES.findIndex((g) => g.slug === slug);
+  const next = i >= 0 ? GAMES[(i + 1) % GAMES.length] : null;
 
   return (
     <div className="space-y-5">

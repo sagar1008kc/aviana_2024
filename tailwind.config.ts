@@ -43,6 +43,7 @@ export default {
         wiggle: { "0%,100%": { transform: "rotate(0)" }, "25%": { transform: "rotate(-6deg)" }, "75%": { transform: "rotate(6deg)" } },
         rise: { "0%": { transform: "translateY(12px)", opacity: "0" }, "100%": { transform: "translateY(0)", opacity: "1" } },
         twinkle: { "0%,100%": { opacity: ".35", transform: "scale(.8)" }, "50%": { opacity: "1", transform: "scale(1.1)" } },
+        drop: { "0%": { transform: "translateY(-600%)" }, "70%": { transform: "translateY(0)" }, "85%": { transform: "translateY(-10%)" }, "100%": { transform: "translateY(0)" } },
       },
       animation: {
         float: "float 4s ease-in-out infinite",
@@ -50,6 +51,7 @@ export default {
         wiggle: "wiggle .6s ease-in-out",
         rise: "rise .45s ease-out both",
         twinkle: "twinkle 2.4s ease-in-out infinite",
+        drop: "drop .45s ease-in both",
       },
     },
   },
