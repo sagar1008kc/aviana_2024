@@ -3,13 +3,14 @@ import Link from "next/link";
 import { BOOKS, YOUTUBE_URL } from "@/content/books";
 import { Icon } from "@/components/Icon";
 import { PageTitle } from "@/components/ui";
+import { Bluebird } from "@/components/Brand";
 
-export const metadata: Metadata = { title: "Books", description: "Aviana Creation books for kids and families: affirmations, coloring and stories." };
+export const metadata: Metadata = { title: "Books", description: "Aviana Creation Kids Series books for kids and families: stories, affirmations and coloring." };
 
 export default function BooksPage() {
   return (
     <div className="space-y-8">
-      <PageTitle eyebrow="Aviana Creation" title="Books for kids and families">
+      <PageTitle eyebrow={<span className="inline-flex items-center gap-2"><Bluebird size={30} /> Aviana Creation Kids Series</span>} title="Books for kids and families">
         <p>Inspiring books to read, color and share together.</p>
       </PageTitle>
 

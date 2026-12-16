@@ -44,16 +44,14 @@ export default function Home() {
   const daily = dailyChallengeTarget(profile.homeGrade);
   const dailyDone = attempts.some((a) => a.mode === "daily" && dayOf(a.startedAt) === today && a.status === "submitted");
   const name = profile.displayName.trim();
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
   return (
     <div className="space-y-8">
       {!noticeSeen && (
-        <div className="flex flex-wrap items-start gap-3 rounded-blob border-2 border-sky-600 bg-sky-50 p-4" role="note">
-          <Icon name="shield" className="mt-0.5 shrink-0 text-sky-700" />
-          <p className="flex-1 text-sm sm:text-base"><strong>Your progress is saved on this device.</strong> It won&apos;t move to another browser or device by itself. You can save a backup in <Link className="link" href="/settings/">Settings</Link>.</p>
-          <button className="btn btn-ghost btn-sm" onClick={async () => { await setMeta("storageNoticeSeen", true); reload(); }}>Got it</button>
+        <div className="flex items-center gap-2 rounded-2xl border-2 border-sky-200 bg-sky-50 px-3 py-2" role="note">
+          <Icon name="shield" size={18} className="shrink-0 text-sky-700" />
+          <p className="flex-1 text-sm leading-snug">Progress is saved on this device. Back it up in <Link className="link" href="/settings/">Settings</Link>.</p>
+          <button className="btn btn-ghost btn-sm shrink-0" onClick={async () => { await setMeta("storageNoticeSeen", true); reload(); }}>Got it</button>
         </div>
       )}
 
@@ -61,7 +59,6 @@ export default function Home() {
         <Quizzy mood="wave" size={84} className="shrink-0 animate-float sm:hidden" />
         <Quizzy mood="wave" size={120} className="hidden shrink-0 animate-float sm:block" title="Quizzy waving hello" />
         <div className="min-w-0 flex-1">
-          <p className="eyebrow">{greeting}</p>
           <h1 className="text-balance text-3xl font-bold sm:text-5xl">Hi{name ? `, ${name}` : ", explorer"}! Ready to learn something new?</h1>
         </div>
       </section>
