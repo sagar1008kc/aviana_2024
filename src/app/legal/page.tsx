@@ -39,7 +39,7 @@ export default function LegalPage() {
           <p><strong>Information stored on your device.</strong> At present, learning progress, certificates, scores, diary entries and settings are saved in your browser on your device. You can download a backup or delete this information at any time from the <Link className="link" href="/settings/">Settings</Link> page, or by clearing your browser&apos;s data.</p>
           <p><strong>Personal information.</strong> Children should not enter personal details such as full names, addresses, phone numbers, school names or photos. The optional name for certificates can be a first name or nickname.</p>
           <p><strong>Technical information.</strong> Like most websites, our hosting and service providers may automatically process technical information, such as IP address, browser type and pages requested, to deliver, secure and maintain the Site.</p>
-          <p><strong>Other websites and services.</strong> Some features use or link to third parties, for example the Trivia game&apos;s question service, and links to Amazon and YouTube. Their own terms and privacy policies apply, and we are not responsible for their content or practices.</p>
+          <p><strong>Other websites and services.</strong> Some pages link to third parties, such as Amazon and YouTube. Their own terms and privacy policies apply, and we are not responsible for their content or practices.</p>
           <p><strong>Changes.</strong> If we add features that collect or store personal information, such as accounts, we will update this page before those features go live and, where the law requires, obtain a parent&apos;s or guardian&apos;s consent before collecting personal information from a child.</p>
         </Section>
 

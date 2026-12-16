@@ -1,8 +1,4 @@
-/**
- * Avianaa mini games, mobile-first and kid-friendly. Everything runs in the browser and nothing
- * is sent anywhere, except Trivia, which asks the free Open Trivia Database for
- * questions (with built-in questions when it can't be reached).
- */
+/** Avianaa mini games: original, mobile-first and kid-friendly. Everything runs in the browser. */
 export interface GameInfo {
   slug: string;
   title: string;

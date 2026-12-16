@@ -35,8 +35,7 @@ test("memory: two flips count as one move", async ({ page }) => {
   await expect(page.locator("dd").first()).toHaveText("1");
 });
 
-test("trivia works offline with built-in questions", async ({ page }) => {
-  await page.route("https://opentdb.com/**", (r) => r.abort());
+test("trivia: 10 questions from Avianaa's own question bank", async ({ page }) => {
   await page.goto("/games/trivia/");
   await page.getByRole("button", { name: "Play 10 questions" }).click();
   for (let i = 0; i < 10; i++) {
