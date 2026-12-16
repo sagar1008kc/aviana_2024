@@ -15,7 +15,7 @@ interface NavItem { href: string; label: string; icon: string; page?: boolean }
 /** Little Learners (ages 3–8): the Phaser games built from little-learners/ into /little-learners/. */
 const LITTLE_LEARNERS_HREF = "/little-learners/";
 
-/** Bottom bar on phones (Little Learners and More follow these). */
+/** Bottom bar on phones (More follows these; Little Learners sits in the phone header). */
 const MOBILE: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/quest/", label: "Quest", icon: "quest" },
@@ -110,20 +110,21 @@ function LittleLearnersBadge({ size = 28 }: { size?: number }) {
 }
 
 /**
- * Little Learners (ages 3–8 games), just before More in both navigation bars:
+ * Little Learners (ages 3–8 games): next to the logo in the phone header, and
+ * just before More in the top navigation on large screens:
  * the same style as the other items, with an animated badge and a shimmering
  * name. It is a separate static page, so it is a plain link (full page load),
  * not a Next route.
  */
 const SHIMMER = "animate-shimmer bg-[linear-gradient(90deg,#2E7F28_0%,#2E7F28_35%,#0B8A6C_45%,#B57A00_50%,#0B8A6C_55%,#2E7F28_65%,#2E7F28_100%)] bg-[length:250%_100%] bg-clip-text text-transparent";
 
-function LittleLearnersNavItem({ variant }: { variant: "bar" | "top" }) {
-  if (variant === "bar") {
+function LittleLearnersNavItem({ variant }: { variant: "header" | "top" }) {
+  if (variant === "header") {
     return (
       <a href={LITTLE_LEARNERS_HREF}
-        className="flex min-h-16 flex-col items-center justify-start pt-2 gap-0.5 px-0 text-[12px] font-extrabold leading-[1.1]">
-        <span className="grid h-8 w-12 place-items-center"><LittleLearnersBadge size={24} /></span>
-        <span className={`text-center ${SHIMMER}`}>Little Learners</span>
+        className="ml-auto flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-2 py-1 font-display text-lg font-semibold lg:hidden">
+        <LittleLearnersBadge size={28} />
+        <span className={SHIMMER}>Little Learners</span>
       </a>
     );
   }
@@ -236,6 +237,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <LittleLearnersNavItem variant="top" />
             <MoreMenu items={MORE} pathname={pathname} variant="top" />
           </nav>
+          <LittleLearnersNavItem variant="header" />
         </div>
       </header>
 
@@ -243,7 +245,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <DailyChallengeFab />
 
       <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-sky-200 bg-white lg:hidden">
-        <ul className="mx-auto grid max-w-2xl grid-cols-7">
+        <ul className="mx-auto grid max-w-2xl grid-cols-6">
           {MOBILE.map((n, i) => {
             const active = isActive(pathname, n.href);
             return (
@@ -256,7 +258,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </li>
             );
           })}
-          <li><LittleLearnersNavItem variant="bar" /></li>
           <li><MoreMenu items={MORE} pathname={pathname} variant="bar" /></li>
         </ul>
       </nav>
