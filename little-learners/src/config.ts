@@ -1,0 +1,82 @@
+// Shared constants for the Magic Meadow.
+
+/** Art is rasterised at this multiple of its logical size, then scaled down, so it stays sharp when zoomed. */
+export const RES = 2;
+
+/** Logical world size. The view always shows the full height of the meadow. */
+export const WORLD_W = 4400;
+export const WORLD_H = 720;
+/** Where the hero's feet rest. */
+export const GROUND_Y = 640;
+/** Top edge of the grass (anything tapped below this, on empty grass, plants a flower). */
+export const GRASS_TOP = 598;
+
+/** Device pixel ratio used for the canvas (capped for speed on big phones). */
+export const DPR = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+
+export const FONT = '"Fredoka Variable", "Fredoka", "Nunito", system-ui, sans-serif';
+
+export const BRAND_GREEN = 0x22b573;
+
+/** Touch / on-screen control state, written by the UI scene and read by the World scene. */
+export const controls = { left: false, right: false, jump: false };
+
+export type ColorName = "red" | "orange" | "yellow" | "green" | "blue" | "purple" | "pink" | "white" | "brown";
+
+export const COLOR_HEX: Record<ColorName, string> = {
+  red: "#e53935",
+  orange: "#fb8c00",
+  yellow: "#fdd835",
+  green: "#43a047",
+  blue: "#1e88e5",
+  purple: "#8e24aa",
+  pink: "#ec407a",
+  white: "#ffffff",
+  brown: "#8d6e63",
+};
+
+/** Things a child can tap to learn about. */
+export interface Learnable {
+  kind: "animal" | "flower" | "butterfly" | "tree" | "island" | "bush" | "sky" | "land" | "water" | "hero";
+  name: string; // "Goat"
+  colors: ColorName[]; // what colors a child could call it
+  sound?: string; // "Maa maa"
+  lines: string[]; // spoken in turn, one per tap
+}
+
+export function vibrate(ms = 12) {
+  try {
+    navigator.vibrate?.(ms);
+  } catch {
+    /* not supported */
+  }
+}
+
+const SAVE_KEY = "avianaa-little-learners-v1";
+export type Age = "little" | "big";
+export interface Save {
+  stars: number;
+  quests: number;
+  music: boolean;
+  age: Age;
+  played: Record<string, number>; // rounds finished per game
+}
+function loadSave(): Save {
+  const base: Save = { stars: 0, quests: 0, music: true, age: "little", played: {} };
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) return { ...base, ...JSON.parse(raw) };
+  } catch {
+    /* private mode */
+  }
+  return base;
+}
+/** One shared save for every game, kept only on this device. */
+export const save: Save = loadSave();
+export function persist() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+  } catch {
+    /* ignore */
+  }
+}

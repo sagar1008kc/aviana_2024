@@ -1,0 +1,50 @@
+import Phaser from "phaser";
+import "@fontsource-variable/fredoka";
+import { DPR } from "./config";
+import { Boot } from "./scenes/Boot";
+import { Hub } from "./scenes/Hub";
+import { Bubbles } from "./scenes/Bubbles";
+import { Orchard } from "./scenes/Orchard";
+import { Memory } from "./scenes/Memory";
+import { Spell } from "./scenes/Spell";
+import { Sky } from "./scenes/Sky";
+import { World } from "./scenes/World";
+import { UI } from "./scenes/UI";
+
+async function start() {
+  try {
+    await Promise.race([document.fonts.load('600 40px "Fredoka Variable"'), new Promise((r) => setTimeout(r, 2500))]);
+  } catch {
+    /* fall back to system font */
+  }
+
+  const game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: "game",
+    backgroundColor: "#dcebf2",
+    scale: {
+      mode: Phaser.Scale.NONE,
+      width: Math.round(window.innerWidth * DPR),
+      height: Math.round(window.innerHeight * DPR),
+      zoom: 1 / DPR,
+    },
+    physics: { default: "arcade", arcade: { gravity: { x: 0, y: 1500 }, debug: false } },
+    input: { activePointers: 4 },
+    render: { antialias: true, powerPreference: "high-performance" },
+    scene: [Boot, Hub, Sky, World, UI, Bubbles, Orchard, Memory, Spell],
+  });
+
+  let t: number | undefined;
+  const fit = () => {
+    game.scale.resize(Math.round(window.innerWidth * DPR), Math.round(window.innerHeight * DPR));
+    game.scale.setZoom(1 / DPR);
+  };
+  window.addEventListener("resize", () => {
+    window.clearTimeout(t);
+    t = window.setTimeout(fit, 60);
+  });
+  window.addEventListener("orientationchange", () => window.setTimeout(fit, 250));
+  (window as unknown as { __game: Phaser.Game }).__game = game;
+}
+
+void start();
