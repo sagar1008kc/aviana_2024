@@ -97,28 +97,46 @@ test("old Grown-ups address opens Settings", async ({ page }) => {
   await expect(page).toHaveURL(/\/settings\/$/);
 });
 
-test("navigation reaches every main section", async ({ page }, info) => {
-  const mobile = info.project.name === "mobile";
+test("navigation reaches every main section", async ({ page }) => {
   await page.goto("/");
-  // [link name, heading, lives under "More" on phones, lives under "More" on desktop]
-  const sections: [string, string | RegExp, boolean, boolean][] = [
-    ["Quest", /Discover Your Level/, false, false],
-    ["Learning Lab", "Your Learning Lab", true, true],
-    ["Powers", /Be Brave/, false, false],
-    ["Games", "Ready to play?", false, false],
-    ["Books", "Books for kids and families", false, false],
-    ["Tools", "Handy tools", true, true],
-    ["Brain Gym", "Warm up your brain", true, true],
-    ["My Diary", "Daily life & learning journal", true, true],
-    ["My Progress", "Look how you're growing", true, true],
-    ["Home", /Ready to learn/, false, false],
+  // [link name, heading, lives under "More" (the same on phones and desktop)]
+  const sections: [string, string | RegExp, boolean][] = [
+    ["Quest", /Discover Your Level/, false],
+    ["Learning Lab", "Your Learning Lab", true],
+    ["Powers", /Be Brave/, false],
+    ["Games", "Ready to play?", false],
+    ["Books", "Books for kids and families", false],
+    ["Tools", "Handy tools", true],
+    ["Brain Gym", "Warm up your brain", true],
+    ["My Diary", "Daily life & learning journal", true],
+    ["My Progress", "Look how you're growing", true],
+    ["Home", /Ready to learn/, false],
   ];
-  for (const [name, heading, moreMobile, moreDesktop] of sections) {
-    const nav = page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
-    if (mobile ? moreMobile : moreDesktop) await nav.getByRole("button", { name: "More" }).click();
-    await nav.getByRole("link", { name, exact: true }).click();
+  for (const [name, heading, underMore] of sections) {
+    if (underMore) {
+      await page.getByRole("button", { name: /More/ }).filter({ visible: true }).click();
+      await page.getByRole("link", { name, exact: true }).filter({ visible: true }).click();
+    } else {
+      await page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name, exact: true }).click();
+    }
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
   }
+});
+
+test("phones: logo, Little Learners and More share one header line", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "phone header only");
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  const boxes = await Promise.all([
+    header.getByRole("link", { name: "Avianaa home" }),
+    header.getByRole("link", { name: "Little Learners" }),
+    header.getByRole("button", { name: /More/ }).filter({ visible: true }),
+  ].map((l) => l.boundingBox()));
+  const mids = boxes.map((b) => b!.y + b!.height / 2);
+  for (const m of mids) expect(Math.abs(m - mids[0])).toBeLessThan(4);
+  expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
+  expect(boxes[2]!.x).toBeGreaterThan(boxes[1]!.x);
+  await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("button", { name: /More/ })).toHaveCount(0);
 });
 
 for (const path of ["/", "/quest/", "/quest/?subject=math", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", "/legal/", ...["connect-four", "picture-sudoku", "tic-tac-toe", "memory", "trivia", "hangman", "puzzle-master", "word-hint"].map((g) => `/games/${g}/`), "/tools/", ...["calculator", "timer", "times-tables", "converter", "dice"].map((t) => `/tools/${t}/`)]) {

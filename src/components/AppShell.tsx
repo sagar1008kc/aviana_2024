@@ -9,13 +9,12 @@ import { applyPreferences, readPreferences } from "@/lib/preferences";
 import { getProfile } from "@/lib/db";
 import { dailyChallengeTarget } from "@/lib/quest";
 
-/** `page: true` marks a separate static page (not a Next route), opened with a full page load. */
-interface NavItem { href: string; label: string; icon: string; page?: boolean }
+interface NavItem { href: string; label: string; icon: string }
 
 /** Little Learners (ages 3–8): the Phaser games built from little-learners/ into /little-learners/. */
 const LITTLE_LEARNERS_HREF = "/little-learners/";
 
-/** Bottom bar on phones (More follows these; Little Learners sits in the phone header). */
+/** Bottom bar on phones (Little Learners and More sit in the phone header). */
 const MOBILE: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/quest/", label: "Quest", icon: "quest" },
@@ -122,7 +121,7 @@ function LittleLearnersNavItem({ variant }: { variant: "header" | "top" }) {
   if (variant === "header") {
     return (
       <a href={LITTLE_LEARNERS_HREF}
-        className="ml-auto flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-2 py-1 font-display text-lg font-semibold lg:hidden">
+        className="ml-auto flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-1 py-1 font-display text-base font-semibold min-[380px]:gap-2 min-[380px]:text-lg lg:hidden">
         <LittleLearnersBadge size={28} />
         <span className={SHIMMER}>Little Learners</span>
       </a>
@@ -145,11 +144,11 @@ function isActive(pathname: string, href: string) {
 /** Routes that need full focus: no navigation chrome at all. */
 const FOCUS_ROUTES = ["/quest/play"];
 
-function MoreMenu({ items, pathname, variant }: { items: NavItem[]; pathname: string; variant: "bar" | "top" }) {
+/** The More dropdown: in the top navigation on large screens, and in the phone header. */
+function MoreMenu({ items, pathname, id }: { items: NavItem[]; pathname: string; id: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const active = items.some((n) => isActive(pathname, n.href));
-  const id = `more-${variant}`;
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
@@ -161,48 +160,28 @@ function MoreMenu({ items, pathname, variant }: { items: NavItem[]; pathname: st
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
   }, [open]);
 
-  const links = (
-    <ul id={id} className={variant === "bar"
-      ? "fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 grid animate-rise grid-cols-2 gap-2 rounded-blob border-2 border-ink bg-white p-3 shadow-soft"
-      : "absolute right-0 top-full z-40 mt-2 w-56 animate-rise space-y-1 rounded-2xl border-2 border-ink bg-white p-2 shadow-soft"}>
-      {items.map((n, i) => {
-        const on = isActive(pathname, n.href);
-        const cls = `relative isolate flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 font-display text-lg font-semibold ${on ? "text-sky-700" : "text-ink hover:bg-paper"}`;
-        return (
-          <li key={n.href}>
-            {n.page ? (
-              <a href={n.href} className={cls}><Icon name={n.icon} size={22} />{n.label}</a>
-            ) : (
-              <Link href={n.href} aria-current={on ? "page" : undefined} className={cls}>
-                {on && <PaintBlob seed={i + 2} />}
-                <Icon name={n.icon} size={22} />{n.label}
-              </Link>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-
-  if (variant === "bar") {
-    return (
-      <div ref={ref}>
-        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
-          className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-[12px] font-extrabold leading-[1.1] ${active || open ? "text-sky-700" : "text-ink-mute"}`}>
-          <span className="relative isolate grid h-8 w-12 place-items-center">{(active || open) && <PaintBlob seed={5} />}<Icon name={open ? "x" : "more"} size={22} /></span>
-          <span>More</span>
-        </button>
-        {open && links}
-      </div>
-    );
-  }
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative shrink-0">
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
-        className={`relative isolate flex items-center gap-1 rounded-xl px-3 py-2 font-display text-[17px] font-semibold transition-colors ${active ? "text-sky-700" : "text-ink-soft hover:bg-white"}`}>
+        className={`relative isolate flex min-h-11 items-center gap-1 rounded-xl px-2 py-2 font-display text-[17px] font-semibold transition-colors xl:px-3 ${active ? "text-sky-700" : "text-ink-soft hover:bg-white"}`}>
         {active && <PaintBlob seed={6} />}More <Icon name={open ? "chevronUp" : "chevronDown"} size={18} />
       </button>
-      {open && links}
+      {open && (
+        <ul id={id} className="absolute right-0 top-full z-40 mt-2 w-56 animate-rise space-y-1 rounded-2xl border-2 border-ink bg-white p-2 shadow-soft">
+          {items.map((n, i) => {
+            const on = isActive(pathname, n.href);
+            return (
+              <li key={n.href}>
+                <Link href={n.href} aria-current={on ? "page" : undefined}
+                  className={`relative isolate flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 font-display text-lg font-semibold ${on ? "text-sky-700" : "text-ink hover:bg-paper"}`}>
+                  {on && <PaintBlob seed={i + 2} />}
+                  <Icon name={n.icon} size={22} />{n.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
@@ -235,9 +214,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               );
             })}
             <LittleLearnersNavItem variant="top" />
-            <MoreMenu items={MORE} pathname={pathname} variant="top" />
+            <MoreMenu items={MORE} pathname={pathname} id="more-top" />
           </nav>
           <LittleLearnersNavItem variant="header" />
+          <div className="lg:hidden"><MoreMenu items={MORE} pathname={pathname} id="more-header" /></div>
         </div>
       </header>
 
@@ -245,7 +225,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <DailyChallengeFab />
 
       <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-sky-200 bg-white lg:hidden">
-        <ul className="mx-auto grid max-w-2xl grid-cols-6">
+        <ul className="mx-auto grid max-w-2xl grid-cols-5">
           {MOBILE.map((n, i) => {
             const active = isActive(pathname, n.href);
             return (
@@ -258,7 +238,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </li>
             );
           })}
-          <li><MoreMenu items={MORE} pathname={pathname} variant="bar" /></li>
         </ul>
       </nav>
 
