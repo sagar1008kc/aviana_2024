@@ -11,7 +11,7 @@ test("home links to games and books", async ({ page }) => {
 
 test("games hub lists every game and the old /home address still works", async ({ page }) => {
   await page.goto("/games/");
-  for (const t of ["Tic-Tac-Toe", "Memory Match", "Trivia", "Emoji Game", "Hangman", "Puzzle Master", "Word Hint", "Emoji Spinner", "Rock, Paper, Scissors", "Calculator", "Coding Survey"]) {
+  for (const t of ["Connect Four", "Picture Sudoku", "Tic-Tac-Toe", "Memory Match", "Trivia", "Hangman", "Puzzle Master", "Word Hint"]) {
     await expect(page.getByRole("link", { name: new RegExp(t.replace(/[,]/g, ",")) }).first()).toBeVisible();
   }
   await page.getByRole("radio", { name: "5 stars" }).click();
@@ -47,13 +47,6 @@ test("trivia works offline with built-in questions", async ({ page }) => {
   await expect(page.getByText(/You scored \d+ out of 10/)).toBeVisible();
 });
 
-test("emoji game ends after 10 taps", async ({ page }) => {
-  await page.goto("/games/emoji/");
-  await page.getByRole("button", { name: "Start game" }).click();
-  for (let i = 0; i < 10; i++) await page.getByRole("button", { name: /^Tap / }).first().click();
-  await expect(page.getByText(/Game over! You scored/)).toBeVisible();
-});
-
 test("hangman: letters can be guessed by tapping or typing", async ({ page }) => {
   await page.goto("/games/hangman/");
   await page.getByRole("button", { name: "Letter E", exact: true }).click();
@@ -79,26 +72,51 @@ test("word hint: a wrong guess reveals the next clue", async ({ page }) => {
   await expect(page.getByText(/Clue 2:/)).toBeVisible();
 });
 
-test("spinner, rock-paper-scissors and calculator", async ({ page }) => {
-  await page.goto("/games/spinner/");
-  await page.getByRole("button", { name: "Spin" }).click();
-  await page.waitForTimeout(300);
-  await page.getByRole("button", { name: "Stop" }).click();
-  await expect(page.getByText(/points!|No match|DIAMONDS/)).toBeVisible();
-
-  await page.goto("/games/rock-paper-scissors/");
-  await page.getByRole("button", { name: "Rock", exact: true }).click();
-  await expect(page.getByText(/You win!|Computer wins|It's a draw!/)).toBeVisible();
-
-  await page.goto("/games/calculator/");
-  for (const k of ["7", "times", "8", "equals"]) await page.getByRole("button", { name: k, exact: true }).click();
-  await expect(page.getByLabel("Answer")).toHaveText("56");
+test("connect four: your disc drops and the computer answers", async ({ page }) => {
+  await page.goto("/games/connect-four/");
+  await page.getByRole("button", { name: "Drop in column 4" }).click();
+  await expect(page.getByText(/1 yellow and 1 red discs/)).toBeAttached();
+  await expect(page.getByText("Your turn: tap a column")).toBeVisible();
 });
 
-test("survey asks for required answers", async ({ page }) => {
-  await page.goto("/games/survey/");
-  await page.getByRole("button", { name: "Submit survey" }).click();
-  await expect(page.getByText(/Please answer the \d+ required questions?/)).toBeVisible();
+test("picture sudoku: place a picture and use a hint", async ({ page }) => {
+  await page.goto("/games/picture-sudoku/");
+  await page.getByRole("gridcell", { name: /empty/ }).first().click();
+  await page.getByRole("button", { name: "Place Dog" }).click();
+  await expect(page.getByRole("gridcell", { name: /Dog/ }).first()).toBeVisible();
+  await page.getByRole("button", { name: /Hint/ }).click();
+  await page.getByRole("button", { name: "Big (6×6)" }).click();
+  await expect(page.getByRole("gridcell")).toHaveCount(36);
+});
+
+test("tools: hub, calculator, timer, times tables, converter, dice", async ({ page }) => {
+  await page.goto("/tools/");
+  for (const t of ["Calculator", "Timer & Stopwatch", "Times Tables", "Unit Converter", "Dice, Coin & Picker"]) await expect(page.getByRole("link", { name: new RegExp(t) })).toBeVisible();
+
+  await page.goto("/tools/calculator/");
+  for (const k of ["7", "times", "8", "equals"]) await page.getByRole("button", { name: k, exact: true }).click();
+  await expect(page.getByLabel("Answer")).toHaveText("56");
+
+  await page.goto("/tools/timer/");
+  await page.getByRole("button", { name: "1 min" }).click();
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+  await page.getByRole("tab", { name: "stopwatch" }).click();
+  await page.getByRole("button", { name: "Start" }).click();
+  await page.waitForTimeout(300);
+  await page.getByRole("button", { name: "Stop" }).click();
+  await expect(page.getByRole("timer")).not.toHaveText("00:00.0");
+
+  await page.goto("/tools/times-tables/");
+  await page.getByRole("button", { name: "7", exact: true }).click();
+  await expect(page.getByText("7 × 8 = 56")).toBeVisible();
+
+  await page.goto("/tools/converter/");
+  await expect(page.getByRole("status")).toContainText("10 centimeters = 3.937 inches");
+
+  await page.goto("/tools/dice/");
+  await page.getByRole("button", { name: "Flip" }).click();
+  await expect(page.getByText(/It's (Heads|Tails)!/)).toBeVisible();
 });
 
 test("books link out to Amazon and YouTube in a new tab", async ({ page }) => {

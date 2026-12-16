@@ -87,7 +87,9 @@ test("settings are not in the navigation; phone header has the Daily Challenge",
   await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: /Grown-ups/ })).toHaveCount(0);
   await expect(page.getByRole("banner").getByRole("link", { name: /Grown-ups|Settings/ })).toHaveCount(0);
   if (info.project.name === "mobile") {
-    await page.getByRole("banner").getByRole("link", { name: "Daily Challenge" }).click();
+    const daily = page.getByRole("banner").getByRole("link", { name: "Daily Challenge" });
+    await expect(daily).toHaveAttribute("href", /new=daily/);
+    await daily.click();
     await expect(page).toHaveURL(/\/quest\/play\/\?new=daily/);
   }
 });
@@ -107,6 +109,7 @@ test("navigation reaches every main section", async ({ page }, info) => {
     ["Powers", /Be Brave/, false, false],
     ["Games", "Ready to play?", false, false],
     ["Books", "Books for kids and families", false, false],
+    ["Tools", "Handy tools", true, false],
     ["Brain Gym", "Warm up your brain", true, true],
     ["My Diary", "Daily life & learning journal", true, true],
     [mobile ? "Progress" : "My Progress", "Look how you're growing", false, true],
@@ -120,7 +123,7 @@ test("navigation reaches every main section", async ({ page }, info) => {
   }
 });
 
-for (const path of ["/", "/quest/", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", "/legal/", ...["tic-tac-toe", "memory", "trivia", "emoji", "hangman", "puzzle-master", "word-hint", "spinner", "rock-paper-scissors", "calculator", "survey"].map((g) => `/games/${g}/`)]) {
+for (const path of ["/", "/quest/", "/quest/?subject=math", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", "/legal/", ...["connect-four", "picture-sudoku", "tic-tac-toe", "memory", "trivia", "hangman", "puzzle-master", "word-hint"].map((g) => `/games/${g}/`), "/tools/", ...["calculator", "timer", "times-tables", "converter", "dice"].map((t) => `/tools/${t}/`)]) {
   test(`accessibility: no serious axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");

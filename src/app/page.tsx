@@ -94,11 +94,11 @@ export default function Home() {
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-sky-500 text-white"><Icon name="gamepad" size={24} /></span>
             <div className="min-w-0 flex-1">
               <h2 className="text-2xl font-bold leading-tight">Mini Games</h2>
-              <p className="text-sm text-ink-soft">Tic-Tac-Toe, Memory, Trivia, Hangman and more</p>
+              <p className="text-sm text-ink-soft">Connect Four, Picture Sudoku, Trivia and more</p>
             </div>
           </div>
           <div className="grid grid-cols-4 gap-2" aria-hidden="true">
-            {GAMES.filter((g) => !g.grownUps).slice(0, 4).map((g) => (
+            {GAMES.slice(0, 4).map((g) => (
               <img key={g.slug} src={g.image} alt="" width={160} height={160} loading="lazy" className="aspect-square w-full rounded-xl border-2 border-ink/10 object-cover" />
             ))}
           </div>
@@ -196,6 +196,7 @@ export default function Home() {
           { href: "/brain-gym/", title: "Brain Gym", text: "Puzzle workouts", icon: "brain", color: "bg-coral-500 text-white" },
           { href: "/diary/", title: "My Diary", text: diary.some((d) => d.date === today) ? "You wrote today ✨" : "Write about today", icon: "diary", color: "bg-berry-500 text-white" },
           { href: "/progress/", title: "My Progress", text: "See yourself grow", icon: "progress", color: "bg-sky-500 text-white" },
+          { href: "/tools/", title: "Tools", text: "Calculator, timer & more", icon: "tools", color: "bg-ocean-500 text-white" },
           { href: "/progress/#certificates", title: "Certificates", text: certs.length ? `${certs.length} earned!` : "Complete a level", icon: "trophy", color: "bg-sun-500 text-ink" },
         ].map((t) => (
           <Link key={t.title} href={t.href} className="card flex min-h-32 flex-col gap-2 p-4 hover:bg-paper">

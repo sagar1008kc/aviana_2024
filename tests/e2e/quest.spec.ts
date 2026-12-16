@@ -107,3 +107,18 @@ test.describe("Explore mode and Learning Lab", () => {
     await expect(page.getByRole("button", { name: /Question 1 of 5/ })).toBeVisible();
   });
 });
+
+test("quest home: tapping a subject opens the level picker", async ({ page }) => {
+  await page.goto("/quest/");
+  await page.getByRole("button", { name: /Math/ }).first().click();
+  const dialog = page.getByRole("dialog", { name: "Pick your level" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /Level 1, suggested/ })).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+
+  await page.goto("/quest/?subject=math");
+  await expect(page.getByRole("dialog", { name: "Pick your level" })).toBeVisible();
+  await page.getByRole("link", { name: /Level 3/ }).click();
+  await expect(page.getByRole("heading", { name: "Level 3" })).toBeVisible();
+});
