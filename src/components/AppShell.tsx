@@ -28,7 +28,6 @@ const MOBILE: NavItem[] = [
 const DESKTOP: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/quest/", label: "Quest", icon: "quest" },
-  { href: "/learn/", label: "Learn", icon: "learn" },
   { href: "/powers/", label: "Powers", icon: "shield" },
   { href: "/games/", label: "Games", icon: "gamepad" },
   { href: "/books/", label: "Books", icon: "book" },
@@ -41,6 +40,7 @@ const MORE_MOBILE: NavItem[] = [
   { href: "/tools/", label: "Tools", icon: "tools" },
 ];
 const MORE_DESKTOP: NavItem[] = [
+  { href: "/learn/", label: "Learning Lab", icon: "learn" },
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
   { href: "/progress/", label: "My Progress", icon: "progress" },
@@ -98,30 +98,50 @@ function DailyChallengeFab() {
   );
 }
 
-/** Our own Little Learners badge (drawn here): a sunny circle with a sprout and a sparkle. */
+/**
+ * Our own Little Learners badge (drawn here): a sunny circle with a sprout
+ * that sways, a sparkle that twinkles and a soft glow that pulses, to draw
+ * little eyes. Reduced-motion settings stop all of it (see globals.css).
+ */
 function LittleLearnersBadge({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
-      <circle cx="16" cy="16" r="13.5" fill="#FFC43D" stroke="#1D1640" strokeWidth="2.2" />
-      <path d="M16 25v-8.5" stroke="#1D1640" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M16 17c0-4-3-6.5-7.5-6.5 0 4.2 3 6.5 7.5 6.5Z" fill="#4CB944" stroke="#1D1640" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M16 14.5c0-3.8 2.6-6.4 7-6.4 0 3.8-2.6 6.4-7 6.4Z" fill="#99EDD2" stroke="#1D1640" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="m24.5 19.5.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7Z" fill="#fff" stroke="#1D1640" strokeWidth="1" strokeLinejoin="round" className="animate-twinkle" style={{ transformOrigin: "24.5px 22px" }} />
-    </svg>
+    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} aria-hidden="true">
+      <span className="absolute inset-0 animate-glow rounded-full bg-sun-500" />
+      <svg width={size} height={size} viewBox="0 0 32 32" className="relative overflow-visible">
+        <circle cx="16" cy="16" r="13.5" fill="#FFC43D" stroke="#1D1640" strokeWidth="2.2" />
+        <g className="animate-sway" style={{ transformBox: "view-box", transformOrigin: "16px 25px" }}>
+          <path d="M16 25v-8.5" stroke="#1D1640" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M16 17c0-4-3-6.5-7.5-6.5 0 4.2 3 6.5 7.5 6.5Z" fill="#4CB944" stroke="#1D1640" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M16 14.5c0-3.8 2.6-6.4 7-6.4 0 3.8-2.6 6.4-7 6.4Z" fill="#99EDD2" stroke="#1D1640" strokeWidth="1.8" strokeLinejoin="round" />
+        </g>
+        <path d="m25.5 1.5.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2Z" fill="#fff" stroke="#1D1640" strokeWidth="1" strokeLinejoin="round"
+          className="animate-twinkle" style={{ transformBox: "fill-box", transformOrigin: "center" }} />
+      </svg>
+    </span>
   );
 }
 
 /**
- * Eye-catching Little Learners button (ages 3–8 games). It sits in the phone
- * header, and leads the top navigation on large screens. It is a separate
- * static page, so it is a plain link (full page load), not a Next route.
+ * Little Learners (ages 3–8 games): a pill in the phone header, and the first
+ * item of the top navigation on large screens (same style as the other items,
+ * with an animated badge and a shimmering name). It is a separate static
+ * page, so it is a plain link (full page load), not a Next route.
  */
-function LittleLearnersButton({ variant }: { variant: "header" | "nav" }) {
-  const base = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-ink bg-leaf-600 py-1 pl-1 pr-3.5 font-display font-semibold text-white shadow-pop-sm transition hover:-translate-y-0.5 hover:bg-leaf-700 active:translate-y-[2px] active:shadow-none";
+function LittleLearnersHeaderButton() {
   return (
     <a href={LITTLE_LEARNERS_HREF}
-      className={variant === "header" ? `${base} ml-auto min-h-11 text-base lg:hidden` : `${base} mr-1.5 min-h-10 text-[17px]`}>
+      className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-ink bg-leaf-600 py-1 pl-1 pr-3.5 font-display text-base font-semibold text-white shadow-pop-sm transition active:translate-y-[2px] active:shadow-none lg:hidden">
       <LittleLearnersBadge /> Little Learners
+    </a>
+  );
+}
+
+function LittleLearnersNavItem() {
+  return (
+    <a href={LITTLE_LEARNERS_HREF}
+      className="group relative isolate flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-2 py-2 font-display text-[17px] font-semibold transition-colors hover:bg-white xl:px-3">
+      <span className="transition-transform group-hover:animate-wiggle"><LittleLearnersBadge size={24} /></span>
+      <span className="animate-shimmer bg-[linear-gradient(90deg,#2E7F28_0%,#2E7F28_35%,#0B8A6C_45%,#B57A00_50%,#0B8A6C_55%,#2E7F28_65%,#2E7F28_100%)] bg-[length:250%_100%] bg-clip-text text-transparent">Little Learners</span>
     </a>
   );
 }
@@ -213,7 +233,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 xl:gap-4">
           <Link href="/" aria-label="Avianaa home" className="flex min-h-11 shrink-0 items-center rounded-xl"><Logo /></Link>
           <nav aria-label="Main" className="ml-2 hidden flex-1 items-center gap-0.5 lg:flex">
-            <LittleLearnersButton variant="nav" />
+            <LittleLearnersNavItem />
             {DESKTOP.map((n, i) => {
               const active = isActive(pathname, n.href);
               return (
@@ -226,7 +246,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
             <MoreMenu items={MORE_DESKTOP} pathname={pathname} variant="top" />
           </nav>
-          <LittleLearnersButton variant="header" />
+          <LittleLearnersHeaderButton />
         </div>
       </header>
 

@@ -110,7 +110,7 @@ test("navigation reaches every main section", async ({ page }, info) => {
   // [link name, heading, lives under "More" on phones, lives under "More" on desktop]
   const sections: [string, string | RegExp, boolean, boolean][] = [
     ["Quest", /Discover Your Level/, false, false],
-    [mobile ? "Learning Lab" : "Learn", "Your Learning Lab", true, false],
+    ["Learning Lab", "Your Learning Lab", true, true],
     ["Powers", /Be Brave/, false, false],
     ["Games", "Ready to play?", false, false],
     ["Books", "Books for kids and families", false, false],
