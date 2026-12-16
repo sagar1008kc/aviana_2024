@@ -1,0 +1,21 @@
+{
+  "name": "avianaa-little-learners",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avianaa Little Learners — learning games for ages 3–8 (Magic Meadow, Bubble Letters, Apple Orchard, Memory Match, Spell It)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0"
+  }
+}

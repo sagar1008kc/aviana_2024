@@ -1,0 +1,218 @@
+// All sound is made in the browser: Web Audio for effects and music, speech synthesis for the friendly voice.
+// No audio files to download, and nothing leaves the device.
+
+let ctx: AudioContext | null = null;
+let master: GainNode | null = null;
+let musicGain: GainNode | null = null;
+let musicTimer: number | null = null;
+let musicOn = false;
+
+function ac(): AudioContext | null {
+  if (ctx) return ctx;
+  try {
+    const C = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    ctx = new C();
+    master = ctx.createGain();
+    master.gain.value = 0.7;
+    master.connect(ctx.destination);
+    musicGain = ctx.createGain();
+    musicGain.gain.value = 0;
+    musicGain.connect(master);
+  } catch {
+    ctx = null;
+  }
+  return ctx;
+}
+
+/** Call from a tap: browsers only allow sound after the child touches the screen. */
+export function unlockAudio() {
+  const c = ac();
+  if (c && c.state !== "running") void c.resume();
+  // Warm up speech so the first sentence isn't delayed.
+  try {
+    if ("speechSynthesis" in window) {
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    }
+  } catch {
+    /* no speech */
+  }
+}
+
+function tone(freq: number, start: number, dur: number, type: OscillatorType = "sine", vol = 0.25, toFreq?: number, dest?: AudioNode) {
+  const c = ac();
+  if (!c || !master) return;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, start);
+  if (toFreq) o.frequency.exponentialRampToValueAtTime(toFreq, start + dur);
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g);
+  g.connect(dest ?? master);
+  o.start(start);
+  o.stop(start + dur + 0.05);
+}
+
+function now() {
+  return ac()?.currentTime ?? 0;
+}
+
+export const sfx = {
+  pop() {
+    const t = now();
+    tone(520, t, 0.12, "sine", 0.3, 980);
+  },
+  boing() {
+    const t = now();
+    tone(220, t, 0.28, "triangle", 0.25, 620);
+  },
+  land() {
+    const t = now();
+    tone(160, t, 0.12, "sine", 0.2, 90);
+  },
+  chime() {
+    const t = now();
+    [988, 1319, 1568].forEach((f, i) => tone(f, t + i * 0.07, 0.35, "sine", 0.18));
+  },
+  sparkle() {
+    const t = now();
+    [1568, 2093, 2637, 3136].forEach((f, i) => tone(f, t + i * 0.05, 0.25, "sine", 0.08));
+  },
+  grow() {
+    const t = now();
+    tone(330, t, 0.45, "triangle", 0.18, 880);
+    tone(660, t + 0.12, 0.35, "sine", 0.08, 1320);
+  },
+  success() {
+    const t = now();
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.1, 0.45, "triangle", 0.22));
+    tone(1568, t + 0.45, 0.6, "sine", 0.1);
+  },
+  tryAgain() {
+    const t = now();
+    tone(440, t, 0.2, "sine", 0.18);
+    tone(392, t + 0.18, 0.3, "sine", 0.18);
+  },
+  whoosh() {
+    const t = now();
+    tone(900, t, 0.35, "sine", 0.06, 200);
+  },
+  splash() {
+    const t = now();
+    for (let i = 0; i < 5; i++) tone(600 + Math.random() * 900, t + i * 0.03, 0.12, "sine", 0.06, 200);
+  },
+};
+
+/** Soft rain: filtered noise that fades in and out. */
+export function rainSound(seconds: number) {
+  const c = ac();
+  if (!c || !master) return;
+  const len = c.sampleRate * 2;
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+  const bp = c.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = 1400;
+  bp.Q.value = 0.6;
+  const g = c.createGain();
+  const t = c.currentTime;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.12, t + 1);
+  g.gain.setValueAtTime(0.12, t + seconds - 1.2);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+  src.connect(bp);
+  bp.connect(g);
+  g.connect(master);
+  src.start(t);
+  src.stop(t + seconds + 0.1);
+}
+
+// ---------- Gentle background music: a soft pentatonic lullaby, generated on the fly ----------
+const SCALE = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3];
+const MELODY = [0, 2, 4, 5, 4, 2, 3, 1, 0, 2, 4, 7, 6, 4, 5, 4, 2, 4, 5, 7, 5, 4, 2, 1, 0, 1, 2, 4, 3, 2, 1, 0];
+const BASS = [0, 0, 3, 3, 4, 4, 3, 1];
+let step = 0;
+let nextTime = 0;
+
+function scheduleMusic() {
+  const c = ac();
+  if (!c || !musicGain) return;
+  const beat = 0.42;
+  while (nextTime < c.currentTime + 0.6) {
+    const n = MELODY[step % MELODY.length];
+    if (step % 8 !== 7) tone(SCALE[n] * 2, nextTime, beat * 1.6, "sine", 0.12, undefined, musicGain);
+    if (step % 4 === 0) tone(SCALE[BASS[(step / 4) % BASS.length]] / 2, nextTime, beat * 3.6, "triangle", 0.14, undefined, musicGain);
+    if (step % 2 === 1) tone(SCALE[(n + 2) % SCALE.length] * 2, nextTime, beat * 0.9, "sine", 0.04, undefined, musicGain);
+    nextTime += beat;
+    step++;
+  }
+}
+
+export function setMusic(on: boolean) {
+  const c = ac();
+  musicOn = on;
+  if (!c || !musicGain) return;
+  musicGain.gain.cancelScheduledValues(c.currentTime);
+  musicGain.gain.setTargetAtTime(on ? 0.55 : 0, c.currentTime, 0.4);
+  if (on && musicTimer === null) {
+    nextTime = c.currentTime + 0.1;
+    musicTimer = window.setInterval(scheduleMusic, 200);
+  }
+  if (!on && musicTimer !== null) {
+    const id = musicTimer;
+    musicTimer = null;
+    window.setTimeout(() => {
+      if (!musicOn) window.clearInterval(id);
+      else musicTimer = id;
+    }, 1500);
+  }
+}
+
+/** Duck the music while the voice talks so words are clear. */
+function duck(on: boolean) {
+  const c = ac();
+  if (!c || !musicGain || !musicOn) return;
+  musicGain.gain.setTargetAtTime(on ? 0.18 : 0.55, c.currentTime, 0.15);
+}
+
+// ---------- Friendly voice ----------
+let voice: SpeechSynthesisVoice | null = null;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const voices = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
+  const prefer = ["Samantha", "Google US English", "Microsoft Aria", "Microsoft Jenny", "Karen", "Moira", "Tessa", "Female"];
+  voice =
+    prefer.map((p) => voices.find((v) => v.name.includes(p))).find(Boolean) ??
+    voices.find((v) => v.lang === "en-US") ??
+    voices[0] ??
+    null;
+}
+if ("speechSynthesis" in window) {
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+
+export function speak(text: string, interrupt = true) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    if (interrupt) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.lang = voice?.lang ?? "en-US";
+    u.rate = 0.92;
+    u.pitch = 1.15;
+    u.onstart = () => duck(true);
+    u.onend = () => duck(false);
+    speechSynthesis.speak(u);
+  } catch {
+    /* ignore */
+  }
+}

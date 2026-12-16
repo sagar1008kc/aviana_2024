@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Little Learners — Learning games for ages 3–8 · Avianaa</title>
+    <meta name="description" content="Avianaa Little Learners: free learning games for kids ages 3–8. Explore a magic meadow, pop letter bubbles, count apples, match pictures and spell words. No ads, no login." />
+    <meta name="theme-color" content="#22B573" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta property="og:title" content="Little Learners — Avianaa" />
+    <meta property="og:description" content="Play, learn and grow: letters, counting, math, memory and spelling games for ages 3–8. Free, no ads." />
+    <meta property="og:image" content="https://www.avianaa.com/brand/og-image.png" />
+    <link rel="canonical" href="https://www.avianaa.com/little-learners/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #dcebf2; touch-action: none;
+        -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+      #game { position: fixed; inset: 0; }
+      #game canvas { display: block; }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; font: 600 22px system-ui, sans-serif;
+        color: #2e7d32; background: linear-gradient(#dcebf2, #f4f8ec); }
+      #loading .dot { display: inline-block; width: 14px; height: 14px; margin: 0 4px; border-radius: 50%; background: #22b573;
+        animation: b 0.9s infinite ease-in-out; }
+      #loading .dot:nth-child(2) { animation-delay: .15s; background: #ffca28; }
+      #loading .dot:nth-child(3) { animation-delay: .3s; background: #ef5b8c; }
+      @keyframes b { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+    <noscript>Please turn on JavaScript to play Little Learners. <a href="/">Back to Avianaa</a></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -9,7 +9,11 @@ import { applyPreferences, readPreferences } from "@/lib/preferences";
 import { getProfile } from "@/lib/db";
 import { dailyChallengeTarget } from "@/lib/quest";
 
-interface NavItem { href: string; label: string; icon: string }
+/** `page: true` marks a separate static page (not a Next route), opened with a full page load. */
+interface NavItem { href: string; label: string; icon: string; page?: boolean }
+
+/** Little Learners (ages 3–8): the Phaser games built from little-learners/ into /little-learners/. */
+const LITTLE_LEARNERS: NavItem = { href: "/little-learners/", label: "Little Learners", icon: "sprout", page: true };
 
 /** Bottom bar on phones. */
 const MOBILE: NavItem[] = [
@@ -35,11 +39,13 @@ const MORE_MOBILE: NavItem[] = [
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
   { href: "/tools/", label: "Tools", icon: "tools" },
+  LITTLE_LEARNERS,
 ];
 const MORE_DESKTOP: NavItem[] = [
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
   { href: "/progress/", label: "My Progress", icon: "progress" },
+  LITTLE_LEARNERS,
 ];
 
 /**
@@ -145,13 +151,17 @@ function MoreMenu({ items, pathname, variant }: { items: NavItem[]; pathname: st
       : "absolute right-0 top-full z-40 mt-2 w-56 animate-rise space-y-1 rounded-2xl border-2 border-ink bg-white p-2 shadow-soft"}>
       {items.map((n, i) => {
         const on = isActive(pathname, n.href);
+        const cls = `relative isolate flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 font-display text-lg font-semibold ${on ? "text-sky-700" : "text-ink hover:bg-paper"}`;
         return (
           <li key={n.href}>
-            <Link href={n.href} aria-current={on ? "page" : undefined}
-              className={`relative isolate flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 font-display text-lg font-semibold ${on ? "text-sky-700" : "text-ink hover:bg-paper"}`}>
-              {on && <PaintBlob seed={i + 2} />}
-              <Icon name={n.icon} size={22} />{n.label}
-            </Link>
+            {n.page ? (
+              <a href={n.href} className={cls}><Icon name={n.icon} size={22} />{n.label}</a>
+            ) : (
+              <Link href={n.href} aria-current={on ? "page" : undefined} className={cls}>
+                {on && <PaintBlob seed={i + 2} />}
+                <Icon name={n.icon} size={22} />{n.label}
+              </Link>
+            )}
           </li>
         );
       })}
