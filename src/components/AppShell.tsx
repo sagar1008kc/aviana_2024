@@ -13,7 +13,7 @@ import { dailyChallengeTarget } from "@/lib/quest";
 interface NavItem { href: string; label: string; icon: string; page?: boolean }
 
 /** Little Learners (ages 3–8): the Phaser games built from little-learners/ into /little-learners/. */
-const LITTLE_LEARNERS: NavItem = { href: "/little-learners/", label: "Little Learners", icon: "sprout", page: true };
+const LITTLE_LEARNERS_HREF = "/little-learners/";
 
 /** Bottom bar on phones. */
 const MOBILE: NavItem[] = [
@@ -39,13 +39,11 @@ const MORE_MOBILE: NavItem[] = [
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
   { href: "/tools/", label: "Tools", icon: "tools" },
-  LITTLE_LEARNERS,
 ];
 const MORE_DESKTOP: NavItem[] = [
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
   { href: "/progress/", label: "My Progress", icon: "progress" },
-  LITTLE_LEARNERS,
 ];
 
 /**
@@ -100,24 +98,31 @@ function DailyChallengeFab() {
   );
 }
 
-/** Our own superpower badge (drawn here): a shield with a star. */
-function PowerBadge({ size = 26 }: { size?: number }) {
+/** Our own Little Learners badge (drawn here): a sunny circle with a sprout and a sparkle. */
+function LittleLearnersBadge({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 2.5 5 6.5v8c0 7 4.6 12.2 11 15 6.4-2.8 11-8 11-15v-8L16 2.5Z" fill="#FFC43D" stroke="#1D1640" strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M16 6.2 8.4 9v5.6c0 5 3.1 8.8 7.6 11 4.5-2.2 7.6-6 7.6-11V9L16 6.2Z" fill="#FF6B57" />
-      <path d="m16 9.8 1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L16 9.8Z" fill="#fff" stroke="#1D1640" strokeWidth="1.3" strokeLinejoin="round" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
+      <circle cx="16" cy="16" r="13.5" fill="#FFC43D" stroke="#1D1640" strokeWidth="2.2" />
+      <path d="M16 25v-8.5" stroke="#1D1640" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M16 17c0-4-3-6.5-7.5-6.5 0 4.2 3 6.5 7.5 6.5Z" fill="#4CB944" stroke="#1D1640" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M16 14.5c0-3.8 2.6-6.4 7-6.4 0 3.8-2.6 6.4-7 6.4Z" fill="#99EDD2" stroke="#1D1640" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="m24.5 19.5.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7Z" fill="#fff" stroke="#1D1640" strokeWidth="1" strokeLinejoin="round" className="animate-twinkle" style={{ transformOrigin: "24.5px 22px" }} />
     </svg>
   );
 }
 
-/** Eye-catching Superpowers button in the phone header. */
-function SuperpowersButton({ active }: { active: boolean }) {
+/**
+ * Eye-catching Little Learners button (ages 3–8 games). It sits in the phone
+ * header, and leads the top navigation on large screens. It is a separate
+ * static page, so it is a plain link (full page load), not a Next route.
+ */
+function LittleLearnersButton({ variant }: { variant: "header" | "nav" }) {
+  const base = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-ink bg-leaf-600 py-1 pl-1 pr-3.5 font-display font-semibold text-white shadow-pop-sm transition hover:-translate-y-0.5 hover:bg-leaf-700 active:translate-y-[2px] active:shadow-none";
   return (
-    <Link href="/powers/" aria-current={active ? "page" : undefined}
-      className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-grape-600 py-1 pl-1.5 pr-3.5 font-display text-base font-semibold text-white shadow-pop-sm transition active:translate-y-[2px] active:shadow-none lg:hidden">
-      <PowerBadge /> Superpowers
-    </Link>
+    <a href={LITTLE_LEARNERS_HREF}
+      className={variant === "header" ? `${base} ml-auto min-h-11 text-base lg:hidden` : `${base} mr-1.5 min-h-10 text-[17px]`}>
+      <LittleLearnersBadge /> Little Learners
+    </a>
   );
 }
 
@@ -205,14 +210,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
       <header className="no-print sticky top-0 z-30 border-b-2 border-sky-200 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
-          <Link href="/" aria-label="Avianaa home" className="flex min-h-11 items-center rounded-xl"><Logo /></Link>
-          <nav aria-label="Main" className="ml-4 hidden flex-1 items-center gap-0.5 lg:flex">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 xl:gap-4">
+          <Link href="/" aria-label="Avianaa home" className="flex min-h-11 shrink-0 items-center rounded-xl"><Logo /></Link>
+          <nav aria-label="Main" className="ml-2 hidden flex-1 items-center gap-0.5 lg:flex">
+            <LittleLearnersButton variant="nav" />
             {DESKTOP.map((n, i) => {
               const active = isActive(pathname, n.href);
               return (
                 <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
-                  className={`relative isolate flex items-center gap-2 rounded-xl px-3 py-2 font-display text-[17px] font-semibold transition-colors ${active ? "text-sky-700" : "text-ink-soft hover:bg-white"}`}>
+                  className={`relative isolate flex items-center gap-2 rounded-xl px-2 py-2 font-display text-[17px] font-semibold transition-colors xl:px-3 ${active ? "text-sky-700" : "text-ink-soft hover:bg-white"}`}>
                   {active && <PaintBlob seed={i} />}
                   <Icon name={n.icon} size={20} />{n.label}
                 </Link>
@@ -220,7 +226,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
             <MoreMenu items={MORE_DESKTOP} pathname={pathname} variant="top" />
           </nav>
-          <SuperpowersButton active={isActive(pathname, "/powers/")} />
+          <LittleLearnersButton variant="header" />
         </div>
       </header>
 
