@@ -2,7 +2,7 @@
  * Avianaa brand marks: the logo and "Quizzy", the Quizzy Quest guide —
  * a round, star-antenna explorer. Original artwork, drawn in SVG.
  */
-import { BRAND, MARK, WORDMARK } from "./brand-paths";
+import { BRAND, HEADER_LOGO, MARK, WORDMARK } from "./brand-paths";
 
 /** The clean happy face inside the bowl of the "a": two eyes and a smile. */
 function Face({ cx, cy, r, color }: { cx: number; cy: number; r: number; color: string }) {
@@ -44,8 +44,15 @@ export function LogoMark({ size = 36, title }: { size?: number; title?: string }
   );
 }
 
+/**
+ * Website header logo: the face "a" on its app-icon tile, 30% bigger than the letters, then "vianaa".
+ * The markup is generated from the font outlines by scripts/brand/build_logo.py.
+ */
 export function Logo() {
-  return <Wordmark className="h-9 w-auto text-[#111111] min-[380px]:h-10 sm:h-11" />;
+  return (
+    <svg viewBox={HEADER_LOGO.viewBox} className="h-10 w-auto min-[380px]:h-11 sm:h-12" role="img" aria-label="Avianaa"
+      dangerouslySetInnerHTML={{ __html: HEADER_LOGO.body }} />
+  );
 }
 
 export type QuizzyMood = "happy" | "cheer" | "think" | "calm" | "wave";

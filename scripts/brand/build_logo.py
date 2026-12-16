@@ -159,6 +159,36 @@ def tile(bg: str, glyph_color: str, n: int, rx: float, fill_ratio: float = 0.56,
     return svg((0, 0, n, n), rect + f'<g transform="translate({tx:.2f} {ty:.2f}) scale({s:.4f})">{mark_body(glyph_color)}</g>', px_h=n)
 
 
+def header_lockup(scale: float = 1.3, fill: float = 0.8, gap_ratio: float = 0.07) -> tuple[tuple[float, float, float, float], str]:
+    """Website header logo: the face "a" app-icon tile, 30% bigger than the letters, then "vianaa"."""
+    h = ay1 - ay0                       # height of the plain "a"
+    glyph = max(ax1 - ax0, h) * scale   # the "a" drawn 30% bigger
+    side = glyph / fill                 # tile around it
+    cy = (ay0 + ay1) / 2                # centred on the letters
+    tx0, ty0 = 0.0, cy - side / 2
+    s = glyph / max(ax1 - ax0, h)
+    gx = tx0 + side / 2 - (ax0 + ax1) / 2 * s
+    gy = cy - (ay0 + ay1) / 2 * s
+    tile_svg = (f'<rect x="{tx0:.2f}" y="{ty0:.2f}" width="{side:.2f}" height="{side:.2f}" rx="{side * 0.24:.2f}" fill="{BLACK}"/>'
+                f'<g transform="translate({gx:.2f} {gy:.2f}) scale({s:.4f})">{mark_body(WHITE)}</g>')
+    # "vianaa", starting just after the tile
+    x = side + h * gap_ratio - glyph_bounds("v", 0)[0]
+    tail, boxes, dot = "", [], None
+    for ch in "vianaa":
+        g = "ı" if ch == "i" else ch
+        tail += glyph_path(g, x)
+        boxes.append(glyph_bounds(g, x))
+        if ch == "i":
+            dot = i_dot(x)
+        x += advance(ch)
+    bx0, by0, bx1, by1 = union(boxes)
+    top = min(ty0, dot[1] - dot[2], by0)
+    bottom = max(ty0 + side, by1)
+    vb = (-PAD, top - PAD, bx1 + 2 * PAD, bottom - top + 2 * PAD)
+    body = tile_svg + f'<path fill="{BLACK}" d="{tail}"/><circle cx="{dot[0]:.2f}" cy="{dot[1]:.2f}" r="{dot[2]:.2f}" fill="{BLUE}"/>'
+    return vb, body
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.svg"):
@@ -171,6 +201,10 @@ def main() -> None:
     write("avianaa-logo-black.svg", svg(WORD_VB, wordmark_body(BLACK, BLACK), px_h=64))         # one colour (print)
     write("avianaa-logo-white-mono.svg", svg(WORD_VB, wordmark_body(WHITE, WHITE), px_h=64))    # one colour, dark
     write("avianaa-logo-adaptive.svg", svg(WORD_VB, wordmark_body("currentColor", BLUE), px_h=64, extra=ADAPTIVE))
+
+    # Website header lockup: [a]vianaa
+    HVB, HBODY = header_lockup()
+    write("avianaa-header-logo.svg", svg(HVB, HBODY, px_h=64))
 
     # The face "a" mark
     write("avianaa-a.svg", svg(A_VB, mark_body(BLACK), px_h=64))
@@ -209,6 +243,7 @@ def main() -> None:
         f'export const WORDMARK = {{ viewBox: "{" ".join(f"{v:.2f}" for v in WORD_VB)}", letters: "{LETTERS}", face: [{FACE[0]:.2f}, {FACE[1]:.2f}, {FACE[2]:.2f}] as const, dot: [{DOT[0]:.2f}, {DOT[1]:.2f}, {DOT[2]:.2f}] as const }};\n'
         f'export const MARK = {{ viewBox: "{" ".join(f"{v:.2f}" for v in A_VB)}", letter: "{A_PATH}", face: [{A_FACE[0]:.2f}, {A_FACE[1]:.2f}, {A_FACE[2]:.2f}] as const }};\n'
         f'export const BRAND = {{ black: "{BLACK}", white: "{WHITE}", blue: "{BLUE}" }};\n'
+        f'export const HEADER_LOGO = {{ viewBox: "{" ".join(f"{v:.2f}" for v in HVB)}", body: {json.dumps(HBODY)} }};\n'
     )
     print("wrote", sorted(p.name for p in OUT.glob("*.svg")))
 
