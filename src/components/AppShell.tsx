@@ -15,32 +15,20 @@ interface NavItem { href: string; label: string; icon: string; page?: boolean }
 /** Little Learners (ages 3–8): the Phaser games built from little-learners/ into /little-learners/. */
 const LITTLE_LEARNERS_HREF = "/little-learners/";
 
-/** Bottom bar on phones. */
+/** Bottom bar on phones (Little Learners and More follow these). */
 const MOBILE: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/quest/", label: "Quest", icon: "quest" },
   { href: "/powers/", label: "Powers", icon: "shield" },
   { href: "/games/", label: "Games", icon: "gamepad" },
   { href: "/books/", label: "Books", icon: "book" },
-  { href: "/progress/", label: "Progress", icon: "progress" },
 ];
-/** Top bar on large screens. */
-const DESKTOP: NavItem[] = [
-  { href: "/", label: "Home", icon: "home" },
-  { href: "/quest/", label: "Quest", icon: "quest" },
-  { href: "/powers/", label: "Powers", icon: "shield" },
-  { href: "/games/", label: "Games", icon: "gamepad" },
-  { href: "/books/", label: "Books", icon: "book" },
-  { href: "/tools/", label: "Tools", icon: "tools" },
-];
-const MORE_MOBILE: NavItem[] = [
+/** Top bar on large screens (Little Learners and More follow these). */
+const DESKTOP = MOBILE;
+/** The More menu, the same on every screen size. */
+const MORE: NavItem[] = [
   { href: "/learn/", label: "Learning Lab", icon: "learn" },
-  { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
-  { href: "/diary/", label: "My Diary", icon: "diary" },
   { href: "/tools/", label: "Tools", icon: "tools" },
-];
-const MORE_DESKTOP: NavItem[] = [
-  { href: "/learn/", label: "Learning Lab", icon: "learn" },
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/diary/", label: "My Diary", icon: "diary" },
   { href: "/progress/", label: "My Progress", icon: "progress" },
@@ -122,26 +110,28 @@ function LittleLearnersBadge({ size = 28 }: { size?: number }) {
 }
 
 /**
- * Little Learners (ages 3–8 games): a pill in the phone header, and the first
- * item of the top navigation on large screens (same style as the other items,
- * with an animated badge and a shimmering name). It is a separate static
- * page, so it is a plain link (full page load), not a Next route.
+ * Little Learners (ages 3–8 games), just before More in both navigation bars:
+ * the same style as the other items, with an animated badge and a shimmering
+ * name. It is a separate static page, so it is a plain link (full page load),
+ * not a Next route.
  */
-function LittleLearnersHeaderButton() {
-  return (
-    <a href={LITTLE_LEARNERS_HREF}
-      className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-ink bg-leaf-600 py-1 pl-1 pr-3.5 font-display text-base font-semibold text-white shadow-pop-sm transition active:translate-y-[2px] active:shadow-none lg:hidden">
-      <LittleLearnersBadge /> Little Learners
-    </a>
-  );
-}
+const SHIMMER = "animate-shimmer bg-[linear-gradient(90deg,#2E7F28_0%,#2E7F28_35%,#0B8A6C_45%,#B57A00_50%,#0B8A6C_55%,#2E7F28_65%,#2E7F28_100%)] bg-[length:250%_100%] bg-clip-text text-transparent";
 
-function LittleLearnersNavItem() {
+function LittleLearnersNavItem({ variant }: { variant: "bar" | "top" }) {
+  if (variant === "bar") {
+    return (
+      <a href={LITTLE_LEARNERS_HREF}
+        className="flex min-h-16 flex-col items-center justify-start pt-2 gap-0.5 px-0 text-[12px] font-extrabold leading-[1.1]">
+        <span className="grid h-8 w-12 place-items-center"><LittleLearnersBadge size={24} /></span>
+        <span className={`text-center ${SHIMMER}`}>Little Learners</span>
+      </a>
+    );
+  }
   return (
     <a href={LITTLE_LEARNERS_HREF}
       className="group relative isolate flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-2 py-2 font-display text-[17px] font-semibold transition-colors hover:bg-white xl:px-3">
       <span className="transition-transform group-hover:animate-wiggle"><LittleLearnersBadge size={24} /></span>
-      <span className="animate-shimmer bg-[linear-gradient(90deg,#2E7F28_0%,#2E7F28_35%,#0B8A6C_45%,#B57A00_50%,#0B8A6C_55%,#2E7F28_65%,#2E7F28_100%)] bg-[length:250%_100%] bg-clip-text text-transparent">Little Learners</span>
+      <span className={SHIMMER}>Little Learners</span>
     </a>
   );
 }
@@ -233,7 +223,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 xl:gap-4">
           <Link href="/" aria-label="Avianaa home" className="flex min-h-11 shrink-0 items-center rounded-xl"><Logo /></Link>
           <nav aria-label="Main" className="ml-2 hidden flex-1 items-center gap-0.5 lg:flex">
-            <LittleLearnersNavItem />
             {DESKTOP.map((n, i) => {
               const active = isActive(pathname, n.href);
               return (
@@ -244,9 +233,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
-            <MoreMenu items={MORE_DESKTOP} pathname={pathname} variant="top" />
+            <LittleLearnersNavItem variant="top" />
+            <MoreMenu items={MORE} pathname={pathname} variant="top" />
           </nav>
-          <LittleLearnersHeaderButton />
         </div>
       </header>
 
@@ -260,14 +249,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <li key={n.href}>
                 <Link href={n.href} aria-current={active ? "page" : undefined}
-                  className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-0 text-[12px] font-extrabold leading-[1.1] ${active ? "text-sky-700" : "text-ink-mute"}`}>
+                  className={`flex min-h-16 flex-col items-center justify-start pt-2 gap-0.5 px-0 text-[12px] font-extrabold leading-[1.1] ${active ? "text-sky-700" : "text-ink-mute"}`}>
                   <span className="relative isolate grid h-8 w-12 place-items-center">{active && <PaintBlob seed={i} />}<Icon name={n.icon} size={22} /></span>
                   <span className="text-center">{n.label}</span>
                 </Link>
               </li>
             );
           })}
-          <li><MoreMenu items={MORE_MOBILE} pathname={pathname} variant="bar" /></li>
+          <li><LittleLearnersNavItem variant="bar" /></li>
+          <li><MoreMenu items={MORE} pathname={pathname} variant="bar" /></li>
         </ul>
       </nav>
 
