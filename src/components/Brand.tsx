@@ -45,7 +45,7 @@ export function LogoMark({ size = 36, title }: { size?: number; title?: string }
 }
 
 export function Logo() {
-  return <Wordmark className="h-8 w-auto text-[#111111] sm:h-9" />;
+  return <Wordmark className="h-9 w-auto text-[#111111] min-[380px]:h-10 sm:h-11" />;
 }
 
 export type QuizzyMood = "happy" | "cheer" | "think" | "calm" | "wave";
@@ -116,6 +116,20 @@ export function Quizzy({ mood = "happy", size = 140, className = "", title }: { 
       {mood === "think" && (
         <text x="128" y="44" fontFamily="Fredoka Variable, sans-serif" fontWeight="700" fontSize="28" fill="#FFC43D" stroke="#1D1640" strokeWidth="1.5">?</text>
       )}
+    </svg>
+  );
+}
+
+/** The Aviana Creation Kids Series bluebird (our own drawing). */
+export function Bluebird({ size = 28, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 32" aria-hidden="true" className={className}>
+      <path d="M33 13 39 9l-2 8" fill="#3AA8F5" stroke="#1D1640" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M6 16c0-6.6 5.4-12 12-12 7 0 12.5 4.6 14.5 10.5C30 23 24 28 16 28c-5.5 0-10-4.4-10-12Z" fill="#3AA8F5" stroke="#1D1640" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M14 17c3 4.5 9 5 13 1.5-2.5 6-12 7.5-13-1.5Z" fill="#fff" />
+      <path d="M17 12c2-4 8-5.5 11-2-3 .5-6 2.5-7 6" fill="#0B72BF" />
+      <circle cx="12.5" cy="12" r="1.8" fill="#1D1640" />
+      <path d="M6.5 13.5 1 16l6 1.5" fill="#FFC43D" stroke="#1D1640" strokeWidth="1.8" strokeLinejoin="round" />
     </svg>
   );
 }

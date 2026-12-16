@@ -121,7 +121,7 @@ export function ErrorNote({ error }: { error: unknown }) {
   );
 }
 
-export function PageTitle({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
+export function PageTitle({ eyebrow, title, children }: { eyebrow?: React.ReactNode; title: string; children?: React.ReactNode }) {
   return (
     <div className="mb-6">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
