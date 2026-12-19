@@ -13,7 +13,7 @@ function ac(): AudioContext | null {
     const C = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     ctx = new C();
     master = ctx.createGain();
-    master.gain.value = 0.7;
+    master.gain.value = 0.8;
     master.connect(ctx.destination);
     musicGain = ctx.createGain();
     musicGain.gain.value = 0;
@@ -24,20 +24,114 @@ function ac(): AudioContext | null {
   return ctx;
 }
 
-/** Call from a tap: browsers only allow sound after the child touches the screen. */
-export function unlockAudio() {
-  const c = ac();
-  if (c && c.state !== "running") void c.resume();
-  // Warm up speech so the first sentence isn't delayed.
-  try {
-    if ("speechSynthesis" in window) {
-      const u = new SpeechSynthesisUtterance(" ");
-      u.volume = 0;
-      speechSynthesis.speak(u);
+// ---------- Unlocking sound on phones (especially iPhone / iPad) ----------
+// iOS only lets a page make sound from inside a real tap (touchend / click, not touchstart), may
+// "interrupt" the audio context when the page is hidden or a call comes in, and silences Web Audio
+// when the ring/silent switch is on silent. We handle all three.
+
+const isIOS =
+  /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints ?? 0) > 1);
+let primed = false;
+let speechWarm = false;
+let mediaTag: HTMLAudioElement | null = null;
+
+/** A tiny silent WAV file, made here so there is nothing to download. */
+function silentWav(): string {
+  const rate = 8000, n = 4000; // half a second of 8-bit mono silence
+  const buf = new Uint8Array(44 + n);
+  const v = new DataView(buf.buffer);
+  const str = (o: number, s: string) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + n, true); str(8, "WAVE"); str(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  str(36, "data"); v.setUint32(40, n, true);
+  buf.fill(128, 44);
+  let bin = "";
+  buf.forEach((b) => (bin += String.fromCharCode(b)));
+  return `data:audio/wav;base64,${btoa(bin)}`;
+}
+
+/**
+ * Ask iOS to treat this page like a music player, so the silent switch doesn't mute it.
+ * iOS 17+ has navigator.audioSession; older iOS needs a silent <audio> element to be playing.
+ */
+function useMediaChannel() {
+  const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+  if (session) {
+    try {
+      if (session.type !== "playback") session.type = "playback";
+    } catch {
+      /* not allowed */
     }
-  } catch {
-    /* no speech */
+    return;
   }
+  if (!isIOS) return;
+  try {
+    if (!mediaTag) {
+      mediaTag = document.createElement("audio");
+      mediaTag.setAttribute("x-webkit-airplay", "deny");
+      mediaTag.setAttribute("playsinline", "");
+      mediaTag.preload = "auto";
+      mediaTag.loop = true;
+      mediaTag.src = silentWav();
+    }
+    if (mediaTag.paused) void mediaTag.play().catch(() => undefined);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Call from a tap: browsers only allow sound after the child touches the screen. Safe to call often. */
+export function unlockAudio() {
+  useMediaChannel();
+  const c = ac();
+  if (c) {
+    if (c.state !== "running") void c.resume().catch(() => undefined);
+    if (!primed || c.state !== "running") {
+      // Older iOS only unlocks once a sound actually starts inside the tap.
+      try {
+        const src = c.createBufferSource();
+        src.buffer = c.createBuffer(1, 1, 22050);
+        src.connect(c.destination);
+        src.start(0);
+        primed = true;
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+  // Warm up speech once so the first sentence isn't delayed (iOS also needs a tap for this).
+  if (!speechWarm) {
+    speechWarm = true;
+    try {
+      if ("speechSynthesis" in window) {
+        const u = new SpeechSynthesisUtterance(" ");
+        u.volume = 0;
+        speechSynthesis.speak(u);
+      }
+    } catch {
+      /* no speech */
+    }
+  }
+}
+
+/** Every tap anywhere re-unlocks sound, so music comes back after the phone was locked or the tab hidden. */
+export function installAudioUnlock() {
+  const opts: AddEventListenerOptions = { capture: true, passive: true };
+  for (const e of ["touchend", "pointerup", "mouseup", "click", "keydown"]) document.addEventListener(e, unlockAudio, opts);
+  document.addEventListener("visibilitychange", () => {
+    const c = ctx;
+    if (document.hidden) {
+      mediaTag?.pause();
+      if (c && c.state === "running") void c.suspend().catch(() => undefined);
+    } else if (c && c.state !== "running") {
+      // Some browsers allow resuming without a tap; iOS will wait for the next tap.
+      void c.resume().catch(() => undefined);
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    if (ctx && ctx.state !== "running") void ctx.resume().catch(() => undefined);
+  });
 }
 
 function tone(freq: number, start: number, dur: number, type: OscillatorType = "sine", vol = 0.25, toFreq?: number, dest?: AudioNode) {
@@ -135,24 +229,50 @@ export function rainSound(seconds: number) {
   src.stop(t + seconds + 0.1);
 }
 
-// ---------- Gentle background music: a soft pentatonic lullaby, generated on the fly ----------
-const SCALE = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3];
-const MELODY = [0, 2, 4, 5, 4, 2, 3, 1, 0, 2, 4, 7, 6, 4, 5, 4, 2, 4, 5, 7, 5, 4, 2, 1, 0, 1, 2, 4, 3, 2, 1, 0];
-const BASS = [0, 0, 3, 3, 4, 4, 3, 1];
+// ---------- Gentle background music: soft pentatonic tunes, generated on the fly ----------
+// Several short tunes play one after another, so the music doesn't feel like one loop.
+// Notes sit in the range phone speakers play well (tiny speakers can't play deep bass).
+const SCALE = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0];
+interface Tune {
+  beat: number;
+  melody: number[]; // scale steps; -1 is a rest
+  bass: number[]; // one per four beats
+}
+const TUNES: Tune[] = [
+  { beat: 0.42, melody: [0, 2, 4, 5, 4, 2, 3, 1, 0, 2, 4, 7, 6, 4, 5, -1, 4, 2, 4, 5, 7, 5, 4, 2, 1, 0, 1, 2, 4, 3, 2, -1], bass: [0, 0, 3, 3, 4, 4, 3, 1] },
+  { beat: 0.36, melody: [4, 4, 5, 7, 5, 4, 2, -1, 3, 3, 4, 5, 4, 2, 0, -1, 4, 5, 7, 8, 7, 5, 4, 2, 3, 2, 1, 2, 0, -1, 0, -1], bass: [0, 3, 4, 0, 0, 3, 4, 0] },
+  { beat: 0.46, melody: [7, -1, 5, 4, 5, -1, 4, 2, 4, -1, 2, 0, 1, 2, 4, -1, 7, -1, 8, 7, 5, -1, 4, 5, 4, 2, 1, 2, 0, -1, -1, -1], bass: [0, 4, 3, 1, 0, 4, 3, 0] },
+  { beat: 0.4, melody: [0, 4, 2, 5, 4, 7, 5, 4, 2, 4, 3, 1, 2, -1, 0, -1, 5, 7, 8, 7, 5, 4, 5, 4, 2, 0, 1, 2, 4, 2, 0, -1], bass: [0, 3, 0, 4, 3, 1, 4, 0] },
+];
+let tuneIx = 0;
 let step = 0;
 let nextTime = 0;
+const MUSIC_LEVEL = 0.85;
 
 function scheduleMusic() {
   const c = ac();
   if (!c || !musicGain) return;
-  const beat = 0.42;
   while (nextTime < c.currentTime + 0.6) {
-    const n = MELODY[step % MELODY.length];
-    if (step % 8 !== 7) tone(SCALE[n] * 2, nextTime, beat * 1.6, "sine", 0.12, undefined, musicGain);
-    if (step % 4 === 0) tone(SCALE[BASS[(step / 4) % BASS.length]] / 2, nextTime, beat * 3.6, "triangle", 0.14, undefined, musicGain);
-    if (step % 2 === 1) tone(SCALE[(n + 2) % SCALE.length] * 2, nextTime, beat * 0.9, "sine", 0.04, undefined, musicGain);
+    const tune = TUNES[tuneIx];
+    const beat = tune.beat;
+    const n = tune.melody[step];
+    if (n >= 0) {
+      tone(SCALE[n] * 2, nextTime, beat * 1.6, "sine", 0.16, undefined, musicGain);
+      tone(SCALE[n] * 4, nextTime, beat * 0.5, "sine", 0.025, undefined, musicGain); // a little sparkle on top
+    }
+    if (step % 4 === 0) {
+      const b = tune.bass[(step / 4) % tune.bass.length];
+      tone(SCALE[b], nextTime, beat * 3.6, "triangle", 0.15, undefined, musicGain);
+      tone(SCALE[(b + 2) % SCALE.length], nextTime + beat * 0.02, beat * 3.2, "sine", 0.05, undefined, musicGain);
+    }
+    if (step % 2 === 1 && n >= 0) tone(SCALE[(n + 2) % SCALE.length] * 2, nextTime, beat * 0.9, "sine", 0.045, undefined, musicGain);
     nextTime += beat;
     step++;
+    if (step >= tune.melody.length) {
+      step = 0;
+      tuneIx = (tuneIx + 1) % TUNES.length;
+      nextTime += tune.beat * 2; // a short breath between tunes
+    }
   }
 }
 
@@ -161,10 +281,14 @@ export function setMusic(on: boolean) {
   musicOn = on;
   if (!c || !musicGain) return;
   musicGain.gain.cancelScheduledValues(c.currentTime);
-  musicGain.gain.setTargetAtTime(on ? 0.55 : 0, c.currentTime, 0.4);
+  musicGain.gain.setTargetAtTime(on ? MUSIC_LEVEL : 0, c.currentTime, 0.4);
   if (on && musicTimer === null) {
     nextTime = c.currentTime + 0.1;
-    musicTimer = window.setInterval(scheduleMusic, 200);
+    musicTimer = window.setInterval(() => {
+      // After the phone was locked the clock may have jumped: start again from now instead of rushing.
+      if (ctx && nextTime < ctx.currentTime - 1) nextTime = ctx.currentTime + 0.1;
+      scheduleMusic();
+    }, 200);
   }
   if (!on && musicTimer !== null) {
     const id = musicTimer;
@@ -180,7 +304,7 @@ export function setMusic(on: boolean) {
 function duck(on: boolean) {
   const c = ac();
   if (!c || !musicGain || !musicOn) return;
-  musicGain.gain.setTargetAtTime(on ? 0.18 : 0.55, c.currentTime, 0.15);
+  musicGain.gain.setTargetAtTime(on ? 0.25 : MUSIC_LEVEL, c.currentTime, 0.15);
 }
 
 // ---------- Friendly voice ----------
@@ -200,6 +324,7 @@ if ("speechSynthesis" in window) {
   speechSynthesis.onvoiceschanged = pickVoice;
 }
 
+let speechId = 0;
 export function speak(text: string, interrupt = true) {
   if (!("speechSynthesis" in window)) return;
   try {
@@ -209,8 +334,15 @@ export function speak(text: string, interrupt = true) {
     u.lang = voice?.lang ?? "en-US";
     u.rate = 0.92;
     u.pitch = 1.15;
+    // iOS doesn't always report the end of speech, so the music comes back up on a timer as well.
+    const id = ++speechId;
+    const restore = () => {
+      if (id === speechId) duck(false);
+    };
     u.onstart = () => duck(true);
-    u.onend = () => duck(false);
+    u.onend = restore;
+    u.onerror = restore;
+    window.setTimeout(restore, 1500 + text.length * 85);
     speechSynthesis.speak(u);
   } catch {
     /* ignore */

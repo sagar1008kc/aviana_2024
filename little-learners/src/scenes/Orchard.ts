@@ -12,15 +12,45 @@ const SPOTS: [number, number][] = [
 const word = (n: number) => NUM[n] ?? String(n);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+type Kind = "count" | "add" | "sub" | "mul" | "div" | "missing" | "word" | "half";
+
 interface Problem {
-  a: number;
-  b: number;
-  op: "+" | "−" | "×";
+  kind: Kind;
+  eq: string; // shown big at the top of the card
+  speech: string;
   answer: number;
   options: number[];
+  /** Apples to draw, in groups; empty when the numbers are too big to draw. */
+  groups: { count: number; faded: number }[];
+  layout: "side" | "rows" | "none";
+  perRow: number;
+  story?: string; // word problems
+  hint: string;
+  yes: string;
 }
 
-/** Little: tap apples into the basket and count out loud. Big: apple math with + − ×. */
+const NAMES = ["Mia", "Leo", "Ava", "Sam", "Zara", "Noah", "Ivy", "Omar", "Lily", "Max", "Aria", "Ben"];
+const THINGS = [["apples", "apple"], ["stickers", "sticker"], ["marbles", "marble"], ["shells", "shell"], ["crayons", "crayon"], ["cookies", "cookie"]];
+const R = (a: number, b: number) => Phaser.Math.Between(a, b);
+const pickOne = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
+
+function options(answer: number, n: number): number[] {
+  const opts = new Set<number>([answer]);
+  const spread = answer >= 30 ? [1, 2, 10, 11, 9] : [1, 2, 3];
+  let guard = 0;
+  while (opts.size < n && guard++ < 100) {
+    const o = answer + (Math.random() < 0.5 ? -1 : 1) * pickOne(spread);
+    if (o >= 0) opts.add(o);
+  }
+  for (let k = 1; opts.size < n; k++) opts.add(answer + k + 3);
+  return Phaser.Utils.Array.Shuffle([...opts]);
+}
+
+/**
+ * Little: tap apples into the basket and count out loud, then "how many?" and first sums.
+ * Big (6–10): + and − within 10 and 20, then two- and three-digit numbers, times tables,
+ * sharing (÷), missing numbers, fractions of a number and story problems, level by level.
+ */
 export class Orchard extends MiniGame {
   readonly title = "Apple Orchard";
   private n = 0;
@@ -42,14 +72,17 @@ export class Orchard extends MiniGame {
   }
 
   private newRound() {
-    if (this.big) {
-      this.prob = this.makeProblem();
-      const p = this.prob;
-      const spoken = p.op === "+" ? "plus" : p.op === "−" ? "take away" : "times";
-      this.prompt(`${p.a} ${p.op} ${p.b} = ?`, `Apple math! What is ${word(p.a)} ${spoken} ${word(p.b)}?`);
+    const L = this.level;
+    // Little explorers mostly fill the basket; from level 2 they also count and add.
+    const basket = !this.big && (L < 1 || this.rounds % (L >= 3 ? 3 : 2) === 0);
+    if (!basket) {
+      let p = this.makeProblem();
+      for (let k = 0; k < 4 && this.prob && p.eq === this.prob.eq; k++) p = this.makeProblem();
+      this.prob = p;
+      this.prompt(p.story ? "Story problem" : p.kind === "count" ? "How many apples?" : `${p.eq}`, p.speech);
     } else {
       this.prob = undefined;
-      const max = Math.min(10, 4 + this.rounds);
+      const max = Math.min(10, (L === 0 ? 5 : L === 1 ? 7 : 10) + Math.floor(this.rounds / 3));
       let n = Phaser.Math.Between(1, max);
       if (n === this.n) n = (n % max) + 1;
       this.n = n;
@@ -60,36 +93,136 @@ export class Orchard extends MiniGame {
     this.redraw();
   }
 
+  private kinds(): Kind[] {
+    const L = this.level;
+    if (!this.big) {
+      const k: Kind[] = ["count"];
+      if (L >= 2) k.push("add");
+      if (L >= 4) k.push("sub");
+      return k;
+    }
+    const k: Kind[] = ["add", "sub"];
+    if (L >= 2) k.push("mul");
+    if (L >= 4) k.push("div", "missing");
+    if (L >= 5) k.push("word");
+    if (L >= 6) k.push("half", "mul");
+    return k;
+  }
+
   private makeProblem(): Problem {
-    const kind = this.rounds % 3;
-    let a: number, b: number, op: Problem["op"], answer: number;
-    if (kind === 0) {
-      a = Phaser.Math.Between(2, 10);
-      b = Phaser.Math.Between(1, Math.min(10, 20 - a));
-      op = "+";
-      answer = a + b;
-    } else if (kind === 1) {
-      a = Phaser.Math.Between(5, 15);
-      b = Phaser.Math.Between(1, a - 1);
-      op = "−";
-      answer = a - b;
-    } else {
-      a = Phaser.Math.Between(2, 5);
-      b = Phaser.Math.Between(2, 5);
-      op = "×";
-      answer = a * b;
+    const L = this.level;
+    const big = this.big;
+    const kinds = this.kinds();
+    const kind = kinds[this.rounds % kinds.length];
+    const nOpts = big && L >= 2 ? 4 : 3;
+    const none = { groups: [] as Problem["groups"], layout: "none" as const, perRow: 5 };
+    switch (kind) {
+      case "count": {
+        const n = R(L >= 3 ? 4 : 1, L >= 2 ? 10 : 6);
+        return { kind, eq: "How many?", speech: "Count the apples. How many are there?", answer: n, options: options(n, 3), groups: [{ count: n, faded: 0 }], layout: "rows", perRow: 5,
+          hint: "Touch each apple as you count.", yes: `Yes! ${cap(word(n))} apples!` };
+      }
+      case "add": {
+        // Little: within 5 then 10. Big: 10, 20, then two-digit, then three-digit.
+        const max = !big ? (L >= 3 ? 10 : 5) : L === 0 ? 10 : L <= 2 ? 20 : L <= 4 ? 100 : L <= 6 ? 200 : 1000;
+        let a: number, b: number;
+        if (max <= 20) {
+          a = R(1, max - 1);
+          b = R(1, max - a);
+        } else if (big && L === 3) {
+          // two-digit, no carrying
+          a = R(1, 7) * 10 + R(0, 5);
+          b = R(1, 8 - Math.floor(a / 10)) * 10 + R(0, 9 - (a % 10));
+        } else {
+          a = R(Math.floor(max / 10), Math.floor(max * 0.6));
+          b = R(Math.floor(max / 20) + 1, max - a);
+        }
+        const draw = a + b <= 20;
+        return { kind, eq: `${a} + ${b} = ?`, speech: `What is ${word(a)} plus ${word(b)}?`, answer: a + b, options: options(a + b, nOpts),
+          ...(draw ? { groups: [{ count: a, faded: 0 }, { count: b, faded: 0 }], layout: "side" as const, perRow: 5 } : none),
+          hint: draw ? "Almost! Count all the apples together." : "Almost! Add the ones, then add the tens.", yes: `Yes! ${word(a)} plus ${word(b)} is ${word(a + b)}!` };
+      }
+      case "sub": {
+        const max = !big ? 5 : L === 0 ? 10 : L <= 2 ? 20 : L <= 4 ? 100 : 1000;
+        let a: number, b: number;
+        if (max <= 20) {
+          a = R(2, max);
+          b = R(1, a - 1);
+        } else if (L === 3) {
+          a = R(3, 9) * 10 + R(4, 9);
+          b = R(1, Math.floor(a / 10) - 1) * 10 + R(0, a % 10);
+        } else {
+          a = R(Math.floor(max / 4), max);
+          b = R(Math.floor(max / 20) + 1, a - 1);
+        }
+        const draw = a <= 20;
+        return { kind, eq: `${a} − ${b} = ?`, speech: `What is ${word(a)} take away ${word(b)}?`, answer: a - b, options: options(a - b, nOpts),
+          ...(draw ? { groups: [{ count: a, faded: b }], layout: "rows" as const, perRow: 5 } : none),
+          hint: draw ? "Almost! Count the apples that are left." : "Almost! Take away the ones, then the tens.", yes: `Yes! ${word(a)} take away ${word(b)} is ${word(a - b)}!` };
+      }
+      case "mul": {
+        const tables = L <= 2 ? [2, 5, 10] : L <= 3 ? [2, 3, 4, 5, 10] : [2, 3, 4, 5, 6, 7, 8, 9, 10];
+        const b = pickOne(tables);
+        const a = R(2, L <= 3 ? 5 : L >= 7 ? 12 : 10);
+        const draw = a * b <= 30 && b <= 6;
+        return { kind, eq: `${a} × ${b} = ?`, speech: `What is ${word(a)} times ${word(b)}?`, answer: a * b, options: options(a * b, nOpts),
+          ...(draw ? { groups: Array.from({ length: a }, () => ({ count: b, faded: 0 })), layout: "rows" as const, perRow: b } : none),
+          hint: draw ? `Almost! Count ${word(a)} rows of ${word(b)}.` : `Almost! Count up in ${word(b)}s, ${word(a)} times.`, yes: `Yes! ${word(a)} times ${word(b)} is ${word(a * b)}!` };
+      }
+      case "div": {
+        const b = R(2, L >= 6 ? 10 : 5);
+        const q = R(2, L >= 6 ? 10 : 6);
+        const a = b * q;
+        const draw = a <= 30 && q <= 6;
+        return { kind, eq: `${a} ÷ ${b} = ?`, speech: `Share ${word(a)} apples into ${word(b)} equal groups. How many in each group?`, answer: q, options: options(q, nOpts),
+          ...(draw ? { groups: Array.from({ length: b }, () => ({ count: q, faded: 0 })), layout: "rows" as const, perRow: q } : none),
+          hint: `Almost! What times ${word(b)} makes ${word(a)}?`, yes: `Yes! ${word(a)} shared into ${word(b)} groups is ${word(q)} each!` };
+      }
+      case "missing": {
+        const add = Math.random() < 0.5;
+        const max = L >= 6 ? 100 : 20;
+        const a = R(1, max - 2), b = R(1, max - a);
+        const eq = add ? `${a} + ? = ${a + b}` : `${a + b} − ? = ${a}`;
+        return { kind, eq, speech: add ? `${word(a)} plus what makes ${word(a + b)}?` : `${word(a + b)} take away what leaves ${word(a)}?`, answer: b, options: options(b, nOpts), ...none,
+          hint: add ? `Almost! Count up from ${a} to ${a + b}.` : `Almost! How far is it from ${a} up to ${a + b}?`, yes: `Yes! The missing number is ${word(b)}!` };
+      }
+      case "half": {
+        const frac = pickOne([[2, "half"], [3, "a third"], [4, "a quarter"]] as const);
+        const whole = frac[0] * R(2, L >= 8 ? 12 : 6);
+        const ans = whole / frac[0];
+        return { kind, eq: `1/${frac[0]} of ${whole} = ?`, speech: `What is ${frac[1]} of ${word(whole)}?`, answer: ans, options: options(ans, nOpts), ...none,
+          hint: `Almost! Share ${whole} into ${frac[0]} equal groups.`, yes: `Yes! ${frac[1]} of ${word(whole)} is ${word(ans)}!` };
+      }
+      case "word": {
+        const who = pickOne(NAMES);
+        const [things] = pickOne(THINGS);
+        const t = R(0, L >= 7 ? 3 : 2);
+        let story: string, answer: number;
+        if (t === 0) {
+          const a = R(5, 40), b = R(3, 30);
+          story = `${who} has ${a} ${things}. A friend gives ${who} ${b} more. How many ${things} does ${who} have now?`;
+          answer = a + b;
+        } else if (t === 1) {
+          const a = R(15, 60), b = R(3, a - 2);
+          story = `${who} has ${a} ${things} and gives away ${b}. How many ${things} are left?`;
+          answer = a - b;
+        } else if (t === 2) {
+          const a = R(2, 9), b = R(2, 10);
+          story = `There are ${a} bags with ${b} ${things} in each bag. How many ${things} are there altogether?`;
+          answer = a * b;
+        } else {
+          const b = R(2, 8), q = R(2, 9);
+          story = `${who} shares ${b * q} ${things} equally between ${b} friends. How many does each friend get?`;
+          answer = q;
+        }
+        return { kind, eq: "?", speech: story, story, answer, options: options(answer, nOpts), ...none, hint: "Almost! Read the story again. Tap the speaker to hear it.", yes: `Yes! The answer is ${word(answer)}!` };
+      }
     }
-    const opts = new Set<number>([answer]);
-    while (opts.size < 3) {
-      const o = answer + Phaser.Math.Between(-3, 3);
-      if (o >= 0 && o !== answer) opts.add(o);
-    }
-    return { a, b, op, answer, options: Phaser.Utils.Array.Shuffle([...opts]) };
   }
 
   protected draw() {
-    if (this.big && this.prob) this.drawProblem(this.prob);
-    else if (!this.big && this.n) this.drawTree();
+    if (this.prob) this.drawProblem(this.prob);
+    else if (this.n) this.drawTree();
   }
 
   // ---------- little: counting into the basket ----------
@@ -166,8 +299,8 @@ export class Orchard extends MiniGame {
     if (this.countText) this.tweens.add({ targets: this.countText, scale: 1.2, duration: 120, yoyo: true });
     if (count >= this.n) {
       this.rounds++;
-      this.win(1, `${cap(word(this.n))}! ${cap(word(this.n))} apple${this.n > 1 ? "s" : ""} in the basket. Great counting!`);
-      this.later(3400, () => this.newRound(), () => this.newRound());
+      const wait = this.win(1, `${cap(word(this.n))}! ${cap(word(this.n))} apple${this.n > 1 ? "s" : ""} in the basket. Great counting!`);
+      this.later(3400 + wait, () => this.newRound(), () => this.newRound());
     } else this.say(`${cap(word(count))}!`);
   }
 
@@ -176,88 +309,96 @@ export class Orchard extends MiniGame {
   private drawProblem(p: Problem) {
     const a = this.area, u = this.u;
     const pw = Math.min(a.w, 720 * u);
-    const ansSize = Math.min(86 * u, a.h * 0.2);
-    const maxPh = Math.min(a.h - ansSize - 40 * u, 380 * u);
-    const groups: { count: number; faded: number }[] =
-      p.op === "+" ? [{ count: p.a, faded: 0 }, { count: p.b, faded: 0 }] : p.op === "−" ? [{ count: p.a, faded: p.b }] : Array.from({ length: p.a }, () => ({ count: p.b, faded: 0 }));
-    const perRow = p.op === "×" ? p.b : 5;
-    let rowsTotal = 0;
-    for (const g of groups) rowsTotal += Math.ceil(g.count / perRow);
-    const horizontal = p.op === "+";
-    const maxRows = horizontal ? Math.max(...groups.map((g) => Math.ceil(g.count / perRow))) : rowsTotal;
-    const colsTotal = horizontal ? perRow * 2 + 1.5 : perRow;
-    const eqSize = Math.min(52 * u, maxPh * 0.18);
-    const rowUnits = maxRows * 1.05 + (horizontal || p.op === "×" ? 0 : (groups.length - 1) * 0.25);
-    const s = Math.min((maxPh - eqSize * 1.3 - 46 * u) / rowUnits, (pw - 40 * u) / (colsTotal * 1.08), 56 * u);
-    // The card is only as tall as what it shows.
-    const ph = Math.min(maxPh, eqSize * 1.3 + 46 * u + rowUnits * s);
-    const used = ph + 22 * u + ansSize;
+    const ansSize = Math.min(86 * u, a.h * 0.18);
+    const ansRows = p.options.length * (ansSize + 20 * u) > pw && p.options.length > 3 ? 2 : 1;
+    const ansH = ansRows * ansSize + (ansRows - 1) * 16 * u;
+    const maxPh = Math.min(a.h - ansH - 30 * u, 400 * u);
+    const eqSize = Math.min(p.layout === "none" ? 72 * u : 52 * u, maxPh * 0.22);
+    let ph: number;
+    let body: (box: Phaser.GameObjects.Container, top: number) => void;
+
+    if (p.story) {
+      const fs = Math.min(30 * u, (pw - 60 * u) / 18);
+      const t = label(this, 0, 0, p.story, fs, "#37474f", { wordWrap: { width: pw - 60 * u }, align: "center", lineSpacing: 6 * u }).setOrigin(0.5, 0);
+      ph = Math.min(maxPh, t.height + 50 * u);
+      t.destroy();
+      body = (box) => box.add(label(this, 0, -ph / 2 + 24 * u, p.story!, fs, "#37474f", { wordWrap: { width: pw - 60 * u }, align: "center", lineSpacing: 6 * u }).setOrigin(0.5, 0));
+    } else if (p.layout === "none") {
+      ph = Math.min(maxPh, eqSize * 2.2);
+      body = (box) => box.add(label(this, 0, 0, p.eq, eqSize, "#37474f").setOrigin(0.5));
+    } else {
+      const perRow = p.perRow;
+      const groups = p.groups;
+      const horizontal = p.layout === "side";
+      const rowsOf = (g: { count: number }) => Math.ceil(g.count / perRow);
+      const rowsTotal = groups.reduce((n, g) => n + rowsOf(g), 0);
+      const maxRows = horizontal ? Math.max(...groups.map(rowsOf)) : rowsTotal;
+      const colsTotal = horizontal ? perRow * 2 + 1.5 : perRow;
+      const grouped = !horizontal && groups.length > 1;
+      const rowUnits = maxRows * 1.05 + (grouped ? (groups.length - 1) * 0.3 : 0);
+      const s = Math.min((maxPh - eqSize * 1.3 - 46 * u) / rowUnits, (pw - 40 * u) / (colsTotal * 1.08), 56 * u);
+      ph = Math.min(maxPh, eqSize * 1.3 + 46 * u + rowUnits * s);
+      body = (box, top) => {
+        const place = (g: { count: number; faded: number }, ox: number, oy: number) => {
+          for (let i = 0; i < g.count; i++) {
+            const r = Math.floor(i / perRow), c = i % perRow;
+            const x = ox + (c - (Math.min(perRow, g.count) - 1) / 2) * s * 1.08;
+            const y = oy + r * s * 1.05;
+            const ap = this.add.image(x, y, "apple");
+            ap.setScale(s / ap.width);
+            box.add(ap);
+            if (i >= g.count - g.faded) {
+              ap.setAlpha(0.3);
+              box.add(label(this, x, y, "×", s * 0.9, "#c62828").setOrigin(0.5));
+            }
+          }
+        };
+        if (horizontal) {
+          const gw = perRow * s * 1.08;
+          place(groups[0], -gw / 2 - s * 0.8, top + s / 2);
+          place(groups[1], gw / 2 + s * 0.8, top + s / 2);
+          box.add(label(this, 0, top + (maxRows * s) / 2, "+", s * 1.1, "#37474f").setOrigin(0.5));
+        } else {
+          let y = top + s / 2;
+          for (const g of groups) {
+            place(g, 0, y);
+            y += rowsOf(g) * s * 1.05 + (grouped ? s * 0.3 : 0);
+          }
+        }
+      };
+    }
+
+    const used = ph + 22 * u + ansH;
     const cx = a.x + a.w / 2, cy = a.y + Math.max(0, (a.h - used) / 2) + ph / 2;
     const box = this.add.container(cx, cy);
     box.add(panel(this, pw, ph, 0xffffff, 0xef9a9a, u));
-    const eq = label(this, 0, -ph / 2 + 14 * u, `${p.a} ${p.op} ${p.b} = ?`, eqSize, "#37474f").setOrigin(0.5, 0);
-    box.add(eq);
-    const top = -ph / 2 + eq.height + 26 * u;
-    const place = (g: { count: number; faded: number }, ox: number, oy: number) => {
-      for (let i = 0; i < g.count; i++) {
-        const r = Math.floor(i / perRow), c = i % perRow;
-        const x = ox + (c - (Math.min(perRow, g.count) - 1) / 2) * s * 1.08;
-        const y = oy + r * s * 1.05;
-        const ap = this.add.image(x, y, "apple");
-        ap.setScale(s / ap.width);
-        box.add(ap);
-        if (i >= g.count - g.faded) {
-          ap.setAlpha(0.3);
-          box.add(label(this, x, y, "×", s * 0.9, "#c62828").setOrigin(0.5));
-        }
-      }
-    };
-    if (horizontal) {
-      const gw = perRow * s * 1.08;
-      place(groups[0], -gw / 2 - s * 0.8, top + s / 2);
-      place(groups[1], gw / 2 + s * 0.8, top + s / 2);
-      box.add(label(this, 0, top + (maxRows * s) / 2, "+", s * 1.1, "#37474f").setOrigin(0.5));
-    } else {
-      let y = top + s / 2;
-      for (const g of groups) {
-        place(g, 0, y);
-        y += Math.ceil(g.count / perRow) * s * 1.05 + (p.op === "×" ? 0 : s * 0.25);
-      }
+    let top = -ph / 2 + 14 * u;
+    if (p.layout !== "none" && !p.story) {
+      const eq = label(this, 0, top, p.eq, eqSize, "#37474f").setOrigin(0.5, 0);
+      box.add(eq);
+      top += eq.height + 12 * u;
     }
+    body(box, top);
     this.stage.add(box);
 
     const ay = cy + ph / 2 + 22 * u + ansSize / 2;
-    const fills = [0x81d4fa, 0xffcc80, 0xce93d8];
-    p.options.forEach((n, i) => {
-      const x = cx + (i - 1) * (ansSize + 26 * u);
-      const c = this.add.container(x, ay);
-      const g = this.add.graphics();
-      g.fillStyle(0x000000, 0.12).fillCircle(0, 5 * u, ansSize / 2);
-      g.fillStyle(fills[i], 1).fillCircle(0, 0, ansSize / 2);
-      g.lineStyle(4 * u, 0xffffff, 1).strokeCircle(0, 0, ansSize / 2 - 2 * u);
-      c.add([g, label(this, 0, 0, String(n), ansSize * 0.5, "#263238").setOrigin(0.5)]);
-      c.setSize(ansSize, ansSize).setInteractive(new Phaser.Geom.Circle(ansSize / 2, ansSize / 2, ansSize / 2), Phaser.Geom.Circle.Contains);
-      c.on("pointerdown", () => this.answer(n, c, x));
-      this.stage.add(c);
-    });
+    this.choices(p.options.map(String), cx, ay, ansSize, pw, (i, c, x) => this.answer(p.options[i], c, x));
   }
 
   private answer(n: number, c: Phaser.GameObjects.Container, x: number) {
     const p = this.prob;
     if (!p) return;
-    vibrate(10);
     if (n === p.answer) {
       this.prob = undefined;
       this.rounds++;
       this.tweens.add({ targets: c, scale: 1.25, duration: 200, yoyo: true });
       this.fx.explode(20, c.x, c.y);
-      const spoken = p.op === "+" ? "plus" : p.op === "−" ? "take away" : "times";
-      this.win(1, `Yes! ${word(p.a)} ${spoken} ${word(p.b)} is ${word(p.answer)}!`);
-      this.later(3200, () => this.newRound(), () => this.newRound());
+      const wait = this.win(1, p.yes);
+      this.later(3200 + wait, () => this.newRound(), () => this.newRound());
     } else {
       sfx.tryAgain();
-      this.tweens.add({ targets: c, x: x + 10 * this.u, duration: 60, yoyo: true, repeat: 3, onComplete: () => c.setX(x) });
-      this.say(p.op === "+" ? "Almost! Count all the apples together." : p.op === "−" ? "Almost! Count the apples that are left." : `Almost! Count ${word(p.a)} rows of ${word(p.b)}.`);
+      this.shake(c, x);
+      this.say(p.hint);
     }
   }
 }

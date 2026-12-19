@@ -112,10 +112,12 @@ export class QuestManager {
   quest: Quest | null = null;
   private bag: QuestKind[] = [];
   private last: QuestKind | null = null;
-  constructor(private completed: number, private world: QuestWorld) {}
+  constructor(private completed: number, private world: QuestWorld, private big = false) {}
 
+  /** 0–3 for little explorers; big explorers (6–10) start at 2 and go up to 4. */
   get level() {
-    return Math.min(3, Math.floor(this.completed / 4));
+    const base = Math.floor(this.completed / 4);
+    return this.big ? Math.min(4, 2 + base) : Math.min(3, base);
   }
 
   next(): Quest {
@@ -153,13 +155,13 @@ export class QuestManager {
       }
       case "color": {
         q.color = pick(QUEST_COLORS);
-        q.need = Math.min(5, 2 + this.level);
+        q.need = Math.min(6, 2 + this.level);
         q.text = `Tap ${q.need} ${q.color} things`;
         q.speech = `Let's count colors! Tap ${NUM[q.need]} ${q.color} things.`;
         break;
       }
       case "stars": {
-        q.need = Math.min(5, 2 + this.level);
+        q.need = Math.min(6, 2 + this.level);
         q.text = `Collect ${q.need} stars`;
         q.speech = `Can you collect ${NUM[q.need]} stars? Jump up to the floating islands!`;
         break;
@@ -188,7 +190,7 @@ export class QuestManager {
         break;
       }
       case "math": {
-        const max = this.level < 1 ? 5 : 10;
+        const max = this.level < 1 ? 5 : this.level < 4 ? 10 : 20;
         const sub = this.level >= 2 && Math.random() < 0.5;
         let a = 1 + Math.floor(Math.random() * (max - 1));
         let b = 1 + Math.floor(Math.random() * (max - a));
@@ -197,7 +199,7 @@ export class QuestManager {
         const opts = new Set<number>([answer]);
         while (opts.size < 3) {
           const o = answer + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 2));
-          if (o >= 0 && o <= 12) opts.add(o);
+          if (o >= 0 && o <= max + 2) opts.add(o);
         }
         q.math = { a, b, op: sub ? "-" : "+", answer, options: shuffle([...opts]) };
         q.text = `${a} ${sub ? "−" : "+"} ${b} = ?`;

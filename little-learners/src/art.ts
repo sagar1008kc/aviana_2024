@@ -736,6 +736,13 @@ function glyphs(): Art[] {
     g("g_next", `<path d="M14,14 L34,32 L14,50 Z M34,14 L54,32 L34,50 Z" fill="${G}" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`),
     g("g_home", `<path d="M8,32 L32,10 L56,32" stroke="${G}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16,30 V54 H28 V40 H36 V54 H48 V30" fill="${G}"/>`),
     g("g_check", `<path d="M12,34 L26,48 L52,18" stroke="#2e7d32" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    { key: "ic_clock", w: 120, h: 120, svg: svg(120, 120, `<circle cx="60" cy="63" r="52" fill="#000" opacity=".1"/><circle cx="60" cy="60" r="52" fill="#fff" stroke="#22b573" stroke-width="7"/>
+      <g fill="#37474f" font-family="Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle"><text x="60" y="27">12</text><text x="97" y="66">3</text><text x="60" y="103">6</text><text x="23" y="66">9</text></g>
+      <path d="M60,60 L60,30" stroke="#e53935" stroke-width="5" stroke-linecap="round"/><path d="M60,60 L80,72" stroke="#37474f" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="#ffca28"/>`) },
+    { key: "ic_shapes", w: 130, h: 120, svg: svg(130, 120, `<path d="M34,10 L62,58 L6,58 Z" fill="#e53935" stroke="#37474f" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="72" y="12" width="46" height="46" rx="4" fill="#1e88e5" stroke="#37474f" stroke-width="3"/>
+      <circle cx="36" cy="88" r="24" fill="#fdd835" stroke="#37474f" stroke-width="3"/>
+      <path d="M95,64 L101,80 L118,81 L105,92 L109,109 L95,100 L81,109 L85,92 L72,81 L89,80 Z" fill="#43a047" stroke="#37474f" stroke-width="3" stroke-linejoin="round"/>`) },
     g("g_play", `<path d="M20,10 L54,32 L20,54 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`),
   ];
 }

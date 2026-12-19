@@ -60,12 +60,20 @@ export interface Save {
   music: boolean;
   age: Age;
   played: Record<string, number>; // rounds finished per game
+  /** Level and rounds into that level, per game and age, e.g. "Orchard:big". */
+  progress: Record<string, { level: number; round: number }>;
 }
 function loadSave(): Save {
-  const base: Save = { stars: 0, quests: 0, music: true, age: "little", played: {} };
+  const base: Save = { stars: 0, quests: 0, music: true, age: "little", played: {}, progress: {} };
   try {
     const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) return { ...base, ...JSON.parse(raw) };
+    if (raw) {
+      const s = { ...base, ...JSON.parse(raw) } as Save;
+      if (!s.progress || typeof s.progress !== "object") s.progress = {};
+      if (!s.played || typeof s.played !== "object") s.played = {};
+      if (s.age !== "little" && s.age !== "big") s.age = "little";
+      return s;
+    }
   } catch {
     /* private mode */
   }
@@ -80,3 +88,15 @@ export function persist() {
     /* ignore */
   }
 }
+
+/** Rounds to finish before a game moves up a level. */
+export const ROUNDS_PER_LEVEL = 5;
+/** The highest level a game counts up to (content keeps mixing after that). */
+export const MAX_LEVEL = 9;
+
+export function progressOf(game: string, age: Age = save.age) {
+  return save.progress[`${game}:${age}`] ?? { level: 0, round: 0 };
+}
+
+/** Ages shown to children and grown-ups. */
+export const AGE_LABEL: Record<Age, string> = { little: "Little · 3–5", big: "Big · 6–10" };

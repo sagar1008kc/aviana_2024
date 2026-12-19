@@ -11,7 +11,7 @@ import { dailyChallengeTarget } from "@/lib/quest";
 
 interface NavItem { href: string; label: string; icon: string }
 
-/** Little Learners (ages 3–8): the Phaser games built from little-learners/ into /little-learners/. */
+/** Little Learners (ages 3–10): the Phaser games built from little-learners/ into /little-learners/. */
 const LITTLE_LEARNERS_HREF = "/little-learners/";
 
 /** Bottom bar on phones (Little Learners and More sit in the phone header). */
@@ -109,7 +109,7 @@ function LittleLearnersBadge({ size = 28 }: { size?: number }) {
 }
 
 /**
- * Little Learners (ages 3–8 games): next to the logo in the phone header, and
+ * Little Learners (ages 3–10 games): next to the logo in the phone header, and
  * just before More in the top navigation on large screens:
  * the same style as the other items, with an animated badge and a shimmering
  * name. It is a separate static page, so it is a plain link (full page load),
@@ -197,7 +197,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (focus) return <main id="main">{children}</main>;
 
   return (
-    <div className="min-h-dvh">
+    <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
       <header className="no-print sticky top-0 z-30 border-b-2 border-sky-200 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 xl:gap-4">
@@ -221,7 +221,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main id="main" className="mx-auto max-w-6xl px-4 pb-32 pt-5 lg:pb-16">{children}</main>
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-5 lg:pb-16">{children}</main>
       <DailyChallengeFab />
 
       <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-sky-200 bg-white lg:hidden">
@@ -241,7 +241,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </ul>
       </nav>
 
-      <footer className="no-print mx-auto max-w-6xl space-y-1 px-4 pb-28 text-sm text-ink-mute lg:pb-10">
+      <footer className="no-print mx-auto w-full max-w-6xl space-y-1 px-4 pb-28 text-sm text-ink-mute lg:pb-10">
         <p>For learning and fun. Content is general information for practice, not professional advice.</p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>© {new Date().getFullYear()} Aviana Creation. All rights reserved.</span>
