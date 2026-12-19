@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { AGE_LABEL, persist, progressOf, save, vibrate, type Age } from "../config";
+import { AGE_LABEL, DPR, FONT, cleanName, heroKey, persist, playerName, progressOf, save, vibrate, type Age } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { backdrop, label, panel, roundButton, starPill, unit } from "../kit";
 
@@ -26,8 +26,24 @@ const GAMES: GameCard[] = [
 ];
 
 let greeted = false;
-/** The age is chosen first every time Little Learners opens; after that, coming home goes straight to the games. */
-let agePicked = false;
+/**
+ * The age is chosen first every time Little Learners opens. Big explorers then pick who they are (boy or girl)
+ * and type their name, once; after that, coming home goes straight to the games.
+ */
+type Stage = "age" | "player" | "games";
+let stage: Stage = "age";
+let pendingKind: "boy" | "girl" | null = null;
+let pendingName = "";
+/** The name box is a real text field over the canvas, so phones show their keyboard. */
+let nameInput: HTMLInputElement | null = null;
+
+function removeNameInput() {
+  nameInput?.remove();
+  nameInput = null;
+}
+
+const ASK_AGE = "How old are you? Tap Little for ages three to five, or Big for ages six to ten.";
+const ASK_PLAYER = "Who are you? Tap the boy or the girl, then type your name.";
 
 /** The home screen: first pick an age, then pick a game. */
 export class Hub extends Phaser.Scene {
@@ -43,7 +59,10 @@ export class Hub extends Phaser.Scene {
     this.build();
     const onResize = () => this.build();
     this.scale.on("resize", onResize);
-    this.events.once("shutdown", () => this.scale.off("resize", onResize));
+    this.events.once("shutdown", () => {
+      this.scale.off("resize", onResize);
+      removeNameInput();
+    });
     this.input.on("pointerdown", () => this.wake());
   }
 
@@ -53,7 +72,8 @@ export class Hub extends Phaser.Scene {
     if (greeted) return;
     greeted = true;
     setMusic(save.music);
-    speak(agePicked ? "Welcome to Little Learners! Pick a game to play." : "Welcome to Little Learners! How old are you? Tap Little for ages three to five, or Big for ages six to ten.");
+    const name = playerName();
+    speak(stage === "games" ? `Welcome to Little Learners${name ? `, ${name}` : ""}! Pick a game to play.` : stage === "player" ? ASK_PLAYER : `Welcome to Little Learners! ${ASK_AGE}`);
   }
 
   private build() {
@@ -87,7 +107,9 @@ export class Hub extends Phaser.Scene {
     pill.c.setDepth(5);
 
     const top = tag.y + tag.height + 14 * u;
-    if (!agePicked) this.agePicker(top, grassTop + 26 * u);
+    if (stage !== "player") removeNameInput();
+    if (stage === "age") this.agePicker(top, grassTop + 26 * u);
+    else if (stage === "player") this.playerPicker(top, grassTop + 26 * u);
     else this.games(top, grassTop + 26 * u);
   }
 
@@ -125,10 +147,22 @@ export class Hub extends Phaser.Scene {
         c.add(label(this, 0, ch * 0.2, o.name, nameSize, "#263238").setOrigin(0.5));
         c.add(label(this, 0, ch * 0.2 + nameSize * 1.15, o.ages, nameSize * 0.8, "#e65100").setOrigin(0.5));
       } else {
-        img.setScale(Math.min((ch * 0.72) / img.height, (cw * 0.3) / img.width)).setX(-cw / 2 + cw * 0.2);
+        const pair = o.age === "big"; // two explorers side by side need a little more room
+        img.setScale(Math.min((ch * (pair ? 0.62 : 0.72)) / img.height, (cw * (pair ? 0.2 : 0.3)) / img.width)).setX(-cw / 2 + cw * (pair ? 0.21 : 0.2));
         c.add(img);
-        c.add(label(this, -cw / 2 + cw * 0.4, -nameSize * 0.55, o.name, nameSize, "#263238").setOrigin(0, 0.5));
-        c.add(label(this, -cw / 2 + cw * 0.4, nameSize * 0.75, o.ages, nameSize * 0.8, "#e65100").setOrigin(0, 0.5));
+        const tx = -cw / 2 + cw * (pair ? 0.44 : 0.4);
+        const ns = pair ? Math.min(nameSize, (cw * 0.52) / 6.6) : nameSize;
+        c.add(label(this, tx, -ns * 0.55, o.name, ns, "#263238").setOrigin(0, 0.5));
+        c.add(label(this, tx, ns * 0.75, o.ages, ns * 0.8, "#e65100").setOrigin(0, 0.5));
+      }
+      if (o.age === "big") {
+        // Big explorers can play as the boy or the girl, so show them both.
+        const buddy = this.add.image(img.x, img.y, "girl_jump").setScale(img.scale);
+        const dx = img.displayWidth * 0.36;
+        img.setX(img.x - dx);
+        buddy.setX(buddy.x + dx);
+        c.add(buddy);
+        this.tweens.add({ targets: buddy, y: buddy.y - 6 * u, duration: 1150, yoyo: true, repeat: -1, ease: "Sine.inOut" });
       }
       this.tweens.add({ targets: img, y: img.y - 6 * u, duration: 1000 + i * 250, yoyo: true, repeat: -1, ease: "Sine.inOut" });
       if (save.age === o.age && save.played && Object.keys(save.played).length) {
@@ -142,14 +176,157 @@ export class Hub extends Phaser.Scene {
           setMusic(save.music);
         }
         save.age = o.age;
-        agePicked = true;
         persist();
         sfx.chime();
         vibrate(12);
-        speak(`${o.say} Pick a game to play.`);
+        if (o.age === "big" && !save.player) {
+          stage = "player";
+          pendingKind = null;
+          pendingName = "";
+          speak(`${o.say} ${ASK_PLAYER}`);
+        } else {
+          stage = "games";
+          const name = playerName();
+          speak(`${o.say}${name ? ` Hi ${name}!` : ""} Pick a game to play.`);
+        }
         this.tweens.add({ targets: c, scale: 1.08, duration: 140, yoyo: true, onComplete: () => this.build() });
       });
     });
+  }
+
+  /** A round portrait: the girl from her picture, the boy from his drawing. */
+  private avatar(kind: "boy" | "girl", x: number, y: number, size: number) {
+    const c = this.add.container(x, y);
+    const g = this.add.graphics();
+    g.fillStyle(kind === "girl" ? 0xede7f6 : 0xe8f5e9, 1).fillCircle(0, 0, size / 2);
+    c.add(g);
+    if (kind === "girl" && this.textures.exists("girlAvatar")) {
+      const img = this.add.image(0, 0, "girlAvatar");
+      img.setScale(size / img.width);
+      c.add(img);
+    } else {
+      const key = kind === "girl" ? "girl_b" : "hero_b";
+      const img = this.add.image(0, 0, key);
+      // Just the head: the top half of the drawing.
+      img.setCrop(0, 0, img.width, img.height * 0.46).setOrigin(0.5, 0.23);
+      img.setScale((size * 0.92) / img.width);
+      c.add(img);
+    }
+    return c;
+  }
+
+  // ---------- step 1b (big explorers): who are you? ----------
+
+  private playerPicker(top: number, bottom: number) {
+    const u = this.u, W = this.scale.width, H = this.scale.height;
+    const m = 14 * u;
+    const availH = Math.min(bottom, H - 30 * u) - top;
+    const titleSize = Math.min(38 * u, W / 14);
+    const gap = 18 * u;
+    const cw = Math.min(220 * u, (W - 2 * m - gap) / 2);
+    const ch = Math.min(cw * 1.1, availH * 0.5);
+    const fieldH = 60 * u, btnH = 64 * u;
+    const blockH = titleSize * 1.4 + 10 * u + ch + 26 * u + 30 * u + fieldH + 22 * u + btnH;
+    let y = top + Math.max(0, (availH - blockH) / 2);
+
+    const title = label(this, W / 2, y, "Who are you?", titleSize, "#37474f", { stroke: "#ffffff", strokeThickness: 8 * u }).setOrigin(0.5, 0).setDepth(6);
+    this.tweens.add({ targets: title, scale: 1.05, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+    y += titleSize * 1.4 + 10 * u;
+
+    (["boy", "girl"] as const).forEach((kind, i) => {
+      const on = pendingKind === kind;
+      const x = W / 2 + (i - 0.5) * (cw + gap);
+      const c = this.add.container(x, y + ch / 2).setDepth(6);
+      c.add(panel(this, cw, ch, on ? (kind === "girl" ? 0xf3e5f5 : 0xe8f5e9) : 0xffffff, on ? 0x22b573 : 0xcfd8dc, u, 28));
+      const avSize = Math.min(cw * 0.72, ch * 0.66);
+      c.add(this.avatar(kind, 0, -ch / 2 + 14 * u + avSize / 2, avSize));
+      c.add(label(this, 0, ch / 2 - 16 * u, kind === "girl" ? "Girl" : "Boy", Math.min(30 * u, cw / 5), "#263238").setOrigin(0.5, 1));
+      if (on) {
+        const tick = this.add.image(cw / 2 - 22 * u, -ch / 2 + 22 * u, "g_check");
+        tick.setScale((36 * u) / tick.width);
+        c.add(tick);
+      }
+      c.setSize(cw, ch).setInteractive({ useHandCursor: true });
+      c.on("pointerdown", () => {
+        pendingKind = kind;
+        sfx.pop();
+        vibrate(10);
+        speak(kind === "girl" ? "You picked the girl explorer! Now type your name." : "You picked the boy explorer! Now type your name.");
+        this.build();
+      });
+    });
+    y += ch + 26 * u;
+
+    label(this, W / 2, y, "What's your name?", Math.min(26 * u, W / 16), "#37474f", { stroke: "#ffffff", strokeThickness: 6 * u }).setOrigin(0.5, 0.5).setDepth(6);
+    y += 30 * u;
+    const fw = Math.min(360 * u, W - 2 * m);
+    this.placeNameInput(W / 2 - fw / 2, y, fw, fieldH);
+    y += fieldH + 22 * u;
+
+    const go = this.add.container(W / 2, y + btnH / 2).setDepth(6);
+    const bw = Math.min(280 * u, W - 2 * m);
+    const g = this.add.graphics();
+    const ready = !!pendingKind;
+    g.fillStyle(0x000000, 0.14).fillRoundedRect(-bw / 2, -btnH / 2 + 5 * u, bw, btnH, btnH / 2);
+    g.fillStyle(ready ? 0x22b573 : 0xb0bec5, 1).fillRoundedRect(-bw / 2, -btnH / 2, bw, btnH, btnH / 2);
+    go.add([g, label(this, 0, 0, "Let's play!", 30 * u, "#ffffff").setOrigin(0.5)]);
+    go.setSize(bw, btnH).setInteractive({ useHandCursor: true });
+    go.on("pointerdown", () => this.savePlayer());
+  }
+
+  private placeNameInput(x: number, y: number, w: number, h: number) {
+    if (!nameInput) {
+      const el = document.createElement("input");
+      el.type = "text";
+      el.maxLength = 14;
+      el.autocomplete = "off";
+      el.spellcheck = false;
+      el.setAttribute("autocapitalize", "words");
+      el.setAttribute("enterkeyhint", "go");
+      el.setAttribute("aria-label", "Your name");
+      el.placeholder = "Type your name";
+      el.value = pendingName;
+      Object.assign(el.style, {
+        position: "fixed", zIndex: "5", boxSizing: "border-box", border: "4px solid #ffca28", borderRadius: "999px",
+        background: "#fffdf5", color: "#263238", textAlign: "center", outline: "none", padding: "0 16px",
+        fontFamily: FONT, fontWeight: "600", userSelect: "text", webkitUserSelect: "text", touchAction: "manipulation",
+        boxShadow: "0 4px 0 rgba(0,0,0,.12)",
+      } as Partial<CSSStyleDeclaration>);
+      // Keep typing away from the game's keyboard shortcuts.
+      for (const ev of ["keydown", "keyup", "keypress"]) el.addEventListener(ev, (e) => e.stopPropagation());
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          el.blur();
+          this.savePlayer();
+        }
+      });
+      el.addEventListener("input", () => (pendingName = el.value));
+      document.body.appendChild(el);
+      nameInput = el;
+    }
+    // Canvas pixels → page pixels.
+    Object.assign(nameInput.style, {
+      left: `${x / DPR}px`, top: `${y / DPR}px`, width: `${w / DPR}px`, height: `${h / DPR}px`,
+      fontSize: `${Math.max(18, Math.round((h * 0.42) / DPR))}px`,
+    });
+  }
+
+  private savePlayer() {
+    if (stage !== "player") return;
+    if (!pendingKind) {
+      sfx.tryAgain();
+      speak("First tap the boy or the girl.");
+      return;
+    }
+    const name = cleanName(nameInput?.value ?? pendingName);
+    save.player = { kind: pendingKind, name };
+    persist();
+    removeNameInput();
+    stage = "games";
+    sfx.success();
+    vibrate(30);
+    speak(name ? `Hi ${name}! Let's play. Pick a game.` : "Hi explorer! Let's play. Pick a game.");
+    this.build();
   }
 
   // ---------- step 2: pick a game ----------
@@ -162,18 +339,50 @@ export class Hub extends Phaser.Scene {
     const bh = 46 * u;
     const sy = top + bh / 2 + 4 * u;
     const chip = this.add.container(W / 2, sy).setDepth(6);
-    const txt = label(this, 0, 0, `${AGE_LABEL[save.age]}  ·  Change age`, 20 * u, "#ffffff").setOrigin(0.5);
+    const txt = label(this, 0, 0, save.age === "big" && save.player ? `${AGE_LABEL[save.age]}  ▾` : `${AGE_LABEL[save.age]}  ·  Change age`, 20 * u, "#ffffff").setOrigin(0.5);
     const bw = txt.width + 40 * u;
     const g = this.add.graphics();
     g.fillStyle(0x000000, 0.1).fillRoundedRect(-bw / 2, -bh / 2 + 4 * u, bw, bh, bh / 2);
     g.fillStyle(save.age === "big" ? 0x1e88e5 : 0x22b573, 1).fillRoundedRect(-bw / 2, -bh / 2, bw, bh, bh / 2);
     chip.add([g, txt]).setSize(bw, bh).setInteractive({ useHandCursor: true });
     chip.on("pointerdown", () => {
-      agePicked = false;
+      stage = "age";
       sfx.pop();
-      speak("How old are you? Tap Little for ages three to five, or Big for ages six to ten.");
+      speak(ASK_AGE);
       this.build();
     });
+    // Big explorers also see who they're playing as, with a way to change it.
+    const p = save.age === "big" ? save.player : undefined;
+    if (p) {
+      const av = 40 * u;
+      const pc = this.add.container(0, sy).setDepth(6);
+      const pt = label(this, 0, 0, `${p.name || (p.kind === "girl" ? "Girl" : "Boy")}  ✎`, 20 * u, "#37474f").setOrigin(0, 0.5);
+      const pw = av + pt.width + 34 * u;
+      const pg = this.add.graphics();
+      pg.fillStyle(0x000000, 0.1).fillRoundedRect(-pw / 2, -bh / 2 + 4 * u, pw, bh, bh / 2);
+      pg.fillStyle(0xffffff, 1).fillRoundedRect(-pw / 2, -bh / 2, pw, bh, bh / 2);
+      pg.lineStyle(3 * u, p.kind === "girl" ? 0xb39ddb : 0x22b573, 1).strokeRoundedRect(-pw / 2, -bh / 2, pw, bh, bh / 2);
+      pc.add([pg, this.avatar(p.kind, -pw / 2 + 6 * u + av / 2, 0, av)]);
+      pt.setX(-pw / 2 + av + 16 * u);
+      pc.add(pt).setSize(pw, bh).setInteractive({ useHandCursor: true });
+      pc.on("pointerdown", () => {
+        stage = "player";
+        pendingKind = p.kind;
+        pendingName = p.name;
+        sfx.pop();
+        speak(ASK_PLAYER);
+        this.build();
+      });
+      // Age chip on the left, player chip on the right, centred together.
+      const both = bw + 12 * u + pw;
+      chip.setX(W / 2 - both / 2 + bw / 2);
+      pc.setX(W / 2 + both / 2 - pw / 2);
+      if (both > W - 2 * m) {
+        const k = (W - 2 * m) / both;
+        chip.setScale(k).setX(W / 2 - (both * k) / 2 + (bw * k) / 2);
+        pc.setScale(k).setX(W / 2 + (both * k) / 2 - (pw * k) / 2);
+      }
+    }
 
     // Game cards: the grid shape that gives the biggest cards.
     const gtop = sy + bh / 2 + 16 * u;
@@ -206,8 +415,9 @@ export class Hub extends Phaser.Scene {
     c.add(panel(this, w, h, gm.color, gm.edge, u, 28));
     const iconBox = h * 0.5;
     const iy = -h * 0.14;
-    if (gm.icon) {
-      const img = this.add.image(0, iy, gm.icon);
+    const icon = gm.key === "Meadow" ? heroKey("b") : gm.icon;
+    if (icon) {
+      const img = this.add.image(0, iy, icon);
       img.setScale(Math.min(iconBox / img.height, (w * 0.7) / img.width));
       c.add(img);
       this.tweens.add({ targets: img, y: iy - 6 * u, duration: 1100 + x % 400, yoyo: true, repeat: -1, ease: "Sine.inOut" });

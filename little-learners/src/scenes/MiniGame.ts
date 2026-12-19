@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, progressOf, save, vibrate } from "../config";
+import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, playerName, progressOf, save, vibrate } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { addStars, backdrop, confetti, goHome, label, roundButton, sparkles, starPill, unit } from "../kit";
 
@@ -193,11 +193,14 @@ export abstract class MiniGame extends Phaser.Scene {
     this.conf?.explode(levelUp ? 140 : 70, this.W / 2, this.H * 0.3);
     sfx.success();
     vibrate(40);
+    const name = playerName();
     if (!levelUp) {
-      speak(say);
+      // Now and then, cheer the player on by name.
+      const cheer = name && Math.random() < 0.4 ? ` ${Phaser.Utils.Array.GetRandom(["Great job", "Well done", "Awesome", "You're a star", "Brilliant"])}, ${name}!` : "";
+      speak(say + cheer);
       return 0;
     }
-    speak(`${say} Level up! Welcome to level ${p.level + 1}! Here are three bonus stars.`);
+    speak(`${say} Level up${name ? `, ${name}` : ""}! Welcome to level ${p.level + 1}! Here are three bonus stars.`);
     this.levelBanner(p.level + 1);
     return 2600;
   }
@@ -212,7 +215,8 @@ export abstract class MiniGame extends Phaser.Scene {
     g.lineStyle(6 * u, 0xffb300, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 34 * u);
     const star = this.add.image(-w / 2 + 70 * u, 0, "star");
     star.setScale((100 * u) / star.width);
-    const t1 = label(this, 30 * u, -30 * u, "Level up!", 44 * u, "#e65100").setOrigin(0.5);
+    const name = playerName();
+    const t1 = label(this, 30 * u, -30 * u, name ? `Level up, ${name}!` : "Level up!", Math.min(44 * u, (w - 160 * u) / Math.max(9, (name.length + 11) * 0.55)), "#e65100").setOrigin(0.5);
     const t2 = label(this, 30 * u, 30 * u, `Level ${n}  ·  +3 ★`, 32 * u, "#2e7d32").setOrigin(0.5);
     c.add([g, star, t1, t2]);
     c.setScale(0.3).setAlpha(0);

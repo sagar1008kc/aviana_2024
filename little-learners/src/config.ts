@@ -62,6 +62,8 @@ export interface Save {
   played: Record<string, number>; // rounds finished per game
   /** Level and rounds into that level, per game and age, e.g. "Orchard:big". */
   progress: Record<string, { level: number; round: number }>;
+  /** Big explorers (6–10) choose who they play as and type their name. Kept only on this device. */
+  player?: { kind: "boy" | "girl"; name: string };
 }
 function loadSave(): Save {
   const base: Save = { stars: 0, quests: 0, music: true, age: "little", played: {}, progress: {} };
@@ -72,6 +74,7 @@ function loadSave(): Save {
       if (!s.progress || typeof s.progress !== "object") s.progress = {};
       if (!s.played || typeof s.played !== "object") s.played = {};
       if (s.age !== "little" && s.age !== "big") s.age = "little";
+      if (s.player && (!["boy", "girl"].includes(s.player.kind) || typeof s.player.name !== "string")) s.player = undefined;
       return s;
     }
   } catch {
@@ -100,3 +103,23 @@ export function progressOf(game: string, age: Age = save.age) {
 
 /** Ages shown to children and grown-ups. */
 export const AGE_LABEL: Record<Age, string> = { little: "Little · 3–5", big: "Big · 6–10" };
+
+/** The chosen player, for big explorers only (little explorers always play as the boy explorer). */
+export function player() {
+  return save.age === "big" ? save.player : undefined;
+}
+
+/** The player's name, or "" when there isn't one. */
+export function playerName() {
+  return player()?.name.trim() ?? "";
+}
+
+/** Texture key for the hero in the meadow: the girl explorer when a big explorer picked her. */
+export function heroKey(frame: "a" | "b" | "jump") {
+  return player()?.kind === "girl" ? `girl_${frame}` : `hero_${frame}`;
+}
+
+/** Keep names short and simple: letters, spaces, hyphens and apostrophes. */
+export function cleanName(raw: string) {
+  return raw.replace(/[^\p{L}\p{M} '\-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 14);
+}
