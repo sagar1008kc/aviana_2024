@@ -653,6 +653,80 @@ function hero(frame: "a" | "b" | "jump"): Art {
   };
 }
 
+/** The girl explorer for older players: brown braided pigtails, big brown eyes and a lavender sweater. */
+function girl(frame: "a" | "b" | "jump"): Art {
+  const skin = "#dca27c", skinD = "#b97a55", hair = "#5b3722", hairD = "#3e2415", sweater = "#b8a9e3", sweaterD = "#8f7fc9";
+  const legs =
+    frame === "a"
+      ? `<path d="M43,114 L35,136" /><path d="M57,114 L67,136" />`
+      : frame === "b"
+        ? `<path d="M44,114 L43,138" /><path d="M56,114 L57,138" />`
+        : `<path d="M43,114 L31,124 L39,134" /><path d="M57,114 L69,122 L63,134" />`;
+  const shoes =
+    frame === "a"
+      ? `<ellipse cx="33" cy="139" rx="8.5" ry="5.5"/><ellipse cx="71" cy="139" rx="8.5" ry="5.5"/>`
+      : frame === "b"
+        ? `<ellipse cx="42" cy="141" rx="8.5" ry="5.5"/><ellipse cx="60" cy="141" rx="8.5" ry="5.5"/>`
+        : `<ellipse cx="41" cy="136" rx="8" ry="5"/><ellipse cx="65" cy="136" rx="8" ry="5"/>`;
+  const arms =
+    frame === "jump"
+      ? `<path d="M31,76 L17,54"/><path d="M69,76 L85,54"/>`
+      : frame === "a"
+        ? `<path d="M31,78 L21,99"/><path d="M69,78 L81,97"/>`
+        : `<path d="M31,78 L25,101"/><path d="M69,78 L75,101"/>`;
+  const hands =
+    frame === "jump"
+      ? `<circle cx="15" cy="51" r="5.5"/><circle cx="87" cy="51" r="5.5"/>`
+      : frame === "a"
+        ? `<circle cx="19" cy="102" r="5.5"/><circle cx="83" cy="100" r="5.5"/>`
+        : `<circle cx="24" cy="104" r="5.5"/><circle cx="76" cy="104" r="5.5"/>`;
+  // A braid is a chain of overlapping plaits, ending in a pink hair tie and a little tuft.
+  const braid = (x: number, dir: number) => {
+    let b = "";
+    for (let i = 0; i < 5; i++) {
+      const cx = x + dir * i * 0.9, cy = 52 + i * 8.2;
+      b += `<ellipse cx="${cx}" cy="${cy}" rx="6.6" ry="5.6" fill="${hair}" stroke="${hairD}" stroke-width="1.3"/>`;
+      b += `<path d="M${cx - 4},${cy - 1} q4,3 8,0" stroke="${hairD}" stroke-width="1" fill="none" opacity=".7"/>`;
+    }
+    const ex = x + dir * 4.5;
+    b += `<rect x="${ex - 4.5}" y="91" width="9" height="4.5" rx="2" fill="#f06292"/>`;
+    b += `<path d="M${ex - 5},95 C${ex - 7},103 ${ex - 1},104 ${ex},99 C${ex + 1},104 ${ex + 7},103 ${ex + 5},95 Z" fill="${hair}" stroke="${hairD}" stroke-width="1"/>`;
+    return b;
+  };
+  const mouth = frame === "jump"
+    ? `<path d="M42,55 q8,11 16,0 Z" fill="#a33b3b" stroke="#7a2b2b" stroke-width="1.5" stroke-linejoin="round"/><path d="M43.5,55.5 h13 l-1,2.6 h-11 Z" fill="#fff"/>`
+    : `<path d="M42,54.5 q8,8 16,0 Z" fill="#a33b3b" stroke="#7a2b2b" stroke-width="1.5" stroke-linejoin="round"/><path d="M43.5,55 h13 l-1,2.2 h-11 Z" fill="#fff"/>`;
+  const eye = (cx: number, side: number) => `
+      <ellipse cx="${cx}" cy="43" rx="5.2" ry="5.8" fill="#fff"/>
+      <circle cx="${cx + 0.4}" cy="43.6" r="4" fill="#8d5524"/><circle cx="${cx + 0.4}" cy="43.8" r="2.4" fill="#1d120b"/>
+      <circle cx="${cx + 1.8}" cy="42" r="1.3" fill="#fff"/>
+      <path d="M${cx - 5.4},41 Q${cx},36.6 ${cx + 5.4},41" stroke="#2a1a10" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M${cx + side * 5},40.4 l${side * 2.2},-1.8" stroke="#2a1a10" stroke-width="1.2" stroke-linecap="round"/>`;
+  return {
+    key: `girl_${frame}`, w: 100, h: 150,
+    svg: svg(100, 150,
+      `<g stroke="#5c6bc0" stroke-width="12" stroke-linecap="round" fill="none">${legs}</g>
+      <g fill="#f06292" stroke="#c2185b" stroke-width="1.5">${shoes}</g>
+      <rect x="33" y="98" width="34" height="19" rx="8" fill="#5c6bc0"/>
+      <g stroke="${sweater}" stroke-width="11" stroke-linecap="round" fill="none">${arms}</g>
+      <g fill="${skin}">${hands}</g>
+      <rect x="27" y="66" width="46" height="42" rx="15" fill="${sweater}" stroke="${sweaterD}" stroke-width="2"/>
+      <path d="M41,67 q9,6 18,0" stroke="${sweaterD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      ${braid(24, -1)}${braid(76, 1)}
+      <circle cx="50" cy="40" r="26" fill="${skin}"/>
+      <circle cx="24.5" cy="45" r="5.5" fill="${skin}" stroke="${skinD}" stroke-width="1.4"/>
+      <circle cx="75.5" cy="45" r="5.5" fill="${skin}" stroke="${skinD}" stroke-width="1.4"/>
+      <path d="M23,42 C19,15 35,8 50,9 C65,8 81,15 77,42 C75,30 68,22 55,20 L50,25 L45,20 C32,22 25,30 23,42 Z" fill="${hair}" stroke="${hairD}" stroke-width="1.4"/>
+      <path d="M27,26 q6,-6 12,-8 M33,21 q5,-4 11,-5 M73,26 q-6,-6 -12,-8 M67,21 q-5,-4 -11,-5" stroke="${hairD}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M26,40 q-2,6 1,10 M74,40 q2,6 -1,10" stroke="${hair}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M36.5,33 q4.5,-2.6 9,-1.2 M54.5,31.8 q4.5,-1.4 9,1.2" stroke="#5b3722" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      ${eye(41, -1)}${eye(59, 1)}
+      <path d="M47,50 q3,2.4 6,0" stroke="${skinD}" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="35" cy="52" r="4.6" fill="#ff8a80" opacity=".4"/><circle cx="65" cy="52" r="4.6" fill="#ff8a80" opacity=".4"/>
+      ${mouth}`),
+  };
+}
+
 // ---------------- Treats ----------------
 
 function star(): Art {
@@ -761,7 +835,7 @@ export function allArt(): Art[] {
     butterfly("bf_blue", "#90caf9", "#1e88e5"), butterfly("bf_yellow", "#fff59d", "#fbc02d"),
     butterfly("bf_pink", "#f8bbd0", "#ec407a"), butterfly("bf_orange", "#ffcc80", "#fb8c00"), butterfly("bf_purple", "#e1bee7", "#8e24aa"),
     goat(), chicken(), cow(), sheep(), duck(), bunny(), frog(),
-    hero("a"), hero("b"), hero("jump"),
+    hero("a"), hero("b"), hero("jump"), girl("a"), girl("b"), girl("jump"),
     star(), apple(), bubble(), basket(),
     ...particles(), ...glyphs(),
   ];

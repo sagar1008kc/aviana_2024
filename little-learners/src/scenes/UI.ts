@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { BRAND_GREEN, COLOR_HEX, DPR, FONT, RES, controls, persist, save, vibrate, type ColorName, type Learnable } from "../config";
+import { BRAND_GREEN, COLOR_HEX, DPR, FONT, RES, controls, persist, playerName, save, vibrate, type ColorName, type Learnable } from "../config";
 import { goHome } from "../kit";
 import { QuestManager, flowerInfo, type Quest } from "../learn";
 import { rainSound, setMusic, sfx, speak, unlockAudio } from "../audio";
@@ -183,9 +183,10 @@ export class UI extends Phaser.Scene {
     this.game.events.emit("start");
     this.hud.setAlpha(0);
     this.tweens.add({ targets: this.hud, alpha: 1, duration: 500 });
+    const name = playerName();
     speak(
       save.quests > 0
-        ? "Welcome back to the Magic Meadow! Tap anything to hear its name."
+        ? `Welcome back to the Magic Meadow${name ? `, ${name}` : ""}! Tap anything to hear its name.`
         : "Welcome to the Magic Meadow! Tap anything to hear its name. Use the arrows to walk, and jump up to the floating islands!",
     );
     this.nextQuestTimer = this.time.delayedCall(save.quests > 0 ? 3500 : 7000, () => this.nextQuest());
@@ -379,6 +380,10 @@ export class UI extends Phaser.Scene {
 
   private onLearn(info: Learnable, obj: object, x: number, y: number) {
     if (!this.started) return;
+    const name = playerName();
+    if (info.kind === "hero" && name) {
+      info = { ...info, name, lines: [`That's you, ${name}! Use the arrows to walk, and the up button to jump.`, `Hi ${name}! Let's explore the meadow!`, `${name} is a super explorer!`] };
+    }
     const before = this.qm.quest?.got ?? 0;
     const r = this.qm.onLearn(info, obj);
     if (r !== null) {

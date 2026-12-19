@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { controls, DPR, GRASS_TOP, GROUND_Y, RES, WORLD_H, WORLD_W, vibrate, type ColorName, type Learnable } from "../config";
+import { controls, heroKey, DPR, GRASS_TOP, GROUND_Y, RES, WORLD_H, WORLD_W, vibrate, type ColorName, type Learnable } from "../config";
 import { ANIMALS, THINGS, butterflyInfo, flowerInfo } from "../learn";
 import { FLOWER_COLOR_NAMES } from "../art";
 import { sfx } from "../audio";
@@ -331,7 +331,7 @@ export class World extends Phaser.Scene {
     this.physics.add.collider(this.heroBody, this.registry.get("platforms"), (_h, z) => {
       this.touchingIsland = (z as Phaser.GameObjects.Zone).getData("idx");
     });
-    this.hero = this.img(600, GROUND_Y, "hero_b", 1, 640);
+    this.hero = this.img(600, GROUND_Y, heroKey("b"), 1, 640);
     this.learnable(this.hero, THINGS.hero, { pixel: true, wiggle: "none" });
   }
 
@@ -467,15 +467,15 @@ export class World extends Phaser.Scene {
 
     // Pick the drawing: jumping, walking (two steps) or standing.
     const moving = Math.abs(body.velocity.x) > 40;
-    let frame = "hero_b";
-    if (!onGround) frame = "hero_jump";
+    let frame = heroKey("b");
+    if (!onGround) frame = heroKey("jump");
     else if (moving) {
       this.walkT += dt;
       if (this.walkT > 140) {
         this.walkT = 0;
         this.walkFrame = !this.walkFrame;
       }
-      frame = this.walkFrame ? "hero_a" : "hero_b";
+      frame = this.walkFrame ? heroKey("a") : heroKey("b");
     }
     this.hero.setTexture(frame).setFlipX(this.facing < 0);
     const bob = onGround && moving ? Math.abs(Math.sin(time / 70)) * 4 : 0;

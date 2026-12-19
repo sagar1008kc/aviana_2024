@@ -48,6 +48,22 @@ test("Little Learners: age picker first, then every game opens at every level wi
   expect(big.n).toBe(2);
   await page.mouse.click(big.x, big.y);
   await expect.poll(() => page.evaluate(() => (window as W).__llSave!.age)).toBe("big");
+
+  // Big explorers pick who they are and type their name.
+  const name = page.getByRole("textbox", { name: "Your name" });
+  await expect(name).toBeVisible();
+  const girl = await page.evaluate(() => {
+    const g = (window as W).__game!;
+    const cards = g.scene.getScene("Hub").children.list.filter((o) => o.type === "Container" && o.input && o.width > 120 && (o as unknown as { height: number }).height > 120);
+    const c = cards.sort((a, b) => a.x - b.x)[cards.length - 1];
+    return { n: cards.length, x: c.x * g.scale.zoom, y: c.y * g.scale.zoom };
+  });
+  expect(girl.n).toBe(2);
+  await page.mouse.click(girl.x, girl.y);
+  await name.fill("Aviana");
+  await name.press("Enter");
+  await expect(name).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { __llSave: { player?: unknown } }).__llSave.player)).toEqual({ kind: "girl", name: "Aviana" });
   // Now the seven game cards are shown.
   await expect.poll(() => page.evaluate(() => (window as W).__game!.scene.getScene("Hub").children.list.filter((o) => o.type === "Container" && o.input && o.width > 100).length)).toBeGreaterThanOrEqual(7);
 

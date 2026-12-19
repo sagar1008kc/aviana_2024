@@ -5,6 +5,10 @@ and linked from the site header.
 
 - The page opens with an age picker in the middle of the screen: **Little (3–5)** or **Big (6–10)**.
   After that the games appear, with a "Change age" button.
+- Little explorers play as the boy explorer. Big explorers (6–10) choose **boy or girl** and type their **name**
+  (kept only on this device). The girl explorer has braided pigtails and a lavender sweater; her round portrait is
+  `src/assets/girl-avatar.webp`. The name is shown on the home screen and the Meadow, and the voice cheers them on
+  by name ("Level up, Aviana!").
 - Seven games: Magic Meadow, Bubble Letters, Apple Orchard, Memory Match, Spell It, Shape Patterns and Tick Tock Time.
 - Every game (except the Meadow, which has its own quests) has **levels**: 5 rounds per level, a level-up party and
   3 bonus stars, and new kinds of rounds as the level grows. Levels are kept per game and per age.
