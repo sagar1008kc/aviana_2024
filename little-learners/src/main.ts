@@ -1,17 +1,21 @@
 import Phaser from "phaser";
 import "@fontsource-variable/fredoka";
-import { DPR } from "./config";
+import { DPR, save } from "./config";
+import { installAudioUnlock } from "./audio";
 import { Boot } from "./scenes/Boot";
 import { Hub } from "./scenes/Hub";
 import { Bubbles } from "./scenes/Bubbles";
 import { Orchard } from "./scenes/Orchard";
 import { Memory } from "./scenes/Memory";
 import { Spell } from "./scenes/Spell";
+import { Patterns } from "./scenes/Patterns";
+import { Clock } from "./scenes/Clock";
 import { Sky } from "./scenes/Sky";
 import { World } from "./scenes/World";
 import { UI } from "./scenes/UI";
 
 async function start() {
+  installAudioUnlock();
   try {
     await Promise.race([document.fonts.load('600 40px "Fredoka Variable"'), new Promise((r) => setTimeout(r, 2500))]);
   } catch {
@@ -30,8 +34,10 @@ async function start() {
     },
     physics: { default: "arcade", arcade: { gravity: { x: 0, y: 1500 }, debug: false } },
     input: { activePointers: 4 },
+    // All sound comes from audio.ts. Phaser's own audio would open a second AudioContext, which iOS handles badly.
+    audio: { noAudio: true },
     render: { antialias: true, powerPreference: "high-performance" },
-    scene: [Boot, Hub, Sky, World, UI, Bubbles, Orchard, Memory, Spell],
+    scene: [Boot, Hub, Sky, World, UI, Bubbles, Orchard, Memory, Spell, Patterns, Clock],
   });
 
   let t: number | undefined;
@@ -44,7 +50,8 @@ async function start() {
     t = window.setTimeout(fit, 60);
   });
   window.addEventListener("orientationchange", () => window.setTimeout(fit, 250));
-  (window as unknown as { __game: Phaser.Game }).__game = game;
+  // Handles for automated tests.
+  Object.assign(window, { __game: game, __llSave: save });
 }
 
 void start();

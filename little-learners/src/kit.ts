@@ -4,6 +4,7 @@
 import Phaser from "phaser";
 import { BRAND_GREEN, DPR, FONT, RES, controls, persist, save, vibrate } from "./config";
 import { sfx } from "./audio";
+import { ART_PICS, EMOJI_FONT, EMOJI_PICS } from "./words";
 
 /** UI size unit in canvas pixels: comfortable on a small phone, not huge on a big screen. */
 export function unit(scene: Phaser.Scene) {
@@ -141,3 +142,15 @@ export function goHome(scene: Phaser.Scene) {
 }
 
 export const GREEN = BRAND_GREEN;
+
+/** Draw the picture for a word in a box: our own drawing when there is one, otherwise its emoji. */
+export function picture(scene: Phaser.Scene, word: string, x: number, y: number, boxW: number, boxH: number): Phaser.GameObjects.Image | Phaser.GameObjects.Text {
+  const key = ART_PICS[word];
+  if (key && scene.textures.exists(key)) {
+    const img = scene.add.image(x, y, key);
+    img.setScale(Math.min(boxW / img.width, boxH / img.height));
+    return img;
+  }
+  const size = Math.min(boxW, boxH) * 0.82;
+  return scene.add.text(x, y, EMOJI_PICS[word] ?? "❓", { fontFamily: EMOJI_FONT, fontSize: `${Math.round(size)}px`, padding: { top: size * 0.1, bottom: size * 0.1 } }).setOrigin(0.5);
+}

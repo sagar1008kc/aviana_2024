@@ -28,3 +28,44 @@ test("Little Learners: next to the logo on phones, just before More on desktop; 
   }, undefined, { timeout: 30_000 });
   expect(errors).toEqual([]);
 });
+
+test("Little Learners: age picker first, then every game opens at every level without errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  await page.goto("/little-learners/");
+  type G = { scene: { isActive(k: string): boolean; getScene(k: string): { children: { list: { type: string; input?: unknown; width: number; x: number; y: number }[] } }; getScenes(a: boolean): { scene: { key: string } }[]; stop(k: string): void; start(k: string): void }; scale: { zoom: number } };
+  type W = Window & { __game?: G; __llSave?: { age: string; progress: Record<string, { level: number; round: number }> } };
+  await page.waitForFunction(() => !!(window as W).__game?.scene.isActive("Hub"), undefined, { timeout: 30_000 });
+
+  // Two big age cards in the middle of the screen; tap "Big · 6–10" (the second).
+  const big = await page.evaluate(() => {
+    const g = (window as W).__game!;
+    const cards = g.scene.getScene("Hub").children.list.filter((o) => o.type === "Container" && o.input && o.width > 200);
+    const c = cards[cards.length - 1];
+    return { n: cards.length, x: c.x * g.scale.zoom, y: c.y * g.scale.zoom };
+  });
+  expect(big.n).toBe(2);
+  await page.mouse.click(big.x, big.y);
+  await expect.poll(() => page.evaluate(() => (window as W).__llSave!.age)).toBe("big");
+  // Now the seven game cards are shown.
+  await expect.poll(() => page.evaluate(() => (window as W).__game!.scene.getScene("Hub").children.list.filter((o) => o.type === "Container" && o.input && o.width > 100).length)).toBeGreaterThanOrEqual(7);
+
+  for (const age of ["little", "big"]) {
+    for (const key of ["Bubbles", "Orchard", "Memory", "Spell", "Patterns", "Clock"]) {
+      for (const level of [0, 5, 9]) {
+        await page.evaluate(([key, age, level]) => {
+          const w = window as W;
+          const g = w.__game!;
+          w.__llSave!.age = age as string;
+          w.__llSave!.progress[`${key}:${age}`] = { level: level as number, round: 0 };
+          for (const s of g.scene.getScenes(true)) g.scene.stop(s.scene.key);
+          g.scene.start(key as string);
+        }, [key, age, level] as const);
+        await page.waitForFunction((k) => (window as W).__game!.scene.isActive(k), key);
+        await page.waitForTimeout(150);
+      }
+    }
+  }
+  expect(errors).toEqual([]);
+});

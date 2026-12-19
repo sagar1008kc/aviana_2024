@@ -36,7 +36,7 @@ export class UI extends Phaser.Scene {
     this.raining = false;
     this.bubble = undefined;
     this.panel = undefined;
-    this.qm = new QuestManager(save.quests, { isNight: () => this.night });
+    this.qm = new QuestManager(save.quests, { isNight: () => this.night }, save.age === "big");
     this.hud = this.add.container(0, 0).setDepth(10);
     this.confetti = this.add.particles(0, 0, "conf", {
       speed: { min: 300, max: 750 }, angle: { min: 200, max: 340 }, gravityY: 900, rotate: { min: 0, max: 360 },
