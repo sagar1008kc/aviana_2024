@@ -165,9 +165,6 @@ export class Hub extends Phaser.Scene {
         this.tweens.add({ targets: buddy, y: buddy.y - 6 * u, duration: 1150, yoyo: true, repeat: -1, ease: "Sine.inOut" });
       }
       this.tweens.add({ targets: img, y: img.y - 6 * u, duration: 1000 + i * 250, yoyo: true, repeat: -1, ease: "Sine.inOut" });
-      if (save.age === o.age && save.played && Object.keys(save.played).length) {
-        c.add(label(this, cw / 2 - 16 * u, -ch / 2 + 12 * u, "Last time", 16 * u, "#2e7d32").setOrigin(1, 0));
-      }
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
       c.on("pointerdown", () => {
         unlockAudio();

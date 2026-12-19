@@ -653,7 +653,7 @@ function hero(frame: "a" | "b" | "jump"): Art {
   };
 }
 
-/** The girl explorer for older players: brown braided pigtails, big brown eyes and a lavender sweater. */
+/** The girl explorer for older players: brown hair in a high ponytail, big brown eyes and a lavender sweater. */
 function girl(frame: "a" | "b" | "jump"): Art {
   const skin = "#dca27c", skinD = "#b97a55", hair = "#5b3722", hairD = "#3e2415", sweater = "#b8a9e3", sweaterD = "#8f7fc9";
   const legs =
@@ -680,19 +680,16 @@ function girl(frame: "a" | "b" | "jump"): Art {
       : frame === "a"
         ? `<circle cx="19" cy="102" r="5.5"/><circle cx="83" cy="100" r="5.5"/>`
         : `<circle cx="24" cy="104" r="5.5"/><circle cx="76" cy="104" r="5.5"/>`;
-  // A braid is a chain of overlapping plaits, ending in a pink hair tie and a little tuft.
-  const braid = (x: number, dir: number) => {
-    let b = "";
-    for (let i = 0; i < 5; i++) {
-      const cx = x + dir * i * 0.9, cy = 52 + i * 8.2;
-      b += `<ellipse cx="${cx}" cy="${cy}" rx="6.6" ry="5.6" fill="${hair}" stroke="${hairD}" stroke-width="1.3"/>`;
-      b += `<path d="M${cx - 4},${cy - 1} q4,3 8,0" stroke="${hairD}" stroke-width="1" fill="none" opacity=".7"/>`;
-    }
-    const ex = x + dir * 4.5;
-    b += `<rect x="${ex - 4.5}" y="91" width="9" height="4.5" rx="2" fill="#f06292"/>`;
-    b += `<path d="M${ex - 5},95 C${ex - 7},103 ${ex - 1},104 ${ex},99 C${ex + 1},104 ${ex + 7},103 ${ex + 5},95 Z" fill="${hair}" stroke="${hairD}" stroke-width="1"/>`;
-    return b;
-  };
+  // One high ponytail behind the head, tied with a pink scrunchie. It swings a little as she walks and flies up when she jumps.
+  const tail =
+    frame === "jump"
+      ? "M68,16 C81,6 93,8 93,18 C93,27 86,29 83,25 C86,22 86,16 80,17 C76,18 72,20 70,22 Z"
+      : frame === "a"
+        ? "M68,16 C86,10 98,24 94,44 C92,58 84,66 80,62 C86,52 86,36 78,28 C75,25 72,22 70,22 Z"
+        : "M68,16 C84,12 94,28 90,48 C88,62 80,70 76,66 C82,56 82,40 76,30 C73,26 71,23 69,22 Z";
+  const ponytail = `<path d="${tail}" fill="${hair}" stroke="${hairD}" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="${frame === "jump" ? "M76,14 C83,10 88,12 90,17" : "M76,22 C84,26 88,36 86,48"}" stroke="${hairD}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="69" cy="18" rx="5" ry="6.5" fill="#f06292" stroke="#c2185b" stroke-width="1.3" transform="rotate(-30 69 18)"/>`;
   const mouth = frame === "jump"
     ? `<path d="M42,55 q8,11 16,0 Z" fill="#a33b3b" stroke="#7a2b2b" stroke-width="1.5" stroke-linejoin="round"/><path d="M43.5,55.5 h13 l-1,2.6 h-11 Z" fill="#fff"/>`
     : `<path d="M42,54.5 q8,8 16,0 Z" fill="#a33b3b" stroke="#7a2b2b" stroke-width="1.5" stroke-linejoin="round"/><path d="M43.5,55 h13 l-1,2.2 h-11 Z" fill="#fff"/>`;
@@ -712,13 +709,13 @@ function girl(frame: "a" | "b" | "jump"): Art {
       <g fill="${skin}">${hands}</g>
       <rect x="27" y="66" width="46" height="42" rx="15" fill="${sweater}" stroke="${sweaterD}" stroke-width="2"/>
       <path d="M41,67 q9,6 18,0" stroke="${sweaterD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      ${braid(24, -1)}${braid(76, 1)}
+      ${ponytail}
       <circle cx="50" cy="40" r="26" fill="${skin}"/>
       <circle cx="24.5" cy="45" r="5.5" fill="${skin}" stroke="${skinD}" stroke-width="1.4"/>
       <circle cx="75.5" cy="45" r="5.5" fill="${skin}" stroke="${skinD}" stroke-width="1.4"/>
-      <path d="M23,42 C19,15 35,8 50,9 C65,8 81,15 77,42 C75,30 68,22 55,20 L50,25 L45,20 C32,22 25,30 23,42 Z" fill="${hair}" stroke="${hairD}" stroke-width="1.4"/>
+      <path d="M23,42 C19,15 35,8 50,9 C65,8 81,15 77,42 C75,30 66,21 50,21 C34,21 25,30 23,42 Z" fill="${hair}" stroke="${hairD}" stroke-width="1.4"/>
       <path d="M27,26 q6,-6 12,-8 M33,21 q5,-4 11,-5 M73,26 q-6,-6 -12,-8 M67,21 q-5,-4 -11,-5" stroke="${hairD}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-      <path d="M26,40 q-2,6 1,10 M74,40 q2,6 -1,10" stroke="${hair}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M25,38 q-2,4 0,7" stroke="${hair}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <path d="M36.5,33 q4.5,-2.6 9,-1.2 M54.5,31.8 q4.5,-1.4 9,1.2" stroke="#5b3722" stroke-width="1.8" fill="none" stroke-linecap="round"/>
       ${eye(41, -1)}${eye(59, 1)}
       <path d="M47,50 q3,2.4 6,0" stroke="${skinD}" stroke-width="2" fill="none" stroke-linecap="round"/>
