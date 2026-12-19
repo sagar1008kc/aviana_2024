@@ -4,7 +4,7 @@ import { TOOLS } from "@/content/tools";
 import { Icon } from "@/components/Icon";
 import { PageTitle } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Tools", description: "Handy tools for kids: calculator, timer and stopwatch, times tables, unit converter, dice, coin and picker." };
+export const metadata: Metadata = { title: "Tools", description: "Handy tools for kids: calculator, timer and stopwatch, times tables, unit converter and Story Spinner for creative writing." };
 
 export default function ToolsPage() {
   return (

@@ -10,7 +10,7 @@ Decisions that follow from the brief's constraints:
 
 | Constraint | Decision |
 |---|---|
-| No login, accounts, payments or ads | No backend in this release. The app is a **static export** (`next build` → `out/`) that can be hosted on any static host or CDN at avianaa.com. |
+| Static site, no backend | No backend in this release. The app is a **static export** (`next build` → `out/`) that can be hosted on any static host or CDN at avianaa.com. |
 | Progress stored locally | IndexedDB (via `idb`) for all learning data; `localStorage` only for display preferences. |
 | No AI at runtime | Questions come from versioned, validated JSON banks. Scoring, mastery and recommendations are deterministic TypeScript. |
 | Python/FastAPI/Pydantic "where a backend is needed" | No runtime backend is needed yet. Python + Pydantic is used where it adds value today: an offline **content-tools** pipeline (schema validation and review-gated AI drafting). A FastAPI sync service can be added later behind the storage repository layer. |

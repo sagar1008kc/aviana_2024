@@ -17,7 +17,7 @@ and linked from the site header.
 - All sound is made in the browser (Web Audio music and effects, speech synthesis for the voice). On iPhone the
   page asks iOS for the media audio channel (`navigator.audioSession`, or a silent `<audio>` loop on older iOS) so
   music plays even when the ring/silent switch is on silent, and every tap re-unlocks sound after the phone was locked.
-- No accounts, ads or tracking. Progress is saved in localStorage (`avianaa-little-learners-v1`).
+- Progress is saved in localStorage (`avianaa-little-learners-v1`).
 
 This is its own npm package so Phaser and Vite never touch the main Next.js app.
 

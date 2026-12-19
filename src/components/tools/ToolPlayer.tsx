@@ -12,7 +12,7 @@ const COMPONENTS: Record<string, React.ComponentType> = {
   timer: dynamic(() => import("./Timer"), { loading, ssr: false }),
   "times-tables": dynamic(() => import("./TimesTables"), { loading, ssr: false }),
   converter: dynamic(() => import("./Converter"), { loading, ssr: false }),
-  dice: dynamic(() => import("./DiceCoin"), { loading, ssr: false }),
+  "story-spinner": dynamic(() => import("./StorySpinner"), { loading, ssr: false }),
 };
 
 export function ToolPlayer({ slug }: { slug: string }) {

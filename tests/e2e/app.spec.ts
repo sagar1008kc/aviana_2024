@@ -139,7 +139,7 @@ test("phones: logo, Little Learners and More share one header line", async ({ pa
   await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("button", { name: /More/ })).toHaveCount(0);
 });
 
-for (const path of ["/", "/quest/", "/quest/?subject=math", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", "/legal/", ...["connect-four", "picture-sudoku", "tic-tac-toe", "memory", "trivia", "hangman", "puzzle-master", "word-hint"].map((g) => `/games/${g}/`), "/tools/", ...["calculator", "timer", "times-tables", "converter", "dice"].map((t) => `/tools/${t}/`)]) {
+for (const path of ["/", "/quest/", "/quest/?subject=math", "/quest/briefing/?subject=math&grade=3", "/learn/skill/?id=g1.time", "/diary/", "/progress/", "/brain-gym/", "/games/", "/books/", "/legal/", ...["connect-four", "picture-sudoku", "tic-tac-toe", "memory", "trivia", "hangman", "puzzle-master", "word-hint"].map((g) => `/games/${g}/`), "/tools/", ...["calculator", "timer", "times-tables", "converter", "story-spinner"].map((t) => `/tools/${t}/`)]) {
   test(`accessibility: no serious axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");

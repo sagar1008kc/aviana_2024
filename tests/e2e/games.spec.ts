@@ -88,9 +88,9 @@ test("picture sudoku: place a picture and use a hint", async ({ page }) => {
   await expect(page.getByRole("gridcell")).toHaveCount(36);
 });
 
-test("tools: hub, calculator, timer, times tables, converter, dice", async ({ page }) => {
+test("tools: hub, calculator, timer, times tables, converter, story spinner", async ({ page }) => {
   await page.goto("/tools/");
-  for (const t of ["Calculator", "Timer & Stopwatch", "Times Tables", "Unit Converter", "Dice, Coin & Picker"]) await expect(page.getByRole("link", { name: new RegExp(t) })).toBeVisible();
+  for (const t of ["Calculator", "Timer & Stopwatch", "Times Tables", "Unit Converter", "Story Spinner"]) await expect(page.getByRole("link", { name: new RegExp(t) })).toBeVisible();
 
   await page.goto("/tools/calculator/");
   for (const k of ["7", "times", "8", "equals"]) await page.getByRole("button", { name: k, exact: true }).click();
@@ -113,9 +113,16 @@ test("tools: hub, calculator, timer, times tables, converter, dice", async ({ pa
   await page.goto("/tools/converter/");
   await expect(page.getByRole("status")).toContainText("10 centimeters = 3.937 inches");
 
-  await page.goto("/tools/dice/");
-  await page.getByRole("button", { name: "Flip" }).click();
-  await expect(page.getByText(/It's (Heads|Tails)!/)).toBeVisible();
+  await page.goto("/tools/story-spinner/");
+  await expect(page.getByText(/^Once upon a time, there was /)).toBeVisible();
+  await page.getByRole("button", { name: /Keep Hero/ }).click();
+  await page.getByRole("button", { name: /Spin/ }).click();
+  await expect(page.getByRole("button", { name: /Spin/ })).toBeEnabled();
+  await page.getByRole("button", { name: /Use it as my beginning/ }).click();
+  await expect(page.getByLabel(/Beginning/)).toHaveValue(/^Once upon a time/);
+  await page.getByLabel(/Middle/).click();
+  await page.getByRole("group", { name: "Word bank" }).getByRole("button").first().click();
+  await expect(page.getByText(/words · \d+ more for/)).toBeVisible();
 });
 
 test("books link out to Amazon and YouTube in a new tab", async ({ page }) => {
@@ -125,6 +132,8 @@ test("books link out to Amazon and YouTube in a new tab", async ({ page }) => {
   await expect(page.getByRole("img", { name: "Cover of Aviana's Brave Heart Stories" })).toBeVisible();
   await expect(page.getByText("Coming soon", { exact: true }).first()).toBeVisible();
   await expect(amazon.first()).toHaveAttribute("target", "_blank");
+  await expect(page.getByRole("listitem").filter({ hasText: "Aviana and Aviyan's Happy Holidays" }).getByRole("link", { name: /Check it out/ })).toHaveAttribute("href", "https://a.co/d/095H6Og2");
+  await expect(page.getByRole("listitem").filter({ hasText: "Aviana's Brave Heart Stories" }).getByRole("link", { name: /Check it out/ })).toHaveAttribute("href", "https://a.co/d/0eAk9Zdx");
   await expect(amazon.first()).toHaveAttribute("rel", /noopener/);
   await expect(page.getByRole("link", { name: /Watch on YouTube/ })).toHaveAttribute("href", "https://www.youtube.com/@avianacreation");
 });

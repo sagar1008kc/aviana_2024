@@ -6,7 +6,6 @@ The source of **www.avianaa.com**: Quizzy Quest, Superpower Academy, the Avianaa
 
 Avianaa is a free, mobile-first learning and assessment app for children in American Grades 1–12. Kids pick a subject and a level, take a friendly challenge, see exactly which skills are strong and which are growing, learn through short interactive lessons, practice, retake, earn printable certificates, play Brain Gym workouts and keep a private daily diary.
 
-- No accounts, logins, subscriptions, payments, ads or tracking.
 - All progress stays on the device (IndexedDB), with backup export/import.
 - Superpower Academy adapts the 12 chapters of *Brave, Kind and Strong* (Dr. SK, Aviana Creation Kids Series) and adds money, self-control, self-talk and teamwork powers.
 - No AI runs while children learn. Questions come from validated, versioned banks, and scoring and mastery use explainable rules.
@@ -25,7 +24,7 @@ Avianaa is a free, mobile-first learning and assessment app for children in Amer
 | **Brain Gym** | Patterns, Memory Lights, Odd One Out, Word Builder, Logic Lab, Imagine It |
 | **Diary** | 5 templates, mood, tags, stickers, drawing, calendar, search, filter, print, export |
 | **Games** (`/games/`) | Connect Four, Picture Sudoku, Tic-Tac-Toe, Memory Match, Trivia (Avianaa's own questions), Hangman, Puzzle Master and Word Hint. The old `/home` address redirects here. |
-| **Tools** (`/tools/`) | Calculator, Timer & Stopwatch, Times Tables, Unit Converter, and Dice, Coin & Picker. |
+| **Tools** (`/tools/`) | Calculator, Timer & Stopwatch, Times Tables, Unit Converter, and Story Spinner (spin story ideas, write a beginning, middle and end with a word bank, read it aloud). `/tools/dice/` redirects to it. |
 | **Books** (`/books/`) | Aviana Creation books with Amazon links and the YouTube channel (open in a new tab, with an "ask a grown-up" note). |
 | **Grown-ups** | Display name, extended time, daily plan, text size, motion, backup / restore / delete |
 
