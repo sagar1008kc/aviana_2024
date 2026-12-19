@@ -289,8 +289,11 @@ export class Hub extends Phaser.Scene {
         fontFamily: FONT, fontWeight: "600", userSelect: "text", webkitUserSelect: "text", touchAction: "manipulation",
         boxShadow: "0 4px 0 rgba(0,0,0,.12)",
       } as Partial<CSSStyleDeclaration>);
-      // Keep typing away from the game's keyboard shortcuts.
-      for (const ev of ["keydown", "keyup", "keypress"]) el.addEventListener(ev, (e) => e.stopPropagation());
+      // Keep typing and taps inside the box away from the game. Phaser also listens for touches on the whole
+      // window, so without this a tap on the box counts as a tap on the game behind it (e.g. "Let's play!").
+      for (const ev of ["keydown", "keyup", "keypress", "touchstart", "touchmove", "touchend", "touchcancel", "pointerdown", "pointerup", "mousedown", "mouseup", "click"]) {
+        el.addEventListener(ev, (e) => e.stopPropagation());
+      }
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           el.blur();
@@ -298,6 +301,8 @@ export class Hub extends Phaser.Scene {
         }
       });
       el.addEventListener("input", () => (pendingName = el.value));
+      // iPhones scroll the page up to make room for the keyboard; put it back when typing is done.
+      el.addEventListener("blur", () => window.setTimeout(() => window.scrollTo(0, 0), 50));
       document.body.appendChild(el);
       nameInput = el;
     }
