@@ -27,6 +27,16 @@
         "source": "/grown-ups/",
         "destination": "/settings/",
         "type": 301
+      },
+      {
+        "source": "/tools/dice",
+        "destination": "/tools/story-spinner/",
+        "type": 301
+      },
+      {
+        "source": "/tools/dice/",
+        "destination": "/tools/story-spinner/",
+        "type": 301
       }
     ],
     "headers": [

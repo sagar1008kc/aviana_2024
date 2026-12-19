@@ -85,7 +85,6 @@ export class Hub extends Phaser.Scene {
     back.c.setDepth(5);
     music.c.setDepth(5);
     pill.c.setDepth(5);
-    label(this, W / 2, H - 10 * u, "Free · No ads · No login · Progress stays on this device", 14 * u, "#33691e").setOrigin(0.5, 1).setAlpha(0.85).setDepth(5);
 
     const top = tag.y + tag.height + 14 * u;
     if (!agePicked) this.agePicker(top, grassTop + 26 * u);

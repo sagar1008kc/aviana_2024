@@ -13,7 +13,7 @@ export const TOOLS: ToolInfo[] = [
   { slug: "timer", title: "Timer & Stopwatch", blurb: "Count down homework time or time a race.", emoji: "⏱️", color: "bg-sky-100" },
   { slug: "times-tables", title: "Times Tables", blurb: "Explore the 1–12 times tables and practice.", emoji: "✖️", color: "bg-sun-100" },
   { slug: "converter", title: "Unit Converter", blurb: "Change cm to inches, kg to pounds and more.", emoji: "📏", color: "bg-mint-100" },
-  { slug: "dice", title: "Dice, Coin & Picker", blurb: "Roll dice, flip a coin or pick a name fairly.", emoji: "🎲", color: "bg-coral-100" },
+  { slug: "story-spinner", title: "Story Spinner", blurb: "Spin a hero, a place and a problem, then write your own story.", emoji: "📝", color: "bg-coral-100" },
 ];
 
 export const getTool = (slug: string) => TOOLS.find((t) => t.slug === slug);
