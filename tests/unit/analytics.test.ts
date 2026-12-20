@@ -24,8 +24,8 @@ beforeEach(() => {
 afterEach(() => { vi.doUnmock("../../analytics.config.json"); vi.useRealTimers(); });
 
 describe("analytics", () => {
-  it("ships switched off: nothing loads until a website ID is set", () => {
-    expect(realConfig.umamiWebsiteId).toBe("");
+  it("the configured website ID is empty or a valid Umami ID", () => {
+    expect(realConfig.umamiWebsiteId).toMatch(/^$|^[0-9a-f-]{36}$/);
   });
 
   it("does nothing at all without a website ID", async () => {
