@@ -29,7 +29,7 @@ test("Little Learners: next to the logo on phones, just before More on desktop; 
   expect(errors).toEqual([]);
 });
 
-test("Little Learners: age picker first, then every game opens at every level without errors", async ({ page }) => {
+test("Little Learners: age picker first, then every game opens at every level without errors", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
 
@@ -60,6 +60,11 @@ test("Little Learners: age picker first, then every game opens at every level wi
   });
   expect(girl.n).toBe(2);
   await page.mouse.click(girl.x, girl.y);
+  // Tapping the name box must not count as a tap on the game behind it (it used to press "Let's play!").
+  if (info.project.name === "mobile") await name.tap();
+  else await name.click();
+  await page.waitForTimeout(300);
+  await expect(name).toBeVisible();
   await name.fill("Aviana");
   await name.press("Enter");
   await expect(name).toHaveCount(0);
