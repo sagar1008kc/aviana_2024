@@ -42,6 +42,21 @@ let pendingName = "";
 let nameInput: HTMLInputElement | null = null;
 /** While the name box has the keyboard open, the step shows a compact layout at the top of the screen. */
 let typing = false;
+/** Phones and tablets (iPads report a Mac browser, but they have touch points). Computers keep the full layout. */
+const TOUCH = navigator.maxTouchPoints > 0 || window.matchMedia?.("(pointer: coarse)").matches;
+/**
+ * iPhones and iPads slide the whole page up when the keyboard opens. While typing, keep it where it is
+ * (the box is already near the top, above the keyboard).
+ */
+function pinPage() {
+  if (typing && (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop)) {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = document.body.scrollTop = 0;
+  }
+}
+window.addEventListener("scroll", pinPage, { passive: true });
+window.visualViewport?.addEventListener("scroll", pinPage);
+window.visualViewport?.addEventListener("resize", pinPage);
 
 function removeNameInput() {
   const el = nameInput;
@@ -118,7 +133,12 @@ export class Hub extends Phaser.Scene {
     music.c.setDepth(5);
     pill.c.setDepth(5);
 
-    const top = tag.y + tag.height + 14 * u;
+    // While typing a name on a phone or tablet the logo steps aside, to leave the most room above the keyboard.
+    if (typing && stage === "player") {
+      logo.setVisible(false);
+      tag.setVisible(false);
+    }
+    const top = typing && stage === "player" ? m + 64 * u : tag.y + tag.height + 14 * u;
     if (stage !== "player") removeNameInput();
     if (stage === "age") this.agePicker(top, grassTop + 26 * u);
     else if (stage === "player") this.playerPicker(top, grassTop + 26 * u);
@@ -234,9 +254,11 @@ export class Hub extends Phaser.Scene {
     const titleSize = Math.min(38 * u, W / 14);
     const gap = 18 * u;
     const cw = Math.min(220 * u, (W - 2 * m - gap) / 2);
-    const ch = Math.min(cw * 1.1, availH * 0.5);
     const fieldH = 60 * u, btnH = 64 * u;
-    const blockH = titleSize * 1.4 + 10 * u + ch + 26 * u + 30 * u + fieldH + 22 * u + btnH;
+    // The cards get whatever height is left, so the name box and "Let's play!" always fit (short laptop screens too).
+    const rest = titleSize * 1.4 + 10 * u + 26 * u + 30 * u + fieldH + 22 * u + btnH;
+    const ch = Math.max(90 * u, Math.min(cw * 1.1, availH * 0.5, availH - rest));
+    const blockH = rest + ch;
     let y = top + Math.max(0, (availH - blockH) / 2);
 
     const title = label(this, W / 2, y, "Who are you?", titleSize, "#37474f", { stroke: "#ffffff", strokeThickness: 8 * u }).setOrigin(0.5, 0).setDepth(6);
@@ -351,12 +373,28 @@ export class Hub extends Phaser.Scene {
         }
       });
       el.addEventListener("input", () => (pendingName = el.value));
-      // Keyboard open: move to the compact layout at the top (the box keeps focus; it is only moved).
+      // On phones and tablets, move the box to the top BEFORE it takes the focus. Otherwise Safari (iPad above all)
+      // scrolls the page to where the box was, and the box then ends up off the top of the screen.
+      el.addEventListener("touchstart", (e) => {
+        if (document.activeElement === el || nameInput !== el || stage !== "player") return;
+        e.preventDefault();
+        if (!typing) {
+          typing = true;
+          this.build();
+        }
+      }, { passive: false });
+      el.addEventListener("touchend", (e) => {
+        if (document.activeElement === el || nameInput !== el || !typing) return;
+        e.preventDefault();
+        el.focus({ preventScroll: true });
+        pinPage();
+      }, { passive: false });
+      // Focus from anywhere else (a keyboard's Tab key, for example).
       el.addEventListener("focus", () => {
-        if (typing || nameInput !== el || stage !== "player") return;
+        if (typing || !TOUCH || nameInput !== el || stage !== "player") return;
         typing = true;
         this.build();
-        window.scrollTo(0, 0);
+        pinPage();
       });
       // Keyboard closed: put the page back where it was and show the full step again.
       el.addEventListener("blur", () => {
