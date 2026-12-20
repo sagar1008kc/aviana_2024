@@ -3,6 +3,7 @@ import { hasBank, loadBank, questionMap, registeredBanks } from "@/content/banks
 import { ASSESSMENT_RULES, isSubjectId } from "@/content/catalog";
 import type { QuestionBank } from "@/content/types";
 import { checkAvailability } from "./content-validation";
+import { track } from "./analytics";
 import { assembleAssessment, assemblePractice, createAttempt, formalTimeLimitMs, newSeed, sessionSizes } from "./engine";
 import { getProfile, listAttempts, listAttemptsFor, listCertificates, putAttempt, putCertificate } from "./db";
 import { certificateFor, retakeDecision } from "./progression";
@@ -42,6 +43,7 @@ export async function startAttempt(opts: { mode: AttemptMode; subject: string; g
     const selection = assembleAssessment(blueprint, bank, seed, decision.mode === "mastery" ? seen : new Set());
     const a = createAttempt({ mode: decision.mode, bank, selection, seed, blueprintId: blueprint.id, timeLimitMs: formalTimeLimitMs(opts.grade, profile.timeMultiplier), now });
     await putAttempt(a);
+    track("quest_start", { subject: opts.subject, level: opts.grade, mode: decision.mode });
     return a;
   }
 
@@ -60,6 +62,7 @@ export async function startAttempt(opts: { mode: AttemptMode; subject: string; g
   if (!selection.questionIds.length) throw new QuestError("No practice questions are available for this skill yet.");
   const a = createAttempt({ mode: opts.mode, bank, selection, seed: dailySeed, blueprintId: blueprint.id, timeLimitMs: null, skillFocus: skills, now });
   await putAttempt(a);
+  track("quest_start", { subject: opts.subject, level: opts.grade, mode: opts.mode });
   return a;
 }
 
@@ -70,6 +73,7 @@ export async function submitAttempt(attempt: Attempt, bank: QuestionBank, endedB
   const result = scoreAttempt(frozen, questionMap(bank), getBlueprint(attempt.subject, attempt.grade), now, endedBy);
   const done: Attempt = { ...frozen, status: "submitted", submittedAt: now, result };
   await putAttempt(done);
+  track("quest_finish", { subject: attempt.subject, level: attempt.grade, mode: attempt.mode, percent: Math.round(result.percentage), completed: result.levelCompleted, endedBy });
   let certificate: Certificate | null = null;
   if (result.levelCompleted) {
     const [profile, certs] = await Promise.all([getProfile(), listCertificates()]);

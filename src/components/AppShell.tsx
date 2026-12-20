@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { loadAnalytics } from "@/lib/analytics";
 import { Logo } from "./Brand";
 import { Icon } from "./Icon";
 import { applyPreferences, readPreferences } from "@/lib/preferences";
@@ -192,6 +193,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     applyPreferences(readPreferences());
+    loadAnalytics();
   }, []);
 
   if (focus) return <main id="main">{children}</main>;

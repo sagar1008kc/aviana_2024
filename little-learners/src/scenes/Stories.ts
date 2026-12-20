@@ -3,6 +3,7 @@ import { DPR, heroKey, persist, player, playerName, save, vibrate } from "../con
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
 import { BreathCoach, emoji, optionList, wobble } from "../coach";
+import { track } from "../track";
 import { EPISODES, MOOD_EMOJI, SIZE_ITEMS, fill, type Beat, type Choice, type Episode, type Mood, type PickQ, type Prop } from "../stories";
 
 type C = Phaser.GameObjects.Container;
@@ -226,6 +227,7 @@ export class Stories extends Phaser.Scene {
     this.wrongs = 0;
     this.paused = false;
     this.mode = "play";
+    track("ll_story_start", { story: this.episode.id });
     this.build();
   }
 
@@ -831,6 +833,7 @@ export class Stories extends Phaser.Scene {
       const list = optionList(this, u, 0, y, w - 40 * u, ch.options.map((o) => this.t(o.t)), (i, item) => {
         if (locked || item.getData("tried")) return;
         const o = ch.options[i];
+        track("ll_story_choice", { story: this.episode.id, good: o.good });
         if (o.good) {
           locked = true;
           this.answerGood(item, o.why);
@@ -877,6 +880,7 @@ export class Stories extends Phaser.Scene {
 
   private showEnd() {
     this.mode = "end";
+    track("ll_story_end", { story: this.episode.id, wrongChoices: this.wrongs });
     const tok = ++this.tok;
     const u = this.u, ep = this.episode;
     this.setCaption(ep.lessonSay);
@@ -912,6 +916,7 @@ export class Stories extends Phaser.Scene {
     const ep = this.episode;
     addStars(n, "Stories");
     save.played[`ep:${ep.id}`] = (save.played[`ep:${ep.id}`] ?? 0) + 1;
+    track("ll_practice_done", { story: ep.id, practice: ep.practice.kind });
     persist();
     this.pill?.refresh();
     this.lastAward = n;

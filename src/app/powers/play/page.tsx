@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { castOf, getPower, getRealm, type CharacterId, type Power } from "@/content/powers";
+import { track } from "@/lib/analytics";
 import { getPowerProgress, putPowerProgress } from "@/lib/db";
 import { bossScore, emptyProgress, reviewAvailable, tierOf, whatsNext, type PowerProgress, type Tier } from "@/lib/powers";
 import { PowerActivityView } from "@/components/PowerActivities";
@@ -55,7 +56,7 @@ function Journey() {
     setProg(next);
     await putPowerProgress(next);
     const after = tierOf(next);
-    if (RANK[after] > RANK[before] && after !== "none") setCelebrate(after);
+    if (RANK[after] > RANK[before] && after !== "none") { setCelebrate(after); track("power_badge", { power: next.id, badge: after }); }
   }, [prog]);
 
   if (!power) return <ErrorNote error={new Error("We couldn't find that power.")} />;

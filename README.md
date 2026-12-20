@@ -64,6 +64,18 @@ python3 content-tools/validate_banks.py && python3 -m pytest -q content-tools/te
 - Educator review of wording is recommended before a wide public launch. The review method is recorded in each bank.
 - `content-tools/` (Python + Pydantic) validates banks and offers an **optional, offline** AI drafting pipeline. It uses structured output, safety, age-level and answer checks, prompt versioning, caching, rate limiting and cost tracking, and **always** writes `status: "draft"` for human review.
 
+## Visit statistics (owner only)
+
+Anonymous, cookie-free statistics through [Umami](https://umami.is), for both the site and Little Learners. They stay **off** until a website ID is set.
+
+1. Sign up at cloud.umami.is (the free Hobby plan is enough), add the website `www.avianaa.com`, and copy its **Website ID**.
+2. Put it in `analytics.config.json` as `umamiWebsiteId`, then merge. The ID is public, not a secret.
+3. The Umami dashboard (only your login can see it) shows visitors, pages, country/region/city, device, browser, OS, referrer, visit time, and these events:
+   - Site: `quest_start`, `quest_finish`, `power_badge`, `brain_gym`, `book_click`
+   - Little Learners: `ll_age`, `ll_explorer`, `ll_game_open`, `ll_play_time` (seconds per game), `ll_level_up`, `ll_story_start`, `ll_story_choice`, `ll_story_end`, `ll_practice_done`, `ll_meadow_quest`
+
+Names and anything a child types are never sent. Browsers with Do Not Track are not counted. To stop counting your own devices, untick **Settings → Privacy & safety → Include this device** on each one. Once the ID is set, the privacy text on `/legal/` and the Settings switch appear automatically.
+
 ## Important notes
 
 Avianaa certificates celebrate learning achievements. They are not school transcripts, accredited qualifications or official grade placement. Avianaa is not officially approved by any school or state, and there is no single curriculum across all states.
