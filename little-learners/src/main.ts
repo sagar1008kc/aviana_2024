@@ -36,6 +36,9 @@ async function start() {
     },
     physics: { default: "arcade", arcade: { gravity: { x: 0, y: 1500 }, debug: false } },
     input: { activePointers: 4 },
+    // Timers and animations must both follow real time. With smoothing on, a slow frame rate (a busy tablet)
+    // made timers run several times slower than tweens: bubbles floated away before new ones came.
+    fps: { smoothStep: false },
     // All sound comes from audio.ts. Phaser's own audio would open a second AudioContext, which iOS handles badly.
     audio: { noAudio: true },
     render: { antialias: true, powerPreference: "high-performance" },

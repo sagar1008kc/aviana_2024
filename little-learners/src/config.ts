@@ -61,7 +61,8 @@ export interface Save {
   age: Age;
   played: Record<string, number>; // rounds finished per game
   /** Level and rounds into that level, per game and age, e.g. "Orchard:big". */
-  progress: Record<string, { level: number; round: number }>;
+  /** Per game and age: current level and round, and the highest level reached (`best`). */
+  progress: Record<string, { level: number; round: number; best?: number }>;
   /** Big explorers (6–10) choose who they play as and type their name. Kept only on this device. */
   player?: { kind: "boy" | "girl"; name: string };
 }

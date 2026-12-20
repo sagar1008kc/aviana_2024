@@ -92,11 +92,11 @@ export class Bubbles extends MiniGame {
       if (L >= 4) m.push("sight");
       return m;
     }
-    const m: Mode[] = ["sight", "lower"];
-    if (L >= 1) m.push("rhyme", "even");
-    if (L >= 2) m.push("opposite", "odd");
-    if (L >= 3) m.push("multiple", "spelling");
-    if (L >= 4) m.splice(m.indexOf("lower"), 1);
+    // Big explorers start with words and numbers, not single letters (see paths.ts).
+    const m: Mode[] = ["sight", "rhyme", "even"];
+    if (L >= 1) m.push("opposite", "odd");
+    if (L >= 2) m.push("multiple", "spelling");
+    if (L >= 3) m.splice(m.indexOf("sight"), 1);
     return m;
   }
 

@@ -30,7 +30,11 @@ export function roundButton(
   c.add([g, img]);
   c.setSize(size, size);
   c.setInteractive(new Phaser.Geom.Circle(size / 2, size / 2, size / 2), Phaser.Geom.Circle.Contains);
+  // A quick second tap must not press the button that appears in the same place on the next screen
+  // (home in a game, then home on the hub, used to leave Little Learners altogether).
+  const born = performance.now();
   c.on("pointerdown", (p: Phaser.Input.Pointer) => {
+    if (performance.now() - born < 450) return;
     scene.tweens.add({ targets: c, scale: 0.88, duration: 70, yoyo: true });
     vibrate(8);
     onDown(p);

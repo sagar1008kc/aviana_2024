@@ -4,7 +4,8 @@ import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
 import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { track } from "../track";
-import { EPISODES, MOOD_EMOJI, SIZE_ITEMS, fill, type Beat, type Choice, type Episode, type Mood, type PickQ, type Prop } from "../stories";
+import { EPISODES, MOOD_EMOJI, SIZE_ITEMS, UNITS, fill, unitOf, type Beat, type Choice, type Episode, type Mood, type PickQ, type Prop, type SortItem } from "../stories";
+import { paintRoom } from "./rooms";
 
 type C = Phaser.GameObjects.Container;
 type Who = "hero" | "pal" | "pal2";
@@ -46,7 +47,7 @@ export class Stories extends Phaser.Scene {
   private captionText?: Phaser.GameObjects.Text;
   private captionBox = { tw: 0, th: 0 };
   private dots?: C;
-  private nextBtn?: ReturnType<typeof roundButton>;
+  private nextBtn?: { c: C };
   private pauseBtn?: ReturnType<typeof roundButton>;
   private rain?: Phaser.GameObjects.Particles.ParticleEmitter;
   private fx!: Phaser.GameObjects.Particles.ParticleEmitter;
@@ -56,6 +57,8 @@ export class Stories extends Phaser.Scene {
   private dim?: Phaser.GameObjects.Rectangle;
   private curtains: C[] = [];
   private lastAward = 0;
+  /** Which group of stories the menu shows (-1: the group with the next story to watch). */
+  private unit = -1;
 
   constructor() {
     super("Stories");
@@ -165,42 +168,87 @@ export class Stories extends Phaser.Scene {
     const maxTW = wide ? W - 2 * (m + 150 * u) - 2 * this.pill!.w : W - 2 * m;
     if (title.width > maxTW) title.setScale(maxTW / title.width);
     if (!wide) top = titleY + 28 * u;
-    const sub = label(this, W / 2, top + 8 * u, "Watch a story, help make good choices, then practise!", 20 * u, "#37474f", { stroke: "#ffffff", strokeThickness: 5 * u }).setOrigin(0.5, 0).setDepth(5);
-    if (sub.width > W - 2 * m) sub.setScale((W - 2 * m) / sub.width);
-    const gtop = top + 8 * u + sub.displayHeight + 14 * u;
-    const availW = W - 2 * m, availH = H - 20 * u - gtop;
-    const gap = 12 * u, n = EPISODES.length;
+
+    // The next story to watch, in learning order. Its group opens first.
+    const nextUp = EPISODES.findIndex((e) => !(save.played[`ep:${e.id}`] ?? 0));
+    if (this.unit < 0) this.unit = nextUp >= 0 ? unitOf(EPISODES[nextUp].id) : 0;
+
+    // Group tabs: four in a row, or two rows of two on narrow screens.
+    const availW = W - 2 * m;
+    const gap = 10 * u;
+    const perRow = availW / 4 - gap > 150 * u ? 4 : 2;
+    const tw = Math.min(250 * u, (availW - gap * (perRow - 1)) / perRow), th = 52 * u;
+    let y = top + 12 * u;
+    UNITS.forEach((un, k) => {
+      const r = Math.floor(k / perRow), col = k % perRow;
+      const x = W / 2 + (col - (perRow - 1) / 2) * (tw + gap);
+      const ty = y + r * (th + gap) + th / 2;
+      const on = k === this.unit;
+      const seen = un.ids.filter((id) => (save.played[`ep:${id}`] ?? 0) > 0).length;
+      const c = this.add.container(x, ty).setDepth(5);
+      const g = this.add.graphics();
+      g.fillStyle(0x000000, 0.12).fillRoundedRect(-tw / 2, -th / 2 + 4 * u, tw, th, th / 2);
+      g.fillStyle(on ? 0x7b1fa2 : 0xffffff, 1).fillRoundedRect(-tw / 2, -th / 2, tw, th, th / 2);
+      if (!on) g.lineStyle(3 * u, 0xce93d8, 1).strokeRoundedRect(-tw / 2, -th / 2, tw, th, th / 2);
+      const t = label(this, 0, 0, `${un.icon} ${un.name}  ${seen}/${un.ids.length}`, 20 * u, on ? "#ffffff" : "#4a148c").setOrigin(0.5);
+      if (t.width > tw - 18 * u) t.setScale((tw - 18 * u) / t.width);
+      c.add([g, t]).setSize(tw, th).setInteractive({ useHandCursor: true });
+      c.on("pointerdown", () => {
+        if (this.unit === k) return;
+        this.unit = k;
+        sfx.pop();
+        vibrate(8);
+        speak(`${un.name}. Pick a story.`);
+        this.build();
+      });
+    });
+    y += Math.ceil(UNITS.length / perRow) * (th + gap) + 6 * u;
+
+    // The stories in this group, as big cards.
+    const ids = UNITS[this.unit].ids;
+    const n = ids.length;
+    const availH = H - 20 * u - y;
     let best = { cols: 2, rows: Math.ceil(n / 2), cw: 0, ch: 0 };
-    for (let cols = 2; cols <= n; cols++) {
+    for (let cols = 1; cols <= n; cols++) {
       const rows = Math.ceil(n / cols);
-      const cw = Math.min(230 * u, (availW - gap * (cols - 1)) / cols);
+      const cw = Math.min(260 * u, (availW - gap * (cols - 1)) / cols);
       const ch = Math.min(cw * 0.9, (availH - gap * (rows - 1)) / rows);
       if (Math.min(cw, ch * 1.2) > Math.min(best.cw, best.ch * 1.2) + 0.5) best = { cols, rows, cw, ch };
     }
     const { cols, rows, cw, ch } = best;
-    const y0 = gtop + Math.max(0, (availH - (rows * ch + (rows - 1) * gap)) / 2) + ch / 2;
-    const fills = [0xfce4ec, 0xe3f2fd, 0xfff8e1, 0xf3e5f5, 0xe8f5e9, 0xfff3e0, 0xe0f7fa, 0xf1f8e9, 0xede7f6, 0xe1f5fe];
-    const edges = [0xf06292, 0x64b5f6, 0xffca28, 0xba68c8, 0x81c784, 0xffb74d, 0x4dd0e1, 0xaed581, 0x9575cd, 0x4fc3f7];
-    EPISODES.forEach((ep, i) => {
-      const r = Math.floor(i / cols), col = i % cols;
+    const y0 = y + Math.max(0, (availH - (rows * ch + (rows - 1) * gap)) / 2) + ch / 2;
+    const fills = [0xfce4ec, 0xe3f2fd, 0xfff8e1, 0xf3e5f5, 0xe8f5e9];
+    const edges = [0xf06292, 0x64b5f6, 0xffca28, 0xba68c8, 0x81c784];
+    ids.forEach((id, k) => {
+      const i = EPISODES.findIndex((e) => e.id === id);
+      const ep = EPISODES[i];
+      const r = Math.floor(k / cols), col = k % cols;
       const inRow = Math.min(cols, n - r * cols);
       const x = W / 2 + (col - (inRow - 1) / 2) * (cw + gap);
-      const y = y0 + r * (ch + gap);
-      const c = this.add.container(x, y).setDepth(4);
-      c.add(panel(this, cw, ch, fills[i % fills.length], edges[i % edges.length], u, 24));
+      const cy = y0 + r * (ch + gap);
+      const c = this.add.container(x, cy).setDepth(4);
+      const isNext = i === nextUp;
+      c.add(panel(this, cw, ch, fills[k % fills.length], isNext ? 0x2e7d32 : edges[k % edges.length], u, 24));
       const ic = emoji(this, 0, -ch * 0.16, ep.icon, Math.min(ch * 0.36, cw * 0.36));
       c.add(ic);
-      this.tweens.add({ targets: ic, y: ic.y - 4 * u, duration: 1000 + (i % 4) * 150, yoyo: true, repeat: -1, ease: "Sine.inOut" });
-      const ts = Math.min(21 * u, cw / Math.max(9, ep.title.length * 0.56));
+      this.tweens.add({ targets: ic, y: ic.y - 4 * u, duration: 1000 + (k % 4) * 150, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+      const ts = Math.min(22 * u, cw / Math.max(9, ep.title.length * 0.56));
       c.add(label(this, 0, ch * 0.17, ep.title, ts, "#263238").setOrigin(0.5));
       c.add(label(this, 0, ch * 0.17 + ts * 1.15, ep.skill, Math.min(ts * 0.78, cw / Math.max(10, ep.skill.length * 0.6)), "#6a1b9a").setOrigin(0.5));
       c.add(label(this, -cw / 2 + 12 * u, -ch / 2 + 8 * u, String(i + 1), 18 * u, "#90a4ae"));
       const done = save.played[`ep:${ep.id}`] ?? 0;
       if (done > 0) c.add(label(this, cw / 2 - 10 * u, -ch / 2 + 8 * u, "✓", 22 * u, "#2e7d32").setOrigin(1, 0));
+      if (isNext) {
+        // "Watch next" ribbon on the next story in the learning path.
+        const rb = label(this, 0, -ch / 2, "▶ Watch next", 17 * u, "#ffffff", { backgroundColor: "#2e7d32", padding: { x: 10 * u, y: 4 * u } }).setOrigin(0.5);
+        c.add(rb);
+        this.tweens.add({ targets: c, scale: 1.03, duration: 800, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+      }
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
       c.on("pointerdown", () => {
         vibrate(12);
         sfx.pop();
+        this.tweens.killTweensOf(c);
         this.tweens.add({ targets: c, scale: 1.06, duration: 140, yoyo: true });
         this.time.delayedCall(200, () => this.startEpisode(i));
       });
@@ -208,6 +256,7 @@ export class Stories extends Phaser.Scene {
   }
 
   private toMenu() {
+    if (this.mode !== "menu") this.unit = unitOf(this.episode.id);
     this.mode = "menu";
     this.paused = false;
     sfx.whoosh();
@@ -240,7 +289,7 @@ export class Stories extends Phaser.Scene {
     const w = W - 2 * m;
     const availH = H - top - capH - 26 * u;
     const portrait = H > W * 1.2;
-    const h = Math.min(availH, w * (portrait ? 1.12 : 0.78));
+    const h = Math.min(availH, w * (portrait ? 0.95 : 0.78));
     // Stage and captions sit together in the middle of the space under the top bar.
     const y = top + Math.max(0, (availH - h) / 2);
     const valance = Math.min(34 * u, h * 0.08);
@@ -272,6 +321,10 @@ export class Stories extends Phaser.Scene {
     const mask = this.make.graphics({}, false).fillRect(m, y, w, h);
     this.stageMask = mask.createGeometryMask();
     this.layer.setMask(this.stageMask);
+    // Where the story happens: a bedroom, classroom, playground or kitchen (the meadow needs nothing extra).
+    for (const o of paintRoom(this, this.episode.scene ?? "meadow", { x: m, y, w, h, ground }, u)) {
+      (o as Phaser.GameObjects.Graphics).setDepth(9).setMask(this.stageMask);
+    }
 
     // Caption bar under the stage, with replay, pause and next.
     const cy = y + h + 12 * u + capH / 2;
@@ -279,9 +332,21 @@ export class Stories extends Phaser.Scene {
     cap.add(panel(this, w, capH, 0xfffdf5, 0xffca28, u, 24));
     const b = 54 * u;
     const replay = roundButton(this, -w / 2 + b / 2 + 12 * u, 0, b, "g_speaker", () => this.replay(), 0xfff3c4, 1);
-    this.nextBtn = roundButton(this, w / 2 - b / 2 - 12 * u, 0, b, "g_next", () => this.skipBeat(), 0xe8f5e9, 1);
-    this.pauseBtn = roundButton(this, w / 2 - b * 1.5 - 22 * u, 0, b, this.paused ? "g_playg" : "g_pause", () => this.togglePause(), 0xe3f2fd, 1);
-    const tw = w - b * 3 - 70 * u;
+    // A big "Next" pill where there's room (a round arrow on narrow phones).
+    const nbw = w > 620 * u ? 150 * u : b;
+    if (nbw > b) {
+      const nb = this.add.container(w / 2 - nbw / 2 - 12 * u, 0);
+      const nt = label(this, 0, 0, "Next ▶", 26 * u, "#2e7d32").setOrigin(0.5);
+      nb.add([panel(this, nbw, b, 0xe8f5e9, 0x66bb6a, u, 27), nt]).setSize(nbw, b).setInteractive({ useHandCursor: true });
+      nb.on("pointerdown", () => {
+        vibrate(8);
+        this.tweens.add({ targets: nb, scale: 0.92, duration: 70, yoyo: true });
+        this.skipBeat();
+      });
+      this.nextBtn = { c: nb };
+    } else this.nextBtn = roundButton(this, w / 2 - b / 2 - 12 * u, 0, b, "g_next", () => this.skipBeat(), 0xe8f5e9, 1);
+    this.pauseBtn = roundButton(this, w / 2 - nbw - b / 2 - 22 * u, 0, b, this.paused ? "g_playg" : "g_pause", () => this.togglePause(), 0xe3f2fd, 1);
+    const tw = w - b * 2 - nbw - 70 * u;
     this.captionBox = { tw, th: capH - 16 * u };
     this.captionText = label(this, -w / 2 + b + 26 * u, 0, "", 26 * u, "#263238", { wordWrap: { width: tw } }).setOrigin(0, 0.5);
     cap.add([replay.c, this.captionText, this.pauseBtn.c, this.nextBtn.c]);
@@ -350,9 +415,19 @@ export class Stories extends Phaser.Scene {
     for (const p of s.props) this.addProp(p, s);
     const ep = this.episode;
     this.addActor("hero", heroKey("b"), s);
-    this.addActor("pal", ep.pal, s);
-    if (ep.pal2) this.addActor("pal2", ep.pal2, s);
+    this.addActor("pal", this.palKey(ep.pal), s);
+    if (ep.pal2) this.addActor("pal2", this.palKey(ep.pal2), s);
     this.face(s);
+  }
+
+  /** Sam, the child friend, is drawn as the other explorer (the boy if you play the girl, and the other way round). */
+  private palKey(pal: string) {
+    if (pal !== "kid") return pal;
+    return player()?.kind === "girl" ? "hero_b" : "girl_b";
+  }
+
+  private isKid(key: string) {
+    return key.startsWith("hero_") || key.startsWith("girl_");
   }
 
   private addActor(who: Who, key: string, s: State) {
@@ -360,7 +435,7 @@ export class Stories extends Phaser.Scene {
     const c = this.add.container(this.X(s.x[who]), st.ground);
     const img = this.add.image(0, 0, key).setOrigin(0.5, 1);
     const k = st.actorH / 300;
-    img.setScale(who === "hero" ? k : k * (ANIMAL_SCALE[key] ?? 0.9));
+    img.setScale(this.isKid(key) ? k * (who === "hero" ? 1 : 0.96) : k * (ANIMAL_SCALE[key] ?? 0.9));
     const shadow = this.add.ellipse(0, 0, img.displayWidth * 0.8, 12 * u, 0x33691e, 0.25);
     const bub = this.add.container(img.displayWidth * 0.34, -img.displayHeight - 6 * u);
     const r = Math.max(20 * u, st.actorH * 0.15);
@@ -472,10 +547,16 @@ export class Stories extends Phaser.Scene {
     this.setCaption(text);
     this.transition(prev, cur, b, tok);
     if (this.paused) return;
+    if (b.choice) {
+      // Show the choices straight away while the question is read out (no waiting with nothing to tap).
+      const ch = b.choice;
+      speak(text, true);
+      this.time.delayedCall(700, () => tok === this.tok && !this.paused && this.showChoice(ch));
+      return;
+    }
     speak(text, true, () => {
       if (tok !== this.tok) return;
-      if (b.choice) this.showChoice(b.choice);
-      else this.time.delayedCall(650, () => tok === this.tok && !this.paused && this.advance());
+      this.time.delayedCall(650, () => tok === this.tok && !this.paused && this.advance());
     });
   }
 
@@ -542,7 +623,10 @@ export class Stories extends Phaser.Scene {
       this.paused = false;
       this.pauseBtn?.img.setTexture("g_pause");
       this.runBeat(this.beat);
-    } else if (this.mode === "choice") speak(this.t(this.episode.beats[this.beat].choice!.ask));
+    } else if (this.mode === "choice") {
+      const ch = this.episode.beats[this.beat].choice!;
+      speak(`${this.t(ch.ask)} ${ch.options.map((o, i) => `${["One", "Two", "Three", "Four"][i]}: ${this.t(o.t)}.`).join(" ")}`);
+    }
   }
 
   private togglePause() {
@@ -591,16 +675,18 @@ export class Stories extends Phaser.Scene {
       const dur = Phaser.Math.Clamp((dist / speed) * 1000, 500, 3200);
       a.img.setFlipX(FACES_LEFT.has(a.key) ? cur.x[w] > prev.x[w] : cur.x[w] < prev.x[w]);
       this.tweens.add({ targets: a.c, x: this.X(cur.x[w]), duration: dur, ease: race ? "Quad.in" : "Sine.inOut", onComplete: () => tok === this.tok && this.face(cur) });
-      if (w === "hero") {
+      if (this.isKid(a.key)) {
+        // Children walk with their two-step drawings.
+        const base = a.key.split("_")[0];
         let step = false;
         const ev = this.time.addEvent({ delay: 140, repeat: Math.floor(dur / 140), callback: () => {
           if (!a.img.active) return;
           step = !step;
-          a.img.setTexture(heroKey(step ? "a" : "b"));
+          a.img.setTexture(`${base}_${step ? "a" : "b"}`);
         } });
         this.time.delayedCall(dur + 20, () => {
           ev.remove();
-          if (a.img.active) a.img.setTexture(heroKey("b"));
+          if (a.img.active) a.img.setTexture(`${base}_b`);
         });
       }
       this.tweens.add({ targets: a.img, y: -st.actorH * 0.06, duration: 150, yoyo: true, repeat: Math.max(0, Math.floor(dur / 300) - 1) });
@@ -777,7 +863,10 @@ export class Stories extends Phaser.Scene {
   private modal(w: number, build: (c: C, w: number) => number, fillC = 0xfffdf5, edge = 0xab47bc) {
     this.closeModal();
     const u = this.u, pad = 22 * u;
-    this.dim = this.add.rectangle(0, 0, this.W, this.H, 0x263238, 0.3).setOrigin(0).setDepth(40).setInteractive();
+    // The card sits at the bottom of the screen, so the stage stays in view above it. The top bar stays
+    // usable (back and music), so a child is never stuck behind a pop-up.
+    const top = 14 * u + 68 * u;
+    this.dim = this.add.rectangle(0, top, this.W, this.H - top, 0x263238, 0.12).setOrigin(0).setDepth(40).setInteractive();
     const c = this.add.container(this.W / 2, 0).setDepth(41);
     const g = this.add.graphics();
     c.add(g);
@@ -786,10 +875,10 @@ export class Stories extends Phaser.Scene {
     g.fillStyle(fillC, 0.98).fillRoundedRect(-w / 2, -pad, w, h + 2 * pad, 28 * u);
     g.lineStyle(5 * u, edge, 1).strokeRoundedRect(-w / 2, -pad, w, h + 2 * pad, 28 * u);
     const total = h + 2 * pad;
-    const k = Math.min(1, (this.H - 28 * u) / total);
-    c.setScale(k).setY(this.H / 2 - (total * k) / 2 + pad * k);
-    c.setAlpha(0);
-    this.tweens.add({ targets: c, alpha: 1, duration: 220 });
+    const k = Math.min(1, (this.H - top - 14 * u) / total);
+    const y = this.H - 12 * u - total * k + pad * k;
+    c.setScale(k).setY(y + 40 * u).setAlpha(0);
+    this.tweens.add({ targets: c, alpha: 1, y, duration: 260, ease: "Cubic.out" });
     this.modalC = c;
     return c;
   }
@@ -906,6 +995,8 @@ export class Stories extends Phaser.Scene {
     if (pr.kind === "breathe") return this.breathe();
     if (pr.kind === "size") return this.sizeGame(this.sizeItems(), 0);
     if (pr.kind === "wait") return this.waitGame();
+    if (pr.kind === "sort") return this.sortGame(Phaser.Utils.Array.Shuffle(pr.items.slice()).slice(0, 6), pr.bins, 0);
+    if (pr.kind === "turtle") return this.turtleStop(pr.qs);
     return this.pickGame(pr.qs, 0);
   }
 
@@ -1072,14 +1163,14 @@ export class Stories extends Phaser.Scene {
     speak("Let's practise self-control! Wait while the light is red. Tap GO only when the light turns green.", true, () => tok === this.tok && cycle());
   }
 
-  private pickGame(qs: PickQ[], i: number) {
+  private pickGame(qs: PickQ[], i: number, title = this.episode.practice.title) {
     if (i >= qs.length) return this.finishPractice();
     const u = this.u, q = qs[i];
     const tok = this.tok;
     let locked = false;
     this.modal(this.modalWidth(), (c, w) => {
       let y = 0;
-      y += this.heading(c, y, `${this.episode.practice.title}  ·  ${i + 1} / ${qs.length}`, w, 22, "#6a1b9a") + 6 * u;
+      y += this.heading(c, y, `${title}  ·  ${i + 1} / ${qs.length}`, w, 22, "#6a1b9a") + 6 * u;
       if (q.pic) {
         c.add(emoji(this, 0, y + 36 * u, q.pic, 56 * u));
         y += 80 * u;
@@ -1091,7 +1182,7 @@ export class Stories extends Phaser.Scene {
           locked = true;
           sfx.success();
           item.add(emoji(this, item.width / 2 - 26 * u, 0, "✅", 28 * u));
-          speak(q.why, true, () => tok === this.tok && this.pickGame(qs, i + 1));
+          speak(q.why, true, () => tok === this.tok && this.pickGame(qs, i + 1, title));
         } else {
           item.setData("tried", true);
           sfx.tryAgain();
@@ -1104,5 +1195,101 @@ export class Stories extends Phaser.Scene {
       return y + list.height;
     }, 0xfffdf5, 0xab47bc);
     speak(q.q);
+  }
+
+  /** Tidy-up practice: one thing at a time, tap where it belongs. */
+  private sortGame(items: SortItem[], bins: { e: string; name: string }[], i: number) {
+    if (i >= items.length) {
+      speak("All tidy! One small step at a time made the big job easy.", true);
+      return this.finishPractice();
+    }
+    const u = this.u, it = items[i];
+    const tok = this.tok;
+    let locked = false;
+    this.modal(this.modalWidth(), (c, w) => {
+      let y = 0;
+      y += this.heading(c, y, `🧹 ${this.episode.practice.title}  ·  ${i + 1} / ${items.length}`, w, 24) + 8 * u;
+      const pic = emoji(this, 0, y + 50 * u, it.e, 80 * u);
+      c.add(pic);
+      this.tweens.add({ targets: pic, y: pic.y - 6 * u, duration: 700, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+      y += 108 * u;
+      y += this.heading(c, y, `Where should the ${it.name} go?`, w, 26, "#263238") + 18 * u;
+      const gap = 14 * u;
+      const bw = Math.min((w - 40 * u - gap * (bins.length - 1)) / bins.length, 190 * u), bh = 118 * u;
+      bins.forEach((bin, k) => {
+        const bx = (k - (bins.length - 1) / 2) * (bw + gap);
+        const b = this.add.container(bx, y + bh / 2);
+        const txt = label(this, 0, bh * 0.28, bin.name, 22 * u, "#37474f").setOrigin(0.5);
+        if (txt.width > bw - 14 * u) txt.setScale((bw - 14 * u) / txt.width);
+        b.add([panel(this, bw, bh, [0xfff3e0, 0xe3f2fd, 0xf3e5f5][k % 3], [0xffb74d, 0x64b5f6, 0xba68c8][k % 3], u, 22), emoji(this, 0, -bh * 0.14, bin.e, 52 * u), txt]);
+        b.setSize(bw, bh).setInteractive({ useHandCursor: true });
+        b.on("pointerdown", () => {
+          if (locked) return;
+          vibrate(10);
+          if (k === it.bin) {
+            locked = true;
+            sfx.success();
+            this.tweens.killTweensOf(pic);
+            this.tweens.add({ targets: pic, x: bx, y: y + bh * 0.3, scale: 0.4, duration: 420, ease: "Cubic.in" });
+            this.tweens.add({ targets: b, scale: 1.08, duration: 140, yoyo: true, delay: 380 });
+            this.time.delayedCall(820, () => tok === this.tok && this.sortGame(items, bins, i + 1));
+          } else {
+            sfx.tryAgain();
+            wobble(this, b, u);
+            speak(`Hmm, should the ${it.name} go in the ${bin.name.toLowerCase()}? Try another place.`);
+          }
+        });
+        c.add(b);
+      });
+      return y + bh;
+    }, 0xfffdf5, 0xffb74d);
+    speak(i === 0 ? `Tidy-up time! Put each thing where it belongs. Where should the ${it.name} go?` : `Where should the ${it.name} go?`);
+  }
+
+  /** The turtle trick, step 1: stop. */
+  private turtleStop(qs: PickQ[]) {
+    const u = this.u;
+    const tok = this.tok;
+    let done = false;
+    this.modal(this.modalWidth(), (c, w) => {
+      let y = 0;
+      y += this.heading(c, y, "🐢 The turtle trick  ·  Step 1 of 3", w, 24) + 6 * u;
+      y += this.heading(c, y, "When anger starts to bubble, STOP. Freeze like a statue. Tap the stop sign!", w, 22, "#455a64") + 16 * u;
+      const size = 120 * u;
+      const b = this.add.container(0, y + size / 2);
+      b.add([this.add.circle(0, 0, size / 2, 0xffffff, 0.6), emoji(this, 0, 0, "🛑", size * 0.8)]);
+      b.setSize(size, size).setInteractive({ useHandCursor: true });
+      this.tweens.add({ targets: b, scale: 1.08, duration: 600, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+      b.on("pointerdown", () => {
+        if (done) return;
+        done = true;
+        vibrate(20);
+        sfx.success();
+        this.tweens.killTweensOf(b);
+        this.tweens.add({ targets: b, scale: 1.3, alpha: 0, duration: 300 });
+        speak("Stop! Great freezing.", true, () => tok === this.tok && this.turtleShell(qs));
+      });
+      c.add(b);
+      return y + size + 10 * u;
+    }, 0xffebee, 0xef5350);
+    speak("Let's practise the turtle trick! Step one. When anger starts to bubble, stop! Freeze like a statue. Tap the stop sign.");
+  }
+
+  /** Step 2: tuck into your shell and take two slow breaths. */
+  private turtleShell(qs: PickQ[]) {
+    const u = this.u;
+    const tok = this.tok;
+    this.modal(this.modalWidth(), (c, w) => {
+      let y = 0;
+      y += this.heading(c, y, "🐢 Step 2 of 3: Tuck in and breathe", w, 24) + 6 * u;
+      y += this.heading(c, y, "Hold the balloon while you breathe in. Let go and breathe out slowly. Two times.", w, 20, "#455a64") + 16 * u;
+      const size = Math.min(180 * u, w * 0.42);
+      const coach = new BreathCoach(this, 0, y + size * 0.62, size, u, () => {
+        speak("Good breathing. Your body is calming down. Now, let's think.", true, () => tok === this.tok && this.pickGame(qs, 0, "🐢 Step 3: Think"));
+      }, 2, 0xa5d6a7);
+      c.add(coach.c);
+      return y + size * 1.24 + 70 * u;
+    }, 0xe8f5e9, 0x66bb6a);
+    speak("Step two. Tuck into your shell like a turtle, and breathe. Press and hold the balloon while you breathe in, then let go and breathe out. Two times.");
   }
 }

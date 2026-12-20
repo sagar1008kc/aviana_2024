@@ -2,7 +2,8 @@ import Phaser from "phaser";
 import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, playerName, progressOf, save, vibrate } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { track } from "../track";
-import { addStars, backdrop, confetti, goHome, label, roundButton, sparkles, starPill, unit } from "../kit";
+import { PATHS, levelName } from "../paths";
+import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
 
 export interface Area {
   x: number;
@@ -64,6 +65,28 @@ export abstract class MiniGame extends Phaser.Scene {
       }
     });
     this.firstRound();
+    this.levelToast();
+  }
+
+  /** The name of the level being played, from the game's learning path. */
+  protected get levelTitle() {
+    return levelName(this.scene.key, save.age, this.level);
+  }
+
+  /** On arrival, say which level this is and what it teaches. */
+  private levelToast() {
+    const name = this.levelTitle;
+    if (!name) return;
+    const u = this.u;
+    const txt = `Level ${this.level + 1} · ${name}`;
+    const t = label(this, 0, 0, txt, 22 * u, "#ffffff").setOrigin(0.5);
+    const w = Math.min(this.W - 30 * u, t.width + 40 * u), h = t.height + 18 * u;
+    if (t.width > w - 30 * u) t.setScale((w - 30 * u) / t.width);
+    const g = this.add.graphics();
+    g.fillStyle(0x2e7d32, 0.94).fillRoundedRect(-w / 2, -h / 2, w, h, h / 2);
+    const c = this.add.container(this.W / 2, this.area.y + h / 2 + 4 * u, [g, t]).setDepth(40).setAlpha(0);
+    this.tweens.add({ targets: c, alpha: 1, y: c.y + 6 * u, duration: 300, ease: "Back.out" });
+    this.tweens.add({ targets: c, alpha: 0, delay: 3200, duration: 400, onComplete: () => c.destroy() });
   }
 
   private rebuild() {
@@ -149,7 +172,15 @@ export abstract class MiniGame extends Phaser.Scene {
     box.removeAll(true);
     const u = this.u;
     const p = progressOf(this.scene.key);
-    box.add(label(this, 0, -12 * u, `Level ${p.level + 1}`, 20 * u, "#2e7d32").setOrigin(0.5));
+    const hasPath = !!PATHS[this.scene.key];
+    if (hasPath) {
+      // A soft green button shape, so it looks tappable: it opens the learning path.
+      const bg = this.add.graphics();
+      bg.fillStyle(0xe8f5e9, 1).fillRoundedRect(-lw / 2, -28 * u, lw, 56 * u, 16 * u);
+      bg.lineStyle(2 * u, 0xa5d6a7, 1).strokeRoundedRect(-lw / 2, -28 * u, lw, 56 * u, 16 * u);
+      box.add(bg);
+    }
+    box.add(label(this, 0, -12 * u, `Level ${p.level + 1}${hasPath ? " ▸" : ""}`, 20 * u, "#2e7d32").setOrigin(0.5));
     const d = Math.min(14 * u, lw / ROUNDS_PER_LEVEL - 3 * u);
     for (let i = 0; i < ROUNDS_PER_LEVEL; i++) {
       const x = (i - (ROUNDS_PER_LEVEL - 1) / 2) * (d + 4 * u);
@@ -159,9 +190,87 @@ export abstract class MiniGame extends Phaser.Scene {
     box.setSize(lw, 60 * u).setInteractive({ useHandCursor: true });
     box.removeAllListeners();
     box.on("pointerdown", () => {
+      if (hasPath) return this.openPath();
       const left = ROUNDS_PER_LEVEL - p.round;
       speak(`Level ${p.level + 1}. ${left} more round${left === 1 ? "" : "s"} to the next level!`);
     });
+  }
+
+  /**
+   * The learning path: every level and what it teaches. Levels already reached can be replayed.
+   * Big explorers may jump ahead to any level (ages 6–10 vary a lot); little ones one level ahead.
+   */
+  private openPath() {
+    const key = this.scene.key;
+    const names = PATHS[key]?.[save.age];
+    if (!names || this.children.getByName("path")) return;
+    sfx.pop();
+    const u = this.u, W = this.W, H = this.H;
+    const p = progressOf(key);
+    const best = Math.max(p.best ?? 0, p.level);
+    const open = (i: number) => this.big || i <= best + 1;
+    const layer = this.add.container(0, 0).setDepth(100).setName("path");
+    const dim = this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.4).setInteractive();
+    layer.add(dim);
+    const two = W > 760 * u;
+    const rows = two ? 5 : 10;
+    const pw = Math.min(W - 24 * u, two ? 820 * u : 460 * u);
+    const titleH = 70 * u;
+    const rh = Math.min(64 * u, (H - 40 * u - titleH - 30 * u) / rows);
+    const ph = titleH + rows * rh + 24 * u;
+    const box = this.add.container(W / 2, H / 2);
+    box.add(panel(this, pw, ph, 0xfffdf5, 0x66bb6a, u));
+    box.add(label(this, 0, -ph / 2 + 36 * u, `🗺️ ${this.title} path`, Math.min(32 * u, (pw - 130 * u) / 12), "#2e7d32").setOrigin(0.5));
+    const close = () => {
+      this.tweens.add({ targets: layer, alpha: 0, duration: 160, onComplete: () => layer.destroy() });
+    };
+    const x = roundButton(this, pw / 2 - 34 * u, -ph / 2 + 34 * u, 48 * u, "g_check", close, 0xe8f5e9, 1);
+    box.add(x.c);
+    dim.on("pointerdown", close);
+    const colW = two ? (pw - 36 * u) / 2 : pw - 30 * u;
+    names.forEach((name, i) => {
+      const col = two ? Math.floor(i / rows) : 0, row = two ? i % rows : i;
+      const cx = -pw / 2 + 15 * u + colW * col + colW / 2 + (two ? col * 6 * u : 0);
+      const cy = -ph / 2 + titleH + row * rh + rh / 2;
+      const here = i === p.level, done = i < best && !here, ok = open(i);
+      const r = this.add.container(cx, cy);
+      const g = this.add.graphics();
+      const fill = here ? 0xfff3c4 : ok ? 0xffffff : 0xf1f1f1;
+      g.fillStyle(fill, 1).fillRoundedRect(-colW / 2, -rh / 2 + 3 * u, colW, rh - 6 * u, 14 * u);
+      g.lineStyle(3 * u, here ? 0xffb300 : 0xe0e0e0, 1).strokeRoundedRect(-colW / 2, -rh / 2 + 3 * u, colW, rh - 6 * u, 14 * u);
+      const d = rh * 0.62;
+      g.fillStyle(done ? 0x66bb6a : here ? 0xffb300 : ok ? 0x90caf9 : 0xbdbdbd, 1).fillCircle(-colW / 2 + d / 2 + 10 * u, 0, d / 2);
+      r.add(g);
+      const mark = done ? "✓" : ok ? String(i + 1) : "🔒";
+      r.add(label(this, -colW / 2 + d / 2 + 10 * u, 0, mark, d * 0.5, "#ffffff").setOrigin(0.5));
+      const t = label(this, -colW / 2 + d + 22 * u, 0, `${i + 1}. ${name}`, Math.min(22 * u, rh * 0.36), ok ? "#37474f" : "#9e9e9e").setOrigin(0, 0.5);
+      const room = colW - d - 34 * u - (here ? 70 * u : 0);
+      if (t.width > room) t.setScale(room / t.width);
+      r.add(t);
+      if (here) r.add(label(this, colW / 2 - 12 * u, 0, "Now", 18 * u, "#e65100").setOrigin(1, 0.5));
+      r.setSize(colW, rh).setInteractive({ useHandCursor: true });
+      r.on("pointerdown", () => {
+        if (!ok) {
+          sfx.tryAgain();
+          speak("Finish the levels before it to open this one.");
+          return;
+        }
+        if (i === p.level) return close();
+        save.progress[`${key}:${save.age}`] = { level: i, round: 0, best: Math.max(best, i) };
+        persist();
+        track("ll_level_pick", { game: key, level: i, age: save.age });
+        layer.destroy();
+        this.drawLevel();
+        speak(`Level ${i + 1}. ${name}!`);
+        this.firstRound();
+        this.levelToast();
+      });
+      box.add(r);
+    });
+    layer.add(box);
+    box.setScale(0.85).setAlpha(0);
+    this.tweens.add({ targets: box, scale: 1, alpha: 1, duration: 260, ease: "Back.out" });
+    speak(this.big ? "Here is your learning path. Tap any level to play it." : "Here is your learning path. Tap a level to play it.");
   }
 
   /** Show and say the instruction for this round. */
@@ -187,6 +296,7 @@ export abstract class MiniGame extends Phaser.Scene {
       if (p.level < MAX_LEVEL) p.level++;
       levelUp = true;
     }
+    p.best = Math.max(p.best ?? 0, p.level);
     save.progress[`${key}:${save.age}`] = p;
     if (levelUp) track("ll_level_up", { game: key, level: p.level, age: save.age });
     addStars(stars + (levelUp ? 3 : 0), key);
@@ -202,7 +312,8 @@ export abstract class MiniGame extends Phaser.Scene {
       speak(say + cheer);
       return 0;
     }
-    speak(`${say} Level up${name ? `, ${name}` : ""}! Welcome to level ${p.level + 1}! Here are three bonus stars.`);
+    const next = levelName(key, save.age, p.level);
+    speak(`${say} Level up${name ? `, ${name}` : ""}! Welcome to level ${p.level + 1}${next ? `: ${next}` : ""}! Here are three bonus stars.`);
     this.levelBanner(p.level + 1);
     return 2600;
   }
@@ -219,7 +330,13 @@ export abstract class MiniGame extends Phaser.Scene {
     star.setScale((100 * u) / star.width);
     const name = playerName();
     const t1 = label(this, 30 * u, -30 * u, name ? `Level up, ${name}!` : "Level up!", Math.min(44 * u, (w - 160 * u) / Math.max(9, (name.length + 11) * 0.55)), "#e65100").setOrigin(0.5);
-    const t2 = label(this, 30 * u, 30 * u, `Level ${n}  ·  +3 ★`, 32 * u, "#2e7d32").setOrigin(0.5);
+    const t2 = label(this, 30 * u, 24 * u, `Level ${n}  ·  +3 ★`, 32 * u, "#2e7d32").setOrigin(0.5);
+    const nm = levelName(this.scene.key, save.age, n - 1);
+    if (nm) {
+      const t3 = label(this, 30 * u, 60 * u, nm, 20 * u, "#6a1b9a").setOrigin(0.5);
+      if (t3.width > w - 170 * u) t3.setScale((w - 170 * u) / t3.width);
+      c.add(t3);
+    }
     c.add([g, star, t1, t2]);
     c.setScale(0.3).setAlpha(0);
     this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 420, ease: "Back.out" });

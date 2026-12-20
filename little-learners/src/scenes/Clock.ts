@@ -24,19 +24,45 @@ function spoken(t: Time) {
   return `${words(t.h)} ${t.m < 10 ? "oh " + words(t.m) : words(t.m)}`;
 }
 
+/** Twenty past, five to, quarter past... the way the time is said in words. */
+function inWords(t: Time) {
+  if (t.m === 0) return `${words(t.h)} o'clock`;
+  if (t.m === 15) return `quarter past ${words(t.h)}`;
+  if (t.m === 30) return `half past ${words(t.h)}`;
+  if (t.m === 45) return `quarter to ${words(next(t.h))}`;
+  const mins = (n: number) => `${words(n)}${n % 5 === 0 ? "" : n === 1 ? " minute" : " minutes"}`;
+  return t.m < 30 ? `${mins(t.m)} past ${words(t.h)}` : `${mins(60 - t.m)} to ${words(next(t.h))}`;
+}
+
+/** A length of time, for "how long?" answers. */
+function span(mins: number) {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${m} min` : `${h} hour${h > 1 ? "s" : ""}`;
+}
+function spanSaid(mins: number) {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  const hs = h ? `${h === 1 ? "1 hour" : `${h} hours`}` : "";
+  return [hs, m ? `${m} minutes` : ""].filter(Boolean).join(" and ");
+}
+
 function addMinutes(t: Time, mins: number): Time {
   const total = ((t.h % 12) * 60 + t.m + mins + 720 * 4) % 720;
   const h = Math.floor(total / 60);
   return { h: h === 0 ? 12 : h, m: total % 60 };
 }
 
-type Kind = "read" | "show" | "later";
+type Kind = "read" | "show" | "later" | "words" | "before" | "elapsed" | "show24";
 
 interface Round {
   kind: Kind;
   clock: Time; // the time on the big clock (read / later)
   answer: Time;
   options: Time[];
+  /** "How long?" rounds: the end clock and answers as minutes. */
+  end?: Time;
+  mins?: number;
+  minOpts?: number[];
   text: string;
   speech: string;
   yes: string;
@@ -62,18 +88,28 @@ export class Clock extends MiniGame {
   private steps(): number[] {
     const L = this.level;
     if (!this.big) return L < 2 ? [0] : L < 4 ? [0, 30] : [0, 15, 30, 45];
-    if (L === 0) return [0, 30];
-    if (L === 1) return [0, 15, 30, 45];
-    if (L < 6) return Array.from({ length: 12 }, (_, i) => i * 5);
-    return Array.from({ length: 60 }, (_, i) => i);
+    if (L === 0) return [0, 15, 30, 45];
+    if (L === 4 || L === 9) return Array.from({ length: 60 }, (_, i) => i);
+    return Array.from({ length: 12 }, (_, i) => i * 5);
   }
 
   private kinds(): Kind[] {
     const L = this.level;
     if (!this.big) return L >= 3 ? ["read", "show"] : ["read"];
-    const k: Kind[] = ["read", "show"];
-    if (L >= 3) k.push("later");
-    return k;
+    // Big: one new idea per level, mixed with what came before (see paths.ts).
+    const byLevel: Kind[][] = [
+      ["read", "show"], // quarters
+      ["read", "show"], // five minutes
+      ["later", "read", "later", "show"],
+      ["words", "read", "words", "later"],
+      ["read", "show", "words"], // every minute
+      ["before", "later", "read"],
+      ["elapsed", "later", "elapsed", "before"],
+      ["show24", "elapsed", "show24", "read"],
+      ["later", "before", "elapsed"], // longer spans
+      ["read", "show", "words", "later", "before", "elapsed", "show24"],
+    ];
+    return byLevel[Math.min(L, byLevel.length - 1)];
   }
 
   private randomTime(): Time {
@@ -121,17 +157,41 @@ export class Clock extends MiniGame {
       text = `Find the clock that shows ${digital(clock)}`;
       speech = `Which clock shows ${spoken(clock)}?`;
       hint = "The short hand is for hours. The long hand is for minutes.";
+    } else if (kind === "words") {
+      text = `Which clock shows ${inWords(clock)}?`;
+      speech = `Which clock shows ${inWords(clock)}?`;
+      hint = "Past means after the hour. To means before the next hour. Each number is five minutes.";
+    } else if (kind === "show24") {
+      text = `Find the clock that shows ${clock.h + 12 === 24 ? 12 : clock.h + 12}:${String(clock.m).padStart(2, "0")}`;
+      speech = `Which clock shows ${clock.h === 12 ? "twelve" : words(clock.h + 12)} ${clock.m === 0 ? "hundred" : clock.m < 10 ? "oh " + words(clock.m) : words(clock.m)}? That's in the afternoon.`;
+      hint = "On a 24-hour clock, take away 12 to find the afternoon time. 15:00 is 3 o'clock.";
+    } else if (kind === "elapsed") {
+      const L = this.level;
+      const mins = Phaser.Utils.Array.GetRandom(L >= 8 ? [25, 35, 50, 70, 85, 95, 110, 135, 150] : [15, 20, 30, 40, 45, 60, 90, 75]);
+      const end = addMinutes(clock, mins);
+      const opts = new Set([mins]);
+      for (const d of Phaser.Utils.Array.Shuffle([5, -5, 10, -10, 60, -60, 15, 30])) if (opts.size < nOpts && mins + d > 0) opts.add(mins + d);
+      const minOpts = Phaser.Utils.Array.Shuffle([...opts]);
+      text = `How long from ${digital(clock)} to ${digital(end)}?`;
+      speech = `The first clock is the start. The second clock is the end. How long is it from ${spoken(clock)} to ${spoken(end)}?`;
+      hint = "Count on from the start: first to the next hour, then the minutes.";
+      this.round = { kind, clock, answer: end, options: [], end, mins, minOpts, text, speech, hint, yes: `Yes! ${spanSaid(mins)}!` };
+      this.prompt(text, speech);
+      this.redraw();
+      return;
     } else {
       const L = this.level;
-      const add = Phaser.Utils.Array.GetRandom(L >= 6 ? [15, 20, 30, 45, 60, 90, 120, 25, 40] : [30, 60, 120, 15]);
-      answer = addMinutes(clock, add);
-      const span = add < 60 ? `${add} minutes` : add === 60 ? "1 hour" : add % 60 === 0 ? `${add / 60} hours` : `1 hour and ${add - 60} minutes`;
-      text = `It is ${digital(clock)}. What time in ${span}?`;
-      speech = `It is ${spoken(clock)} now. What time will it be in ${span}?`;
-      hint = `Start at ${digital(clock)} and count on ${span}.`;
+      const back = kind === "before";
+      const pool = L >= 8 ? [25, 40, 45, 75, 90, 105, 120, 150] : L >= 5 ? [15, 20, 30, 45, 60, 90] : [15, 30, 60, 120];
+      const add = Phaser.Utils.Array.GetRandom(pool);
+      answer = addMinutes(clock, back ? -add : add);
+      const sp = spanSaid(add);
+      text = back ? `It is ${digital(clock)}. What time was it ${sp} ago?` : `It is ${digital(clock)}. What time in ${sp}?`;
+      speech = back ? `It is ${spoken(clock)} now. What time was it ${sp} ago?` : `It is ${spoken(clock)} now. What time will it be in ${sp}?`;
+      hint = back ? `Start at ${digital(clock)} and count back ${sp}.` : `Start at ${digital(clock)} and count on ${sp}.`;
     }
     const options = Phaser.Utils.Array.Shuffle([answer, ...this.wrongTimes(answer, nOpts - 1)]);
-    this.round = { kind, clock, answer, options, text, speech, hint, yes: `Yes! It's ${spoken(answer)}!` };
+    this.round = { kind, clock, answer, options, text, speech, hint, yes: kind === "words" ? `Yes! That's ${inWords(answer)}!` : `Yes! It's ${spoken(answer)}!` };
     this.prompt(text, speech);
     this.redraw();
   }
@@ -171,7 +231,30 @@ export class Clock extends MiniGame {
     if (!r) return;
     const a = this.area, u = this.u;
     const cx = a.x + a.w / 2;
-    if (r.kind === "show") {
+    if (r.kind === "elapsed" && r.end && r.minOpts) {
+      // Two clocks, start and end, then the "how long?" answers.
+      // Answers are wide pills ("1 h 15 min"), so they usually take two rows.
+      const ansSize = Math.min(70 * u, a.h * 0.12);
+      const pillW = ansSize * 0.42 * 0.62 * 10 + 34 * u + 20 * u;
+      const perRow = Math.max(1, Math.floor(Math.min(a.w, 640 * u) / pillW));
+      const ansRows = Math.ceil(r.minOpts.length / perRow);
+      const ansH = ansRows * ansSize + (ansRows - 1) * 16 * u;
+      const rad = Math.max(50 * u, Math.min((a.h - ansH - 90 * u) / 2, a.w / 4 - 24 * u, 160 * u));
+      const used = rad * 2 + 40 * u + 30 * u + ansH;
+      const cy = a.y + Math.max(0, (a.h - used) / 2) + rad;
+      [[r.clock, "Start"], [r.end, "End"]].forEach(([t, name], i) => {
+        const x = cx + (i ? 1 : -1) * (rad + 30 * u);
+        const c = this.add.container(x, cy);
+        this.face(c, t as Time, rad, rad > 70 * u);
+        c.add(label(this, 0, rad + 22 * u, name as string, 24 * u, i ? "#c62828" : "#2e7d32", { stroke: "#ffffff", strokeThickness: 6 * u }).setOrigin(0.5));
+        this.stage.add(c);
+      });
+      this.stage.add(label(this, cx, cy, "→", 46 * u, "#37474f").setOrigin(0.5));
+      const ay = cy + rad + 40 * u + 30 * u + ansSize / 2;
+      this.choices(r.minOpts.map(span), cx, ay, ansSize, Math.min(a.w, 640 * u), (i, b, x) => this.pickMins(i, b, x));
+      return;
+    }
+    if (r.kind === "show" || r.kind === "words" || r.kind === "show24") {
       // Pick the right clock from several small ones.
       const n = r.options.length;
       const land = a.w > a.h * 1.2;
@@ -203,6 +286,23 @@ export class Clock extends MiniGame {
     this.stage.add(c);
     const ay = cy + rad + 30 * u + ansSize / 2;
     this.choices(r.options.map(digital), cx, ay, ansSize, Math.min(a.w, 640 * u), (i, b, x) => this.pick(i, b, x));
+  }
+
+  private pickMins(i: number, c: Phaser.GameObjects.Container, x: number) {
+    const r = this.round;
+    if (!r || !r.minOpts || r.mins === undefined) return;
+    if (r.minOpts[i] === r.mins) {
+      this.round = undefined;
+      this.rounds++;
+      this.tweens.add({ targets: c, scale: 1.15, duration: 180, yoyo: true });
+      this.fx.explode(20, c.x, c.y);
+      const wait = this.win(1, r.yes);
+      this.later(3400 + wait, () => this.newRound(), () => this.newRound());
+    } else {
+      sfx.tryAgain();
+      this.shake(c, x);
+      this.say(`Not ${spanSaid(r.minOpts[i])}. ${r.hint}`);
+    }
   }
 
   private pick(i: number, c: Phaser.GameObjects.Container, x: number) {

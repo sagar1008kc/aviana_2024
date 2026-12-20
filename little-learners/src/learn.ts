@@ -88,13 +88,25 @@ export interface Quest {
   target?: string;
   letter?: string;
   color?: ColorName;
-  math?: { a: number; b: number; op: "+" | "-"; answer: number; options: number[] };
+  math?: { a: number; b: number; op: "+" | "-" | "×"; answer: number; options: number[] };
+  /** Big explorers: a riddle instead of "who says moo?", and letters at the end of a name. */
+  riddle?: string;
+  ends?: boolean;
   feel?: FeelQuest;
   seen: Set<unknown>;
 }
 
 const SOUND_ANIMALS = ["goat", "chicken", "cow", "sheep", "duck", "frog"];
 const LETTER_ANIMALS = ["goat", "chicken", "sheep", "duck", "bunny", "frog", "cow"];
+const RIDDLES: Record<string, string> = {
+  goat: "I have a beard and little horns, and I love to climb rocks. Who am I?",
+  chicken: "I lay eggs and scratch the ground for seeds. Who am I?",
+  cow: "I have patches, I chew grass all day, and farmers get milk from me. Who am I?",
+  sheep: "My woolly coat is used to make warm jumpers. Who am I?",
+  duck: "I have webbed feet and a flat beak, and I paddle on ponds. Who am I?",
+  bunny: "I have long ears, a fluffy tail, and I love to nibble carrots. Who am I?",
+  frog: "I start life as a tadpole, and now I jump and catch flies. Who am I?",
+};
 const QUEST_COLORS: ColorName[] = ["red", "yellow", "blue", "pink", "purple", "orange", "white", "green"];
 
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
@@ -127,9 +139,10 @@ export class QuestManager {
   next(): Quest {
     if (this.bag.length === 0) {
       const first: QuestKind[] = this.completed === 0 ? [this.big ? "feel" : "sound"] : [];
-      const kinds: QuestKind[] = ["sound", "color", "letter", "stars", "plant", "math", "jump", "color", "night", "rain", "math", "sound"];
-      // Big explorers also get helping quests: notice how a friend feels, and help.
-      if (this.big) kinds.push("feel", "feel", "feel", "calm", "calm", "kind");
+      // Big explorers get riddles, harder maths and helping quests: notice how a friend feels, and help.
+      const kinds: QuestKind[] = this.big
+        ? ["sound", "letter", "math", "math", "stars", "jump", "color", "night", "rain", "sound", "math", "feel", "feel", "feel", "calm", "calm", "kind"]
+        : ["sound", "color", "letter", "stars", "plant", "math", "jump", "color", "night", "rain", "math", "sound"];
       this.bag = [...first, ...shuffle<QuestKind>(kinds)];
     }
     let kind = this.bag.shift()!;
@@ -146,6 +159,15 @@ export class QuestManager {
     const q: Quest = { kind, text: "", speech: "", need: 1, got: 0, done: false, seen: new Set() };
     switch (kind) {
       case "sound": {
+        if (this.big) {
+          const k = pick(Object.keys(RIDDLES).filter((x) => x !== this.lastFriend));
+          this.lastFriend = k;
+          q.target = k;
+          q.riddle = RIDDLES[k];
+          q.text = `🧩 ${q.riddle}`;
+          q.speech = `Riddle time! ${q.riddle} Find me and tap me!`;
+          break;
+        }
         const k = pick(SOUND_ANIMALS);
         const a = ANIMALS[k];
         q.target = k;
@@ -155,6 +177,14 @@ export class QuestManager {
       }
       case "letter": {
         const k = pick(LETTER_ANIMALS);
+        if (this.big) {
+          const name = ANIMALS[k].name;
+          q.letter = name[name.length - 1].toUpperCase();
+          q.ends = true;
+          q.text = `Find an animal whose name ends with ${q.letter}`;
+          q.speech = `Tricky one! Find an animal whose name ends with the letter ${q.letter}. Spell the names in your head!`;
+          break;
+        }
         q.letter = ANIMALS[k].name[0];
         q.text = `Find an animal that starts with ${q.letter}`;
         q.speech = `Can you find an animal whose name starts with the letter ${q.letter}?`;
@@ -217,14 +247,32 @@ export class QuestManager {
         q.target = night ? "day" : "night";
         q.text = night ? "Wake up the sun!" : "Make it night time";
         q.speech = night ? "Time to wake up! Tap the sun button to make it day." : "Can you make it night? Tap the moon button!";
+        if (this.big)
+          q.speech = night
+            ? "The Earth keeps spinning, and our side is turning back towards the sun. Tap the sun button to make it day."
+            : "The Earth spins around once every day. When our side turns away from the sun, it gets dark. Tap the moon button to make it night.";
         break;
       }
       case "rain": {
         q.text = "Make it rain for the flowers";
-        q.speech = "The flowers are thirsty! Tap the rain cloud button to make it rain.";
+        q.speech = this.big
+          ? "The sun warms the water in ponds, and it rises up to make clouds. When the clouds get heavy, it rains! Tap the rain cloud button."
+          : "The flowers are thirsty! Tap the rain cloud button to make it rain.";
         break;
       }
       case "math": {
+        if (this.big) {
+          q.math = this.bigMath();
+          const m = q.math;
+          q.text = `${m.a} ${m.op === "-" ? "−" : m.op} ${m.b} = ?`;
+          q.speech =
+            m.op === "×"
+              ? `Apple math! There are ${m.a} baskets with ${m.b} apples in each. How many apples altogether? What is ${m.a} times ${m.b}?`
+              : m.op === "-"
+                ? `Apple math! The tree had ${m.a} apples and ${m.b} fell down. How many are left?`
+                : `Apple math! What is ${m.a} plus ${m.b}?`;
+          break;
+        }
         const max = this.level < 1 ? 5 : this.level < 4 ? 10 : 20;
         const sub = this.level >= 2 && Math.random() < 0.5;
         let a = 1 + Math.floor(Math.random() * (max - 1));
@@ -245,6 +293,30 @@ export class QuestManager {
       }
     }
     return q;
+  }
+
+  /** Big explorers: + and − to 20, then to 100, and times tables, getting harder with each quest level. */
+  private bigMath(): NonNullable<Quest["math"]> {
+    const r = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
+    const op = pick<"+" | "-" | "×">(this.level >= 3 ? ["+", "-", "×", "×"] : ["+", "-", "×"]);
+    let a: number, b: number, answer: number;
+    if (op === "×") {
+      b = pick(this.level >= 4 ? [3, 4, 6, 7, 8, 9] : [2, 5, 10, 3]);
+      a = r(2, this.level >= 4 ? 10 : 6);
+      answer = a * b;
+    } else {
+      const max = this.level >= 3 ? 100 : 20;
+      a = r(Math.floor(max / 4), max - 2);
+      b = r(2, op === "+" ? max - a : a - 1);
+      answer = op === "+" ? a + b : a - b;
+    }
+    const opts = new Set<number>([answer]);
+    const spread = answer >= 20 ? [1, 2, 10] : [1, 2, 3];
+    while (opts.size < 3) {
+      const o = answer + (Math.random() < 0.5 ? -1 : 1) * pick(spread);
+      if (o >= 0) opts.add(o);
+    }
+    return { a, b, op, answer, options: shuffle([...opts]) };
   }
 
   private progress(): string {
@@ -291,6 +363,13 @@ export class QuestManager {
       const feeling = q.kind === "feel" ? q.feel!.feeling : "grumpy";
       return `That's the ${info.name.toLowerCase()}. Can you find the ${q.target} who feels ${feeling}?`;
     }
+    if (q.kind === "sound" && q.riddle && info.kind === "animal") {
+      if (info.name === ANIMALS[q.target!].name) {
+        this.progress();
+        return `Yes! You solved the riddle. It's the ${info.name.toLowerCase()}!`;
+      }
+      return `That's the ${info.name.toLowerCase()}. Think again: ${q.riddle}`;
+    }
     if (q.kind === "sound" && info.kind === "animal") {
       const target = ANIMALS[q.target!];
       if (info.name === target.name) {
@@ -298,6 +377,14 @@ export class QuestManager {
         return `Yes! The ${info.name.toLowerCase()} says ${info.sound}!`;
       }
       return `That's the ${info.name.toLowerCase()}.${info.sound ? ` It says ${info.sound}.` : ""} Who says ${target.sound}?`;
+    }
+    if (q.kind === "letter" && q.ends && info.kind === "animal") {
+      const last = info.name[info.name.length - 1].toUpperCase();
+      if (last === q.letter) {
+        this.progress();
+        return `Yes! ${info.name.split("").join(", ")}. ${info.name} ends with ${q.letter}!`;
+      }
+      return `${info.name} ends with ${last}. Find one that ends with ${q.letter}!`;
     }
     if (q.kind === "letter" && info.kind === "animal") {
       if (info.name[0] === q.letter) {
@@ -355,8 +442,10 @@ export class QuestManager {
     const m = q.math;
     if (n === m.answer) {
       this.progress();
-      return { ok: true, say: `Yes! ${NUM[m.a] ?? m.a} ${m.op === "+" ? "plus" : "take away"} ${NUM[m.b] ?? m.b} is ${NUM[m.answer] ?? m.answer}!` };
+      const opWord = m.op === "+" ? "plus" : m.op === "×" ? "times" : "take away";
+      return { ok: true, say: `Yes! ${NUM[m.a] ?? m.a} ${opWord} ${NUM[m.b] ?? m.b} is ${NUM[m.answer] ?? m.answer}!` };
     }
-    return { ok: false, say: "Almost! Let's count the apples together and try again." };
+    if (m.op === "×") return { ok: false, say: `Almost! Count up in ${m.b}s, ${m.a} times.` };
+    return { ok: false, say: m.a + m.b > 12 ? "Almost! Work out the ones, then the tens, and try again." : "Almost! Let's count the apples together and try again." };
   }
 }

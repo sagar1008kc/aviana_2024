@@ -80,6 +80,9 @@ export class Hub extends Phaser.Scene {
 
   create() {
     this.leaving = false;
+    // Ignore taps for a moment after arriving, so a double tap in a game doesn't also press something here.
+    this.input.enabled = false;
+    window.setTimeout(() => this.sys.isActive() && (this.input.enabled = true), 500);
     stopPlaying(); // back at the hub: send the time spent in the last game
     this.build();
     const onResize = () => this.build();
@@ -115,7 +118,20 @@ export class Hub extends Phaser.Scene {
     const grassTop = backdrop(this, u);
 
     // Top row: back to Avianaa, music, logo, stars
+    // Leaving Little Learners takes two taps, so a child can't leave (and lose their place) by accident.
+    let armed = false;
     const back = roundButton(this, m + 30 * u, m + 30 * u, 60 * u, "g_home", () => {
+      if (!armed) {
+        armed = true;
+        sfx.pop();
+        speak("Tap the house again to leave Little Learners.");
+        const tip = label(this, m, m + 70 * u, "Tap again to leave", 18 * u, "#ffffff", { backgroundColor: "#37474f", padding: { x: 10 * u, y: 6 * u } }).setDepth(40);
+        this.time.delayedCall(2600, () => {
+          armed = false;
+          tip.destroy();
+        });
+        return;
+      }
       sfx.pop();
       window.location.href = "/";
     });
