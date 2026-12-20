@@ -65,6 +65,17 @@ test("Little Learners: age picker first, then every game opens at every level wi
   else await name.click();
   await page.waitForTimeout(300);
   await expect(name).toBeVisible();
+  // The keyboard opening shrinks the window on phones: the game must not redraw or jump, and the box must stay
+  // in view above the keyboard with the focus in it.
+  const vp = page.viewportSize()!;
+  const canvasH = await page.evaluate(() => (window as unknown as { __game: { scale: { height: number } } }).__game.scale.height);
+  await page.setViewportSize({ width: vp.width, height: Math.round(vp.height * 0.5) });
+  await page.waitForTimeout(500);
+  const r = (await name.boundingBox())!;
+  expect(r.y + r.height).toBeLessThan(vp.height * 0.5);
+  expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Your name");
+  expect(await page.evaluate(() => (window as unknown as { __game: { scale: { height: number } } }).__game.scale.height)).toBe(canvasH);
+  await page.setViewportSize(vp);
   await name.fill("Aviana");
   await name.press("Enter");
   await expect(name).toHaveCount(0);
