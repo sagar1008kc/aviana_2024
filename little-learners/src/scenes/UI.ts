@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { BRAND_GREEN, COLOR_HEX, DPR, FONT, RES, controls, persist, playerName, save, vibrate, type ColorName, type Learnable } from "../config";
-import { goHome } from "../kit";
+import { goHome, label, panel } from "../kit";
+import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { QuestManager, flowerInfo, type Quest } from "../learn";
 import { rainSound, setMusic, sfx, speak, unlockAudio } from "../audio";
 
@@ -25,6 +26,11 @@ export class UI extends Phaser.Scene {
   private said = new WeakMap<object, number>();
   private held: Record<"left" | "right", number | null> = { left: null, right: null };
   private nextQuestTimer?: Phaser.Time.TimerEvent;
+  /** The helping card (big explorers): choose a kind response, or teach a friend to breathe. */
+  private help?: C;
+  private helpDim?: Phaser.GameObjects.Rectangle;
+  private hint?: C;
+  private hintDir = 0;
 
   constructor() {
     super("UI");
@@ -36,6 +42,10 @@ export class UI extends Phaser.Scene {
     this.raining = false;
     this.bubble = undefined;
     this.panel = undefined;
+    this.help = undefined;
+    this.helpDim = undefined;
+    this.hint = undefined;
+    this.hintDir = 0;
     this.qm = new QuestManager(save.quests, { isNight: () => this.night }, save.age === "big");
     this.hud = this.add.container(0, 0).setDepth(10);
     this.confetti = this.add.particles(0, 0, "conf", {
@@ -63,7 +73,10 @@ export class UI extends Phaser.Scene {
     ev.on("planted", this.onPlanted, this);
     ev.on("landedIsland", onJump);
     ev.on("night", onNight);
+    const onDir = (d: number) => this.showHint(d);
+    ev.on("moodDir", onDir);
     this.events.once("shutdown", () => {
+      ev.off("moodDir", onDir);
       this.scale.off("resize", onResize);
       ev.off("learn", this.onLearn, this);
       ev.off("star", this.onStar, this);
@@ -87,6 +100,10 @@ export class UI extends Phaser.Scene {
     this.buildTopBar();
     this.buildControls();
     if (this.qm.quest && this.started) this.buildPanel(this.qm.quest);
+    this.closeHelp();
+    const d = this.hintDir;
+    this.hintDir = 0;
+    this.showHint(d);
   }
 
   private text(x: number, y: number, s: string, size: number, color = "#263238", extra: Phaser.Types.GameObjects.Text.TextStyle = {}) {
@@ -196,8 +213,10 @@ export class UI extends Phaser.Scene {
 
   private nextQuest() {
     this.nextQuestTimer?.remove();
+    this.closeHelp();
     const q = this.qm.next();
     this.buildPanel(q, true);
+    this.game.events.emit("mood", this.qm.mood());
     speak(q.speech);
   }
 
@@ -238,6 +257,11 @@ export class UI extends Phaser.Scene {
     const textRight = pw / 2 - 66 * u - (q.need > 1 ? q.need * 22 * u : 0) - 10 * u;
     const size = Math.min(30 * u, (textRight - textLeft) / 11);
     const label = this.text(textLeft, 0, q.text, size, "#37474f", { wordWrap: { width: textRight - textLeft } }).setOrigin(0, 0.5);
+    // Long quests shrink to fit the card.
+    for (let fs = size; label.height > ph - 10 * u && fs > 14 * u; ) {
+      fs *= 0.9;
+      label.setFontSize(Math.round(fs));
+    }
     if (q.color) {
       const col = COLOR_HEX[q.color];
       label.setText(q.text).setColor("#37474f");
@@ -336,6 +360,7 @@ export class UI extends Phaser.Scene {
     if (!q) return;
     save.quests++;
     this.buildPanel(q);
+    this.game.events.emit("mood", this.qm.mood());
     sfx.success();
     vibrate(40);
     this.confetti.explode(70, this.scale.width / 2, this.scale.height * 0.3);
@@ -384,6 +409,11 @@ export class UI extends Phaser.Scene {
     if (info.kind === "hero" && name) {
       info = { ...info, name, lines: [`That's you, ${name}! Use the arrows to walk, and the up button to jump.`, `Hi ${name}! Let's explore the meadow!`, `${name} is a super explorer!`] };
     }
+    if (this.qm.helpTarget(info)) {
+      this.showBubble(info, x, y);
+      this.openHelp();
+      return;
+    }
     const before = this.qm.quest?.got ?? 0;
     const r = this.qm.onLearn(info, obj);
     if (r !== null) {
@@ -398,6 +428,121 @@ export class UI extends Phaser.Scene {
       this.said.set(obj, n + 1);
     }
     this.showBubble(info, x, y);
+  }
+
+  // ---------------- helping friends (big explorers) ----------------
+
+  private closeHelp() {
+    this.help?.destroy();
+    this.helpDim?.destroy();
+    this.help = undefined;
+    this.helpDim = undefined;
+  }
+
+  private openHelp() {
+    const q = this.qm.quest;
+    if (!q || q.done || this.help) return;
+    const u = this.u, W = this.scale.width, H = this.scale.height;
+    controls.left = controls.right = false;
+    this.helpDim = this.add.rectangle(0, 0, W, H, 0x263238, 0.3).setOrigin(0).setDepth(40).setInteractive();
+    const c = this.add.container(W / 2, 0).setDepth(41);
+    const w = Math.min(W - 28 * u, 620 * u), pad = 22 * u;
+    const bg = this.add.graphics();
+    c.add(bg);
+    let y = 0;
+    const head = (text: string, size: number, color: string) => {
+      const t = label(this, 0, y, text, size * u, color, { wordWrap: { width: w - 60 * u }, align: "center" }).setOrigin(0.5, 0);
+      c.add(t);
+      y += t.height + 10 * u;
+    };
+    const name = playerName();
+    if (q.kind === "feel" && q.feel) {
+      const f = q.feel;
+      const emo = this.qm.mood()?.emoji ?? "";
+      c.add(emoji(this, 0, y + 34 * u, emo, 56 * u));
+      y += 76 * u;
+      head(`The ${f.animal} ${f.why}.`, 24, "#455a64");
+      head(name ? `What could you say, ${name}?` : "What could you say?", 28, "#4a148c");
+      y += 4 * u;
+      let locked = false;
+      const list = optionList(this, u, 0, y, w - 40 * u, f.options.map((o) => o.t), (i, item) => {
+        if (locked || item.getData("tried")) return;
+        const o = f.options[i];
+        if (o.good) {
+          locked = true;
+          item.add(emoji(this, item.width / 2 - 26 * u, 0, "✅", 28 * u));
+          const thanks = this.qm.onHelped();
+          speak(`${o.why} The ${f.animal} says: ${thanks}`);
+          this.time.delayedCall(900, () => {
+            this.closeHelp();
+            this.succeed();
+          });
+        } else {
+          item.setData("tried", true);
+          sfx.tryAgain();
+          wobble(this, item, u);
+          this.tweens.add({ targets: item, alpha: 0.55, duration: 300 });
+          speak(`${o.why} Try another way.`);
+        }
+      });
+      list.items.forEach((it) => c.add(it));
+      y += list.height;
+      speak(`The ${f.animal} ${f.why}. What could you say to help?`);
+    } else {
+      c.add(emoji(this, 0, y + 34 * u, "🐉", 56 * u));
+      y += 76 * u;
+      head("Dragon breathing", 30, "#4a148c");
+      head(`Show the ${q.target} how: hold the balloon and breathe in slowly, then let go and breathe out like a dragon. 3 times!`, 20, "#455a64");
+      const size = Math.min(170 * u, w * 0.4);
+      const coach = new BreathCoach(this, 0, y + size * 0.62, size, u, () => {
+        const thanks = this.qm.onHelped();
+        speak(thanks);
+        this.time.delayedCall(1200, () => {
+          this.closeHelp();
+          this.succeed();
+        });
+      }, 3, 0xffab91);
+      c.add(coach.c);
+      y += size * 1.24 + 70 * u;
+      speak(`The ${q.target} is so grumpy! Let's teach it dragon breathing. Hold the balloon while you breathe in slowly, then let go and blow out like a dragon.`);
+    }
+    // A small close button, in case they'd rather keep exploring.
+    const close = this.add.container(w / 2 - 26 * u, -pad + 26 * u);
+    const cg = this.add.graphics();
+    cg.fillStyle(0xeceff1, 1).fillCircle(0, 0, 20 * u);
+    close.add([cg, label(this, 0, 0, "✕", 22 * u, "#546e7a").setOrigin(0.5)]).setSize(40 * u, 40 * u).setInteractive({ useHandCursor: true });
+    close.on("pointerdown", () => {
+      sfx.pop();
+      this.closeHelp();
+    });
+    c.add(close);
+    const total = y + 2 * pad;
+    bg.fillStyle(0x000000, 0.15).fillRoundedRect(-w / 2, -pad + 7 * u, w, total, 28 * u);
+    bg.fillStyle(0xfffdf5, 0.98).fillRoundedRect(-w / 2, -pad, w, total, 28 * u);
+    bg.lineStyle(5 * u, 0xf06292, 1).strokeRoundedRect(-w / 2, -pad, w, total, 28 * u);
+    const k = Math.min(1, (H - 28 * u) / total);
+    c.setScale(k).setY(H / 2 - (total * k) / 2 + pad * k);
+    c.setAlpha(0);
+    this.tweens.add({ targets: c, alpha: 1, duration: 220 });
+    this.help = c;
+  }
+
+  /** An arrow at the side of the screen pointing to the friend who needs help. */
+  private showHint(dir: number) {
+    if (dir === this.hintDir) return;
+    this.hintDir = dir;
+    this.hint?.destroy();
+    this.hint = undefined;
+    const target = this.qm.mood();
+    if (!dir || !target) return;
+    const u = this.u, W = this.scale.width, H = this.scale.height;
+    const c = this.add.container(dir < 0 ? 16 * u : W - 16 * u, H * 0.5).setDepth(12);
+    const t = label(this, 0, 0, dir < 0 ? `👈 ${target.emoji} ${target.animal}` : `${target.animal} ${target.emoji} 👉`, 24 * u, "#ad1457").setOrigin(0.5);
+    const bw = t.width + 28 * u, bh = 52 * u;
+    t.setX(dir < 0 ? bw / 2 : -bw / 2);
+    c.add([panel(this, bw, bh, 0xffffff, 0xf06292, u, 26).setX(dir < 0 ? bw / 2 : -bw / 2), t]);
+    this.tweens.add({ targets: c, x: c.x + dir * 8 * u, duration: 500, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+    this.hint = c;
   }
 
   private showBubble(info: Learnable, x: number, y: number) {

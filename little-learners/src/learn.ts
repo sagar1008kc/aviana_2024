@@ -2,6 +2,7 @@
 // Quests are short spoken missions. They get a little harder as the child completes more.
 
 import type { ColorName, Learnable } from "./config";
+import { FEEL_QUESTS, MOOD_EMOJI, type FeelQuest } from "./stories";
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
@@ -74,7 +75,8 @@ export const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven
 
 // ---------------- Quests ----------------
 
-export type QuestKind = "sound" | "color" | "letter" | "stars" | "plant" | "jump" | "math" | "night" | "rain";
+/** feel, calm and kind are helping quests for big explorers: notice a feeling and help. */
+export type QuestKind = "sound" | "color" | "letter" | "stars" | "plant" | "jump" | "math" | "night" | "rain" | "feel" | "calm" | "kind";
 
 export interface Quest {
   kind: QuestKind;
@@ -87,6 +89,7 @@ export interface Quest {
   letter?: string;
   color?: ColorName;
   math?: { a: number; b: number; op: "+" | "-"; answer: number; options: number[] };
+  feel?: FeelQuest;
   seen: Set<unknown>;
 }
 
@@ -112,6 +115,7 @@ export class QuestManager {
   quest: Quest | null = null;
   private bag: QuestKind[] = [];
   private last: QuestKind | null = null;
+  private lastFriend = "";
   constructor(private completed: number, private world: QuestWorld, private big = false) {}
 
   /** 0–3 for little explorers; big explorers (6–10) start at 2 and go up to 4. */
@@ -122,8 +126,11 @@ export class QuestManager {
 
   next(): Quest {
     if (this.bag.length === 0) {
-      const first: QuestKind[] = this.completed === 0 ? ["sound"] : [];
-      this.bag = [...first, ...shuffle<QuestKind>(["sound", "color", "letter", "stars", "plant", "math", "jump", "color", "night", "rain", "math", "sound"])];
+      const first: QuestKind[] = this.completed === 0 ? [this.big ? "feel" : "sound"] : [];
+      const kinds: QuestKind[] = ["sound", "color", "letter", "stars", "plant", "math", "jump", "color", "night", "rain", "math", "sound"];
+      // Big explorers also get helping quests: notice how a friend feels, and help.
+      if (this.big) kinds.push("feel", "feel", "feel", "calm", "calm", "kind");
+      this.bag = [...first, ...shuffle<QuestKind>(kinds)];
     }
     let kind = this.bag.shift()!;
     if (kind === this.last && this.bag.length) {
@@ -174,7 +181,35 @@ export class QuestManager {
       }
       case "jump": {
         q.text = "Jump onto a floating island";
-        q.speech = "Can you jump onto a floating island? Walk close, then press the jump button!";
+        q.speech = this.big
+          ? "Brave challenge! Feeling a little nervous is okay. Say: I can do hard things! Then jump onto a floating island."
+          : "Can you jump onto a floating island? Walk close, then press the jump button!";
+        break;
+      }
+      case "feel": {
+        const f = pick(FEEL_QUESTS.filter((x) => x.animal !== this.lastFriend));
+        this.lastFriend = f.animal;
+        q.feel = f;
+        q.target = f.animal;
+        q.text = `${MOOD_EMOJI[f.mood]} Help the ${f.feeling} ${f.animal}`;
+        q.speech = `Oh no! The ${f.animal} ${f.why}, and feels ${f.feeling}. Find the ${f.animal}, tap it, and choose a kind way to help.`;
+        break;
+      }
+      case "calm": {
+        const a = pick(["goat", "duck", "cow", "chicken"].filter((x) => x !== this.lastFriend));
+        this.lastFriend = a;
+        q.target = a;
+        q.text = `${MOOD_EMOJI.angry} Calm the grumpy ${a}`;
+        q.speech = `Uh oh, the ${a} is really grumpy and angry! Find the ${a} and tap it. Then teach it dragon breathing, to help it calm down.`;
+        break;
+      }
+      case "kind": {
+        const a = pick(["sheep", "bunny", "cow", "goat"].filter((x) => x !== this.lastFriend));
+        this.lastFriend = a;
+        q.target = a;
+        q.need = 3;
+        q.text = `🌸 Plant 3 flowers for the ${a}`;
+        q.speech = `The ${a} is having a hard day. Kindness helps! Tap the green grass to plant three flowers for the ${a}.`;
         break;
       }
       case "night": {
@@ -223,10 +258,39 @@ export class QuestManager {
     return `${cap(NUM[q.got] ?? String(q.got))}!`;
   }
 
+  /** The animal a helping quest is about, and the feeling to show over it (null when there isn't one). */
+  mood(): { animal: string; emoji: string } | null {
+    const q = this.quest;
+    if (!q || !q.target || !["feel", "calm", "kind"].includes(q.kind)) return null;
+    if (q.done) return { animal: q.target, emoji: MOOD_EMOJI.happy };
+    const m = q.kind === "feel" ? q.feel!.mood : q.kind === "calm" ? "angry" : "sad";
+    return { animal: q.target, emoji: MOOD_EMOJI[m] };
+  }
+
+  /** True when tapping this should open the helping card (it's the friend who needs help). */
+  helpTarget(info: Learnable) {
+    const q = this.quest;
+    return !!q && !q.done && (q.kind === "feel" || q.kind === "calm") && info.kind === "animal" && info.name === ANIMALS[q.target!]?.name;
+  }
+
+  /** The friend was helped. Returns what they say. */
+  onHelped(): string {
+    const q = this.quest;
+    if (!q || q.done) return "";
+    this.progress();
+    return q.kind === "feel"
+      ? q.feel!.thanks
+      : `Ahh. The ${q.target} feels calm now. When we feel angry, slow dragon breaths help our body calm down.`;
+  }
+
   /** A thing was tapped. Returns words to say if the quest cares about this tap, otherwise null. */
   onLearn(info: Learnable, obj: unknown): string | null {
     const q = this.quest;
     if (!q || q.done) return null;
+    if ((q.kind === "feel" || q.kind === "calm") && info.kind === "animal") {
+      const feeling = q.kind === "feel" ? q.feel!.feeling : "grumpy";
+      return `That's the ${info.name.toLowerCase()}. Can you find the ${q.target} who feels ${feeling}?`;
+    }
     if (q.kind === "sound" && info.kind === "animal") {
       const target = ANIMALS[q.target!];
       if (info.name === target.name) {
@@ -261,6 +325,10 @@ export class QuestManager {
     if (q.kind === "stars" && kind === "star") {
       const say = this.progress();
       return q.done ? `${cap(NUM[q.need])} stars! You did it!` : say;
+    }
+    if (q.kind === "kind" && kind === "plant") {
+      const say = this.progress();
+      return q.done ? `Three flowers! Look, the ${q.target} is smiling. Kindness makes everyone feel good.` : say;
     }
     if (q.kind === "plant" && kind === "plant") {
       const say = this.progress();

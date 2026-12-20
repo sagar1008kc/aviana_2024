@@ -325,7 +325,19 @@ if ("speechSynthesis" in window) {
 }
 
 let speechId = 0;
-export function speak(text: string, interrupt = true) {
+/**
+ * Say something out loud. `onDone` runs once, when speaking ends (or after a generous timer, because
+ * iOS doesn't always report the end), and never if newer speech has taken over.
+ */
+export function speak(text: string, interrupt = true, onDone?: () => void) {
+  const id = ++speechId;
+  let finished = false;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    if (id === speechId) onDone?.();
+  };
+  if (onDone) window.setTimeout(done, 1800 + text.length * 90);
   if (!("speechSynthesis" in window)) return;
   try {
     if (interrupt) speechSynthesis.cancel();
@@ -335,12 +347,14 @@ export function speak(text: string, interrupt = true) {
     u.rate = 0.92;
     u.pitch = 1.15;
     // iOS doesn't always report the end of speech, so the music comes back up on a timer as well.
-    const id = ++speechId;
     const restore = () => {
       if (id === speechId) duck(false);
     };
     u.onstart = () => duck(true);
-    u.onend = restore;
+    u.onend = () => {
+      restore();
+      done();
+    };
     u.onerror = restore;
     window.setTimeout(restore, 1500 + text.length * 85);
     speechSynthesis.speak(u);

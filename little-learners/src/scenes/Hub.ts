@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { AGE_LABEL, DPR, FONT, cleanName, heroKey, persist, playerName, progressOf, save, vibrate, type Age } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { backdrop, label, panel, roundButton, starPill, unit } from "../kit";
+import { EPISODES } from "../stories";
 
 interface GameCard {
   key: string;
@@ -13,10 +14,13 @@ interface GameCard {
   iconText?: string;
   color: number;
   edge: number;
+  /** Only for big explorers (6–10). */
+  bigOnly?: boolean;
 }
 
 const GAMES: GameCard[] = [
-  { key: "Meadow", name: "Magic Meadow", sub: "Explore & discover", say: "Magic Meadow! Let's explore.", icon: "hero_b", color: 0xe8f5e9, edge: 0x66bb6a },
+  { key: "Meadow", name: "Magic Meadow", sub: "Explore & discover", bigSub: "Explore & help friends", say: "Magic Meadow! Let's explore.", icon: "hero_b", color: 0xe8f5e9, edge: 0x66bb6a },
+  { key: "Stories", name: "Brave Heart Theater", sub: "Feelings & good choices", say: "Brave Heart Theater! Let's watch a story.", icon: "ic_theater", color: 0xfce4ec, edge: 0xf06292, bigOnly: true },
   { key: "Bubbles", name: "Bubble Letters", sub: "Letters & numbers", bigSub: "Words, rhymes & numbers", say: "Bubble pop! Pop the right bubbles.", icon: "bubble", iconText: "Aa", color: 0xe1f5fe, edge: 0x4fc3f7 },
   { key: "Orchard", name: "Apple Orchard", sub: "Counting & adding", bigSub: "Math: + − × ÷", say: "Apple Orchard! Let's do apple math.", icon: "apple", color: 0xffebee, edge: 0xef5350 },
   { key: "Memory", name: "Memory Match", sub: "Find the pairs", bigSub: "Words, sums & pairs", say: "Memory Match! Find the pairs.", icon: "goat", color: 0xfff8e1, edge: 0xffca28 },
@@ -390,7 +394,8 @@ export class Hub extends Phaser.Scene {
     const gtop = sy + bh / 2 + 16 * u;
     const availW = W - 2 * m, availH = Math.min(bottom, H - 30 * u) - gtop;
     const gap = 14 * u;
-    const n = GAMES.length;
+    const games = GAMES.filter((gm) => !gm.bigOnly || save.age === "big");
+    const n = games.length;
     let best = { cols: 2, rows: Math.ceil(n / 2), cw: 0 };
     for (let cols = 2; cols <= n; cols++) {
       const rows = Math.ceil(n / cols);
@@ -401,7 +406,7 @@ export class Hub extends Phaser.Scene {
     const ch = cw / 1.05;
     const gridH = rows * ch + (rows - 1) * gap;
     const y0 = gtop + Math.max(0, (availH - gridH) / 2) + ch / 2;
-    GAMES.forEach((gm, i) => {
+    games.forEach((gm, i) => {
       const r = Math.floor(i / cols);
       const inRow = Math.min(cols, n - r * cols);
       const col = i - r * cols;
@@ -437,7 +442,10 @@ export class Hub extends Phaser.Scene {
       const b = label(this, w / 2 - 14 * u, -h / 2 + 12 * u, `★ ${done}`, 18 * u, "#e65100").setOrigin(1, 0);
       c.add(b);
     }
-    if (gm.key !== "Meadow") {
+    if (gm.key === "Stories") {
+      const seen = EPISODES.filter((e) => (save.played[`ep:${e.id}`] ?? 0) > 0).length;
+      c.add(label(this, -w / 2 + 14 * u, -h / 2 + 12 * u, `${seen}/${EPISODES.length}`, 18 * u, "#ad1457").setOrigin(0, 0));
+    } else if (gm.key !== "Meadow") {
       const lv = progressOf(gm.key).level + 1;
       c.add(label(this, -w / 2 + 14 * u, -h / 2 + 12 * u, `Lv ${lv}`, 18 * u, "#2e7d32").setOrigin(0, 0));
     }

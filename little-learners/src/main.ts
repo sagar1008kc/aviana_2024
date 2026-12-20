@@ -10,6 +10,7 @@ import { Memory } from "./scenes/Memory";
 import { Spell } from "./scenes/Spell";
 import { Patterns } from "./scenes/Patterns";
 import { Clock } from "./scenes/Clock";
+import { Stories } from "./scenes/Stories";
 import { Sky } from "./scenes/Sky";
 import { World } from "./scenes/World";
 import { UI } from "./scenes/UI";
@@ -37,7 +38,7 @@ async function start() {
     // All sound comes from audio.ts. Phaser's own audio would open a second AudioContext, which iOS handles badly.
     audio: { noAudio: true },
     render: { antialias: true, powerPreference: "high-performance" },
-    scene: [Boot, Hub, Sky, World, UI, Bubbles, Orchard, Memory, Spell, Patterns, Clock],
+    scene: [Boot, Hub, Sky, World, UI, Bubbles, Orchard, Memory, Spell, Patterns, Clock, Stories],
   });
 
   let t: number | undefined;
