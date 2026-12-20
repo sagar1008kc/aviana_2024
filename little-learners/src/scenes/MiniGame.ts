@@ -3,7 +3,7 @@ import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, playerName, progressOf, save
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { track } from "../track";
 import { PATHS, levelName } from "../paths";
-import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
+import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit, voiceButton } from "../kit";
 
 export interface Area {
   x: number;
@@ -125,12 +125,13 @@ export abstract class MiniGame extends Phaser.Scene {
       music.img.setTexture(save.music ? "g_music" : "g_mute");
     });
     music.c.setDepth(30);
+    voiceButton(this, m + 170 * u, m + 30 * u, 60 * u).c.setDepth(30);
     this.pill = starPill(this, 0, m, u);
     this.pill.c.setX(W - m - this.pill.w).setDepth(30);
 
     const wide = W > 900 * DPR;
     const ph = 78 * u;
-    const left = wide ? m + 144 * u : m;
+    const left = wide ? m + 214 * u : m;
     const right = wide ? W - m - this.pill.w - 14 * u : W - m;
     const py = wide ? m + 30 * u : m + 60 * u + 14 * u + ph / 2;
     const pw = right - left;
@@ -140,7 +141,7 @@ export abstract class MiniGame extends Phaser.Scene {
     g.fillStyle(0xfffdf5, 0.96).fillRoundedRect(-pw / 2, -ph / 2, pw, ph, 26 * u);
     g.lineStyle(4 * u, 0xffca28, 1).strokeRoundedRect(-pw / 2, -ph / 2, pw, ph, 26 * u);
     const sb = 54 * u;
-    const speaker = roundButton(this, -pw / 2 + sb / 2 + 12 * u, 0, sb, "g_speaker", () => speak(this.speech), 0xfff3c4, 1);
+    const speaker = roundButton(this, -pw / 2 + sb / 2 + 12 * u, 0, sb, "g_speaker", () => speak(this.speech, true, undefined, true), 0xfff3c4, 1);
     // Level and round progress on the right of the card.
     const lw = 92 * u;
     this.levelBox = this.add.container(pw / 2 - lw / 2 - 10 * u, 0);

@@ -58,6 +58,8 @@ export interface Save {
   stars: number;
   quests: number;
   music: boolean;
+  /** Read instructions and stories aloud by itself. Off unless the player turns it on; the 🔊 buttons always read. */
+  voice: boolean;
   age: Age;
   played: Record<string, number>; // rounds finished per game
   /** Level and rounds into that level, per game and age, e.g. "Orchard:big". */
@@ -67,13 +69,14 @@ export interface Save {
   player?: { kind: "boy" | "girl"; name: string };
 }
 function loadSave(): Save {
-  const base: Save = { stars: 0, quests: 0, music: true, age: "little", played: {}, progress: {} };
+  const base: Save = { stars: 0, quests: 0, music: true, voice: false, age: "little", played: {}, progress: {} };
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
       const s = { ...base, ...JSON.parse(raw) } as Save;
       if (!s.progress || typeof s.progress !== "object") s.progress = {};
       if (!s.played || typeof s.played !== "object") s.played = {};
+      s.voice = s.voice === true;
       if (s.age !== "little" && s.age !== "big") s.age = "little";
       if (s.player && (!["boy", "girl"].includes(s.player.kind) || typeof s.player.name !== "string")) s.player = undefined;
       return s;

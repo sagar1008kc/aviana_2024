@@ -4,7 +4,7 @@ import { goHome, label, panel } from "../kit";
 import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { QuestManager, flowerInfo, type Quest } from "../learn";
 import { track } from "../track";
-import { rainSound, setMusic, sfx, speak, unlockAudio } from "../audio";
+import { rainSound, setMusic, setVoice, sfx, speak, unlockAudio } from "../audio";
 
 type C = Phaser.GameObjects.Container;
 const RAIN_SECONDS = 6;
@@ -166,7 +166,16 @@ export class UI extends Phaser.Scene {
       music.img.setTexture(save.music ? "g_music" : "g_mute");
       sfx.pop();
     });
-    this.hud.add([rain.c, night.c, music.c]);
+    x -= b + gap;
+    const voice = this.button(x, y, b, save.voice ? "g_voice" : "g_novoice", () => {
+      save.voice = !save.voice;
+      persist();
+      setVoice(save.voice);
+      voice.img.setTexture(save.voice ? "g_voice" : "g_novoice");
+      if (save.voice) speak("Voice is on. I will read to you.");
+      else sfx.pop();
+    });
+    this.hud.add([rain.c, night.c, music.c, voice.c]);
   }
 
   private buildControls() {
@@ -237,7 +246,7 @@ export class UI extends Phaser.Scene {
     p.add(g);
 
     const sb = 54 * u;
-    const speaker = this.button(-pw / 2 + sb / 2 + 12 * u, 0, sb, "g_speaker", () => speak(q.speech), 0xfff3c4, 1);
+    const speaker = this.button(-pw / 2 + sb / 2 + 12 * u, 0, sb, "g_speaker", () => speak(q.speech, true, undefined, true), 0xfff3c4, 1);
     const skip = this.button(pw / 2 - 22 * u - 10 * u, 0, 44 * u, "g_next", () => {
       sfx.whoosh();
       this.nextQuest();

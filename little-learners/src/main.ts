@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import "@fontsource-variable/fredoka";
 import { DPR, save } from "./config";
-import { installAudioUnlock } from "./audio";
+import { installAudioUnlock, setVoice } from "./audio";
 import { loadAnalytics } from "./track";
 import { Boot } from "./scenes/Boot";
 import { Hub } from "./scenes/Hub";
@@ -14,6 +14,8 @@ import { Clock } from "./scenes/Clock";
 import { Stories } from "./scenes/Stories";
 import { Sky } from "./scenes/Sky";
 import { World } from "./scenes/World";
+
+setVoice(save.voice);
 import { UI } from "./scenes/UI";
 
 async function start() {
