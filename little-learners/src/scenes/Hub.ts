@@ -40,10 +40,14 @@ let pendingKind: "boy" | "girl" | null = null;
 let pendingName = "";
 /** The name box is a real text field over the canvas, so phones show their keyboard. */
 let nameInput: HTMLInputElement | null = null;
+/** While the name box has the keyboard open, the step shows a compact layout at the top of the screen. */
+let typing = false;
 
 function removeNameInput() {
-  nameInput?.remove();
+  const el = nameInput;
   nameInput = null;
+  typing = false;
+  el?.remove();
 }
 
 const ASK_AGE = "How old are you? Tap Little for ages three to five, or Big for ages six to ten.";
@@ -67,7 +71,11 @@ export class Hub extends Phaser.Scene {
       this.scale.off("resize", onResize);
       removeNameInput();
     });
-    this.input.on("pointerdown", () => this.wake());
+    this.input.on("pointerdown", () => {
+      // A tap anywhere on the game while typing closes the keyboard (the game would otherwise keep the focus in the box).
+      if (typing) nameInput?.blur();
+      this.wake();
+    });
   }
 
   /** The first touch unlocks sound, starts the music and says hello. */
@@ -221,6 +229,7 @@ export class Hub extends Phaser.Scene {
   private playerPicker(top: number, bottom: number) {
     const u = this.u, W = this.scale.width, H = this.scale.height;
     const m = 14 * u;
+    if (typing) return this.typingStep(top);
     const availH = Math.min(bottom, H - 30 * u) - top;
     const titleSize = Math.min(38 * u, W / 14);
     const gap = 18 * u;
@@ -264,15 +273,52 @@ export class Hub extends Phaser.Scene {
     this.placeNameInput(W / 2 - fw / 2, y, fw, fieldH);
     y += fieldH + 22 * u;
 
-    const go = this.add.container(W / 2, y + btnH / 2).setDepth(6);
-    const bw = Math.min(280 * u, W - 2 * m);
+    this.playButton(W / 2, y + btnH / 2, Math.min(280 * u, W - 2 * m), btnH);
+  }
+
+  private playButton(x: number, y: number, bw: number, btnH: number) {
+    const u = this.u;
+    const go = this.add.container(x, y).setDepth(6);
     const g = this.add.graphics();
     const ready = !!pendingKind;
     g.fillStyle(0x000000, 0.14).fillRoundedRect(-bw / 2, -btnH / 2 + 5 * u, bw, btnH, btnH / 2);
     g.fillStyle(ready ? 0x22b573 : 0xb0bec5, 1).fillRoundedRect(-bw / 2, -btnH / 2, bw, btnH, btnH / 2);
-    go.add([g, label(this, 0, 0, "Let's play!", 30 * u, "#ffffff").setOrigin(0.5)]);
+    const t = label(this, 0, 0, "Let's play!", 30 * u, "#ffffff").setOrigin(0.5);
+    if (t.width > bw - 20 * u) t.setScale((bw - 20 * u) / t.width);
+    go.add([g, t]);
     go.setSize(bw, btnH).setInteractive({ useHandCursor: true });
     go.on("pointerdown", () => this.savePlayer());
+  }
+
+  /**
+   * The name step while the keyboard is open: just the question, the box and "Let's play!", near the top of the
+   * screen so the keyboard never covers them and the phone has no reason to scroll the page.
+   */
+  private typingStep(top: number) {
+    const u = this.u, W = this.scale.width, m = 14 * u;
+    const fieldH = 60 * u, btnH = 64 * u;
+    let y = top + 4 * u;
+    const titleSize = Math.min(30 * u, W / 15);
+    const t = label(this, W / 2, y + titleSize * 0.7, "What's your name?", titleSize, "#37474f", { stroke: "#ffffff", strokeThickness: 6 * u }).setOrigin(0.5).setDepth(6);
+    if (pendingKind) {
+      const av = titleSize * 1.6;
+      this.avatar(pendingKind, W / 2 - t.width / 2 - av / 2 - 10 * u, t.y, av).setDepth(6);
+    }
+    y += titleSize * 1.4 + 12 * u;
+    const wide = W > 700 * DPR;
+    if (wide) {
+      // Side by side on wide screens (phones turned sideways have little room above the keyboard).
+      const bw = Math.min(220 * u, W * 0.3);
+      const fw = Math.min(360 * u, W - 2 * m - bw - 16 * u);
+      const x0 = W / 2 - (fw + 16 * u + bw) / 2;
+      this.placeNameInput(x0, y, fw, fieldH);
+      this.playButton(x0 + fw + 16 * u + bw / 2, y + fieldH / 2, bw, Math.min(btnH, fieldH + 4 * u));
+    } else {
+      const fw = Math.min(360 * u, W - 2 * m);
+      this.placeNameInput(W / 2 - fw / 2, y, fw, fieldH);
+      y += fieldH + 18 * u;
+      this.playButton(W / 2, y + btnH / 2, Math.min(280 * u, W - 2 * m), btnH);
+    }
   }
 
   private placeNameInput(x: number, y: number, w: number, h: number) {
@@ -305,8 +351,22 @@ export class Hub extends Phaser.Scene {
         }
       });
       el.addEventListener("input", () => (pendingName = el.value));
-      // iPhones scroll the page up to make room for the keyboard; put it back when typing is done.
-      el.addEventListener("blur", () => window.setTimeout(() => window.scrollTo(0, 0), 50));
+      // Keyboard open: move to the compact layout at the top (the box keeps focus; it is only moved).
+      el.addEventListener("focus", () => {
+        if (typing || nameInput !== el || stage !== "player") return;
+        typing = true;
+        this.build();
+        window.scrollTo(0, 0);
+      });
+      // Keyboard closed: put the page back where it was and show the full step again.
+      el.addEventListener("blur", () => {
+        window.setTimeout(() => window.scrollTo(0, 0), 50);
+        if (!typing) return;
+        typing = false;
+        window.setTimeout(() => {
+          if (nameInput === el && stage === "player" && this.sys.isActive()) this.build();
+        }, 0);
+      });
       document.body.appendChild(el);
       nameInput = el;
     }

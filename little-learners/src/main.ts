@@ -42,10 +42,16 @@ async function start() {
   });
 
   let t: number | undefined;
+  // While a text box has the keyboard open, keep the game the same size: opening the keyboard shrinks the
+  // window on phones, and redrawing the screen under a child's fingers made the page jump while typing a name.
+  const typingNow = () => document.activeElement instanceof HTMLInputElement;
   const fit = () => {
+    if (typingNow()) return;
     game.scale.resize(Math.round(window.innerWidth * DPR), Math.round(window.innerHeight * DPR));
     game.scale.setZoom(1 / DPR);
   };
+  // When typing ends, catch up with the real size once the keyboard has gone.
+  document.addEventListener("focusout", () => window.setTimeout(fit, 350));
   window.addEventListener("resize", () => {
     window.clearTimeout(t);
     t = window.setTimeout(fit, 60);
