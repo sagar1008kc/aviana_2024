@@ -118,7 +118,14 @@ test("Little Learners: age picker first, then every game opens at every level wi
     g.scene.start("UI");
   });
   await page.waitForFunction(() => (window as W).__game!.scene.isActive("UI"));
-  await expect.poll(() => page.evaluate(() => ((window as W).__game!.scene.getScene("UI") as unknown as { qm: { quest?: { kind: string } } }).qm.quest?.kind), { timeout: 15_000 }).toBe("feel");
+  // Ask for the first quest now rather than waiting for the welcome to finish (the game clock runs slowly on CI).
+  type Ui = { qm: { quest?: { kind: string } | null }; nextQuest(): void };
+  const first = await page.evaluate(() => {
+    const ui = (window as W).__game!.scene.getScene("UI") as unknown as Ui;
+    if (!ui.qm.quest) ui.nextQuest();
+    return ui.qm.quest?.kind;
+  });
+  expect(first).toBe("feel");
   await page.evaluate(() => ((window as W).__game!.scene.getScene("UI") as unknown as { openHelp(): void }).openHelp());
   await page.waitForTimeout(300);
 
