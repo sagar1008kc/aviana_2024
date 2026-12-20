@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { DPR, heroKey, persist, player, playerName, save, vibrate } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
-import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
+import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit, voiceButton } from "../kit";
 import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { track } from "../track";
 import { EPISODES, MOOD_EMOJI, SIZE_ITEMS, UNITS, fill, unitOf, type Beat, type Choice, type Episode, type Mood, type PickQ, type Prop, type SortItem } from "../stories";
@@ -59,6 +59,7 @@ export class Stories extends Phaser.Scene {
   private lastAward = 0;
   /** Which group of stories the menu shows (-1: the group with the next story to watch). */
   private unit = -1;
+  private readNow = false;
 
   constructor() {
     super("Stories");
@@ -147,10 +148,11 @@ export class Stories extends Phaser.Scene {
       music.img.setTexture(save.music ? "g_music" : "g_mute");
     });
     music.c.setDepth(30);
+    voiceButton(this, m + 170 * u, m + 30 * u, 60 * u).c.setDepth(30);
     this.pill = starPill(this, 0, m, u);
     this.pill.c.setX(W - m - this.pill.w).setDepth(30);
     if (!menu) {
-      const left = m + 140 * u, right = W - m - this.pill.w - 12 * u;
+      const left = m + 210 * u, right = W - m - this.pill.w - 12 * u;
       const title = `${this.episode.icon}  ${this.episode.title}`;
       const t = label(this, (left + right) / 2, m + 30 * u, title, 26 * u, "#4a148c", { stroke: "#ffffff", strokeThickness: 6 * u }).setOrigin(0.5).setDepth(30);
       if (t.width > right - left) t.setScale((right - left) / t.width);
@@ -547,17 +549,20 @@ export class Stories extends Phaser.Scene {
     this.setCaption(text);
     this.transition(prev, cur, b, tok);
     if (this.paused) return;
+    // The 🔊 button reads aloud even when the voice setting is off.
+    const force = this.readNow;
+    this.readNow = false;
     if (b.choice) {
       // Show the choices straight away while the question is read out (no waiting with nothing to tap).
       const ch = b.choice;
-      speak(text, true);
+      speak(text, true, undefined, force);
       this.time.delayedCall(700, () => tok === this.tok && !this.paused && this.showChoice(ch));
       return;
     }
     speak(text, true, () => {
       if (tok !== this.tok) return;
       this.time.delayedCall(650, () => tok === this.tok && !this.paused && this.advance());
-    });
+    }, force);
   }
 
   private intro(tok: number) {
@@ -622,10 +627,11 @@ export class Stories extends Phaser.Scene {
     if (this.mode === "play") {
       this.paused = false;
       this.pauseBtn?.img.setTexture("g_pause");
+      this.readNow = true;
       this.runBeat(this.beat);
     } else if (this.mode === "choice") {
       const ch = this.episode.beats[this.beat].choice!;
-      speak(`${this.t(ch.ask)} ${ch.options.map((o, i) => `${["One", "Two", "Three", "Four"][i]}: ${this.t(o.t)}.`).join(" ")}`);
+      speak(`${this.t(ch.ask)} ${ch.options.map((o, i) => `${["One", "Two", "Three", "Four"][i]}: ${this.t(o.t)}.`).join(" ")}`, true, undefined, true);
     }
   }
 

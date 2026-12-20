@@ -3,7 +3,7 @@
 
 import Phaser from "phaser";
 import { BRAND_GREEN, DPR, FONT, RES, controls, persist, save, vibrate } from "./config";
-import { sfx } from "./audio";
+import { setVoice, sfx, speak } from "./audio";
 import { ART_PICS, EMOJI_FONT, EMOJI_PICS } from "./words";
 
 /** UI size unit in canvas pixels: comfortable on a small phone, not huge on a big screen. */
@@ -40,6 +40,19 @@ export function roundButton(
     onDown(p);
   });
   return { c, img };
+}
+
+/** Turns reading aloud on and off for every game (off by default). */
+export function voiceButton(scene: Phaser.Scene, x: number, y: number, size: number) {
+  const b = roundButton(scene, x, y, size, save.voice ? "g_voice" : "g_novoice", () => {
+    save.voice = !save.voice;
+    persist();
+    setVoice(save.voice);
+    b.img.setTexture(save.voice ? "g_voice" : "g_novoice");
+    if (save.voice) speak("Voice is on. I will read to you.");
+    else sfx.pop();
+  });
+  return b;
 }
 
 /** A rounded card that can be tapped. */

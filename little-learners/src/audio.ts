@@ -325,11 +325,23 @@ if ("speechSynthesis" in window) {
 }
 
 let speechId = 0;
+/** Speaking by itself is off by default (it surprised grown-ups on laptops); the 🔊 buttons always read. */
+let voiceOn = false;
+export function setVoice(on: boolean) {
+  voiceOn = on;
+  if (!on && "speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    duck(false);
+  }
+}
+export function voiceIsOn() {
+  return voiceOn;
+}
 /**
  * Say something out loud. `onDone` runs once, when speaking ends (or after a generous timer, because
  * iOS doesn't always report the end), and never if newer speech has taken over.
  */
-export function speak(text: string, interrupt = true, onDone?: () => void) {
+export function speak(text: string, interrupt = true, onDone?: () => void, force = false) {
   const id = ++speechId;
   let finished = false;
   const done = () => {
@@ -340,6 +352,11 @@ export function speak(text: string, interrupt = true, onDone?: () => void) {
   // If the device never reports the end of speech (some iPads), move on after about the time it takes to say it.
   if (onDone) window.setTimeout(done, 1200 + text.length * 80);
   if (!("speechSynthesis" in window)) return;
+  if (!voiceOn && !force) {
+    // Voice is off: stay quiet (stories still move on after the time it takes to read the words).
+    if (interrupt) speechSynthesis.cancel();
+    return;
+  }
   try {
     if (interrupt) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
