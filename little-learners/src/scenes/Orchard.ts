@@ -25,12 +25,13 @@ interface Problem {
   layout: "side" | "rows" | "none";
   perRow: number;
   story?: string; // word problems
+  pic?: string; // a picture for the story
   hint: string;
   yes: string;
 }
 
 const NAMES = ["Mia", "Leo", "Ava", "Sam", "Zara", "Noah", "Ivy", "Omar", "Lily", "Max", "Aria", "Ben"];
-const THINGS = [["apples", "apple"], ["stickers", "sticker"], ["marbles", "marble"], ["shells", "shell"], ["crayons", "crayon"], ["cookies", "cookie"]];
+const THINGS = [["apples", "🍎"], ["stickers", "⭐"], ["marbles", "🔮"], ["shells", "🐚"], ["crayons", "🖍️"], ["cookies", "🍪"]];
 const R = (a: number, b: number) => Phaser.Math.Between(a, b);
 const pickOne = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
 
@@ -101,12 +102,20 @@ export class Orchard extends MiniGame {
       if (L >= 4) k.push("sub");
       return k;
     }
-    const k: Kind[] = ["add", "sub"];
-    if (L >= 2) k.push("mul");
-    if (L >= 4) k.push("div", "missing");
-    if (L >= 5) k.push("word");
-    if (L >= 6) k.push("half", "mul");
-    return k;
+    // Big: each level brings in one new idea and keeps practising the ones before (see paths.ts).
+    const byLevel: Kind[][] = [
+      ["add", "sub"], // to 20
+      ["add", "sub", "add"], // tens and ones
+      ["mul", "add", "mul", "sub"], // 2, 5, 10 times tables
+      ["add", "sub", "mul"], // to 100 with carrying
+      ["mul", "missing", "mul", "add"], // all tables
+      ["div", "missing", "mul", "div"], // sharing
+      ["word", "div", "word", "mul"], // story problems
+      ["half", "word", "half", "missing"], // fractions
+      ["add", "sub", "word", "half"], // hundreds
+      ["add", "sub", "mul", "div", "missing", "word", "half"], // champion: everything
+    ];
+    return byLevel[Math.min(L, byLevel.length - 1)];
   }
 
   private makeProblem(): Problem {
@@ -124,12 +133,12 @@ export class Orchard extends MiniGame {
       }
       case "add": {
         // Little: within 5 then 10. Big: 10, 20, then two-digit, then three-digit.
-        const max = !big ? (L >= 3 ? 10 : 5) : L === 0 ? 10 : L <= 2 ? 20 : L <= 4 ? 100 : L <= 6 ? 200 : 1000;
+        const max = !big ? (L >= 3 ? 10 : 5) : L === 0 ? 20 : L <= 2 ? 99 : L <= 7 ? 100 : 1000;
         let a: number, b: number;
         if (max <= 20) {
-          a = R(1, max - 1);
-          b = R(1, max - a);
-        } else if (big && L === 3) {
+          a = R(big ? 4 : 1, max - (big ? 3 : 1));
+          b = R(big ? 2 : 1, max - a);
+        } else if (big && L <= 2) {
           // two-digit, no carrying
           a = R(1, 7) * 10 + R(0, 5);
           b = R(1, 8 - Math.floor(a / 10)) * 10 + R(0, 9 - (a % 10));
@@ -143,12 +152,12 @@ export class Orchard extends MiniGame {
           hint: draw ? "Almost! Count all the apples together." : "Almost! Add the ones, then add the tens.", yes: `Yes! ${word(a)} plus ${word(b)} is ${word(a + b)}!` };
       }
       case "sub": {
-        const max = !big ? 5 : L === 0 ? 10 : L <= 2 ? 20 : L <= 4 ? 100 : 1000;
+        const max = !big ? 5 : L === 0 ? 20 : L <= 2 ? 99 : L <= 7 ? 100 : 1000;
         let a: number, b: number;
         if (max <= 20) {
-          a = R(2, max);
+          a = R(big ? 8 : 2, max);
           b = R(1, a - 1);
-        } else if (L === 3) {
+        } else if (L <= 2) {
           a = R(3, 9) * 10 + R(4, 9);
           b = R(1, Math.floor(a / 10) - 1) * 10 + R(0, a % 10);
         } else {
@@ -163,7 +172,7 @@ export class Orchard extends MiniGame {
       case "mul": {
         const tables = L <= 2 ? [2, 5, 10] : L <= 3 ? [2, 3, 4, 5, 10] : [2, 3, 4, 5, 6, 7, 8, 9, 10];
         const b = pickOne(tables);
-        const a = R(2, L <= 3 ? 5 : L >= 7 ? 12 : 10);
+        const a = R(2, L <= 2 ? 6 : L <= 3 ? 8 : L >= 9 ? 12 : 10);
         const draw = a * b <= 30 && b <= 6;
         return { kind, eq: `${a} × ${b} = ?`, speech: `What is ${word(a)} times ${word(b)}?`, answer: a * b, options: options(a * b, nOpts),
           ...(draw ? { groups: Array.from({ length: a }, () => ({ count: b, faded: 0 })), layout: "rows" as const, perRow: b } : none),
@@ -171,7 +180,7 @@ export class Orchard extends MiniGame {
       }
       case "div": {
         const b = R(2, L >= 6 ? 10 : 5);
-        const q = R(2, L >= 6 ? 10 : 6);
+        const q = R(2, L >= 6 ? 10 : 8);
         const a = b * q;
         const draw = a <= 30 && q <= 6;
         return { kind, eq: `${a} ÷ ${b} = ?`, speech: `Share ${word(a)} apples into ${word(b)} equal groups. How many in each group?`, answer: q, options: options(q, nOpts),
@@ -180,7 +189,7 @@ export class Orchard extends MiniGame {
       }
       case "missing": {
         const add = Math.random() < 0.5;
-        const max = L >= 6 ? 100 : 20;
+        const max = L >= 7 ? 100 : L >= 5 ? 50 : 20;
         const a = R(1, max - 2), b = R(1, max - a);
         const eq = add ? `${a} + ? = ${a + b}` : `${a + b} − ? = ${a}`;
         return { kind, eq, speech: add ? `${word(a)} plus what makes ${word(a + b)}?` : `${word(a + b)} take away what leaves ${word(a)}?`, answer: b, options: options(b, nOpts), ...none,
@@ -188,22 +197,22 @@ export class Orchard extends MiniGame {
       }
       case "half": {
         const frac = pickOne([[2, "half"], [3, "a third"], [4, "a quarter"]] as const);
-        const whole = frac[0] * R(2, L >= 8 ? 12 : 6);
+        const whole = frac[0] * R(2, L >= 8 ? 12 : 8);
         const ans = whole / frac[0];
         return { kind, eq: `1/${frac[0]} of ${whole} = ?`, speech: `What is ${frac[1]} of ${word(whole)}?`, answer: ans, options: options(ans, nOpts), ...none,
           hint: `Almost! Share ${whole} into ${frac[0]} equal groups.`, yes: `Yes! ${frac[1]} of ${word(whole)} is ${word(ans)}!` };
       }
       case "word": {
         const who = pickOne(NAMES);
-        const [things] = pickOne(THINGS);
-        const t = R(0, L >= 7 ? 3 : 2);
+        const [things, pic] = pickOne(THINGS);
+        const t = R(0, 3);
         let story: string, answer: number;
         if (t === 0) {
-          const a = R(5, 40), b = R(3, 30);
+          const a = R(L >= 8 ? 120 : 15, L >= 8 ? 600 : 60), b = R(L >= 8 ? 50 : 6, L >= 8 ? 300 : 35);
           story = `${who} has ${a} ${things}. A friend gives ${who} ${b} more. How many ${things} does ${who} have now?`;
           answer = a + b;
         } else if (t === 1) {
-          const a = R(15, 60), b = R(3, a - 2);
+          const a = R(L >= 8 ? 200 : 25, L >= 8 ? 900 : 90), b = R(5, a - 5);
           story = `${who} has ${a} ${things} and gives away ${b}. How many ${things} are left?`;
           answer = a - b;
         } else if (t === 2) {
@@ -215,7 +224,7 @@ export class Orchard extends MiniGame {
           story = `${who} shares ${b * q} ${things} equally between ${b} friends. How many does each friend get?`;
           answer = q;
         }
-        return { kind, eq: "?", speech: story, story, answer, options: options(answer, nOpts), ...none, hint: "Almost! Read the story again. Tap the speaker to hear it.", yes: `Yes! The answer is ${word(answer)}!` };
+        return { kind, eq: "?", speech: story, story, pic, answer, options: options(answer, nOpts), ...none, hint: "Almost! Read the story again. Tap the speaker to hear it.", yes: `Yes! The answer is ${word(answer)}!` };
       }
     }
   }
@@ -320,9 +329,17 @@ export class Orchard extends MiniGame {
     if (p.story) {
       const fs = Math.min(30 * u, (pw - 60 * u) / 18);
       const t = label(this, 0, 0, p.story, fs, "#37474f", { wordWrap: { width: pw - 60 * u }, align: "center", lineSpacing: 6 * u }).setOrigin(0.5, 0);
-      ph = Math.min(maxPh, t.height + 50 * u);
+      const picH = p.pic && maxPh > t.height + 140 * u ? 70 * u : 0;
+      ph = Math.min(maxPh, t.height + 50 * u + picH);
       t.destroy();
-      body = (box) => box.add(label(this, 0, -ph / 2 + 24 * u, p.story!, fs, "#37474f", { wordWrap: { width: pw - 60 * u }, align: "center", lineSpacing: 6 * u }).setOrigin(0.5, 0));
+      body = (box) => {
+        if (picH) {
+          const e = label(this, 0, -ph / 2 + 16 * u + picH / 2, `${p.pic} ${p.pic} ${p.pic}`, picH * 0.62, "#37474f").setOrigin(0.5);
+          box.add(e);
+          this.tweens.add({ targets: e, angle: { from: -4, to: 4 }, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+        }
+        box.add(label(this, 0, -ph / 2 + 24 * u + picH, p.story!, fs, "#37474f", { wordWrap: { width: pw - 60 * u }, align: "center", lineSpacing: 6 * u }).setOrigin(0.5, 0));
+      };
     } else if (p.layout === "none") {
       ph = Math.min(maxPh, eqSize * 2.2);
       body = (box) => box.add(label(this, 0, 0, p.eq, eqSize, "#37474f").setOrigin(0.5));

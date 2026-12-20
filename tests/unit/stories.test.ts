@@ -1,12 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { EPISODES, FEEL_QUESTS, MOOD_EMOJI, SIZE_ITEMS, fill } from "../../little-learners/src/stories";
+import { EPISODES, FEEL_QUESTS, MOOD_EMOJI, SCENES, SIZE_ITEMS, UNITS, fill, unitOf } from "../../little-learners/src/stories";
 
 const ANIMALS = ["goat", "chicken", "cow", "sheep", "duck", "bunny", "frog"];
 
 describe("Brave Heart Theater stories (big explorers)", () => {
-  it("has ten stories with unique ids", () => {
-    expect(EPISODES.length).toBe(10);
+  it("has sixteen stories with unique ids", () => {
+    expect(EPISODES.length).toBe(16);
     expect(new Set(EPISODES.map((e) => e.id)).size).toBe(EPISODES.length);
+  });
+
+  it("puts every story in exactly one learning unit, in unit order", () => {
+    const ids = UNITS.flatMap((u) => u.ids);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(EPISODES.map((e) => e.id));
+    for (const ep of EPISODES) expect(UNITS[unitOf(ep.id)].ids).toContain(ep.id);
+  });
+
+  it("sets each story in a known scene", () => {
+    for (const ep of EPISODES) if (ep.scene) expect(SCENES, ep.id).toContain(ep.scene);
   });
 
   it("every story has one choice with exactly one good answer, and the choice is not the last beat", () => {
@@ -24,8 +35,8 @@ describe("Brave Heart Theater stories (big explorers)", () => {
   it("uses real animals, known moods and actions", () => {
     const acts = new Set(["hop", "angry", "breathe", "talk", "shake", "nod", "cry", "fall", "bump", "race", "rain", "sun", "hearts", "sparkle", "ring", "kick"]);
     for (const ep of EPISODES) {
-      expect(ANIMALS).toContain(ep.pal);
-      if (ep.pal2) expect(ANIMALS).toContain(ep.pal2);
+      expect([...ANIMALS, "kid"]).toContain(ep.pal);
+      if (ep.pal2) expect([...ANIMALS, "kid"]).toContain(ep.pal2);
       for (const b of ep.beats) {
         for (const m of [b.hero, b.pal, b.pal2]) if (m) expect(MOOD_EMOJI[m], ep.id).toBeTruthy();
         for (const a of (b.act ?? "").split(" ").filter(Boolean)) expect(acts.has(a.split(":")[0]), `${ep.id}: ${a}`).toBe(true);
@@ -37,7 +48,15 @@ describe("Brave Heart Theater stories (big explorers)", () => {
   it("practice questions have a valid answer", () => {
     for (const ep of EPISODES) {
       const p = ep.practice;
-      if (p.kind !== "pick") continue;
+      if (p.kind === "sort") {
+        expect(p.bins.length, ep.id).toBeGreaterThanOrEqual(2);
+        expect(p.items.length, ep.id).toBeGreaterThanOrEqual(6);
+        for (const it of p.items) expect(p.bins[it.bin], it.name).toBeTruthy();
+        // Each bin gets something to sort into it.
+        p.bins.forEach((_, i) => expect(p.items.some((it) => it.bin === i), ep.id).toBe(true));
+        continue;
+      }
+      if (p.kind !== "pick" && p.kind !== "turtle") continue;
       expect(p.qs.length, ep.id).toBeGreaterThanOrEqual(3);
       for (const q of p.qs) {
         expect(q.ok, q.q).toBeGreaterThanOrEqual(0);

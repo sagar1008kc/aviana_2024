@@ -289,10 +289,37 @@ export class UI extends Phaser.Scene {
     const u = this.u, m = q.math!;
     const row = this.add.container(0, ph / 2 + 56 * u);
     const g = this.add.graphics();
-    const total = m.op === "+" ? m.a + m.b : m.a;
-    const as = Math.min(46 * u, (pw * 0.9) / (total + 2.5));
+    const total = m.op === "+" ? m.a + m.b : m.op === "×" ? m.a * m.b : m.a;
     const items: Phaser.GameObjects.GameObject[] = [];
+    // Big sums would be too many apples: show them as rows of apples (×) or as a number sentence.
+    const drawn = total <= 12 || (m.op === "×" && m.a <= 5 && m.b <= 6);
+    const as = drawn ? Math.min(46 * u, (pw * 0.9) / ((m.op === "×" ? m.b : total) + 2.5)) : 56 * u;
     let x = 0;
+    if (!drawn || m.op === "×") {
+      let w = 0, h = as;
+      if (!drawn) {
+        const t = this.text(0, 0, `${m.a} ${m.op === "-" ? "−" : m.op} ${m.b} = ?`, 48 * u, "#37474f").setOrigin(0.5);
+        items.push(t);
+        w = t.width;
+      } else {
+        // m.a rows of m.b apples.
+        const s = Math.min(as, (110 * u) / m.a);
+        for (let r = 0; r < m.a; r++)
+          for (let c = 0; c < m.b; c++) {
+            const ap = this.add.image((c - (m.b - 1) / 2) * s * 1.05, (r - (m.a - 1) / 2) * s * 1.02, "apple");
+            ap.setScale(s / ap.width);
+            items.push(ap);
+          }
+        w = m.b * s * 1.05;
+        h = m.a * s * 1.02;
+      }
+      g.fillStyle(0xffffff, 0.85).fillRoundedRect(-w / 2 - 14 * u, -h / 2 - 10 * u, w + 28 * u, h + 20 * u, 20 * u);
+      row.add([g, ...items]);
+      row.y += (h - as) / 2;
+      p.add(row);
+      this.mathAnswers(p, q, ph / 2 + 56 * u + (h - as) + as / 2 + 30 * u + 35 * u);
+      return;
+    }
     const apple = (faded: boolean) => {
       const a = this.add.image(x, 0, "apple").setAlpha(faded ? 0.3 : 1);
       a.setScale(as / a.width);
@@ -318,8 +345,13 @@ export class UI extends Phaser.Scene {
     row.add([g, ...items]);
     p.add(row);
 
+    this.mathAnswers(p, q, ph / 2 + 56 * u + as / 2 + 30 * u + 35 * u);
+  }
+
+  private mathAnswers(p: C, q: Quest, y: number) {
+    const u = this.u, m = q.math!;
     const ab = 70 * u;
-    const answers = this.add.container(0, ph / 2 + 56 * u + as / 2 + 30 * u + ab / 2);
+    const answers = this.add.container(0, y);
     m.options.forEach((n, i) => {
       const cx = (i - 1) * (ab + 22 * u);
       const c = this.add.container(cx, 0);
@@ -328,6 +360,7 @@ export class UI extends Phaser.Scene {
       bg.fillStyle([0x81d4fa, 0xffcc80, 0xce93d8][i], 1).fillCircle(0, 0, ab / 2);
       bg.lineStyle(4 * u, 0xffffff, 1).strokeCircle(0, 0, ab / 2 - 2 * u);
       const t = this.text(0, 0, String(n), 40 * u, "#263238").setOrigin(0.5);
+      if (t.width > ab - 16 * u) t.setScale((ab - 16 * u) / t.width);
       c.add([bg, t]).setSize(ab, ab).setInteractive(new Phaser.Geom.Circle(ab / 2, ab / 2, ab / 2), Phaser.Geom.Circle.Contains);
       c.on("pointerdown", () => {
         vibrate(10);

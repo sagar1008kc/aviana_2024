@@ -337,7 +337,8 @@ export function speak(text: string, interrupt = true, onDone?: () => void) {
     finished = true;
     if (id === speechId) onDone?.();
   };
-  if (onDone) window.setTimeout(done, 1800 + text.length * 90);
+  // If the device never reports the end of speech (some iPads), move on after about the time it takes to say it.
+  if (onDone) window.setTimeout(done, 1200 + text.length * 80);
   if (!("speechSynthesis" in window)) return;
   try {
     if (interrupt) speechSynthesis.cancel();
