@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import "@fontsource-variable/fredoka";
 import { DPR, save } from "./config";
 import { installAudioUnlock } from "./audio";
+import { loadAnalytics } from "./track";
 import { Boot } from "./scenes/Boot";
 import { Hub } from "./scenes/Hub";
 import { Bubbles } from "./scenes/Bubbles";
@@ -62,3 +63,5 @@ async function start() {
 }
 
 void start();
+
+loadAnalytics();

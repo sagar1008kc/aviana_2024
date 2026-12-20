@@ -9,6 +9,7 @@ import { clearAll, getProfile, saveProfile } from "@/lib/db";
 import { createBackup, downloadJson, parseBackup, restoreBackup, type ParseResult } from "@/lib/backup";
 import { clearPreferences, readPreferences, writePreferences, type Preferences } from "@/lib/preferences";
 import { localDateKey } from "@/lib/dates";
+import { analyticsConfigured, countingThisDevice, setCountingThisDevice } from "@/lib/analytics";
 import type { Profile } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { Dialog, Loading, PageTitle } from "@/components/ui";
@@ -38,6 +39,18 @@ function Section({ id, title, children }: { id?: string; title: string; children
       <h2 id={`${id ?? title}-h`} className="text-2xl font-bold">{title}</h2>
       {children}
     </section>
+  );
+}
+
+/** Lets a grown-up (or the site owner) stop this device from being counted in the visit statistics. */
+function CountToggle() {
+  const [on, setOn] = useState(true);
+  useEffect(() => { setOn(countingThisDevice()); }, []);
+  return (
+    <label className="flex items-center gap-3 font-bold">
+      <input type="checkbox" className="h-6 w-6 accent-grape-600" checked={on} onChange={(e) => { setCountingThisDevice(e.target.checked); setOn(e.target.checked); }} />
+      Include this device in anonymous visit statistics
+    </label>
   );
 }
 
@@ -168,7 +181,9 @@ export default function Settings() {
           <li>The optional name for certificates is the only name the app asks for. Children should not enter personal details such as full names, addresses or phone numbers.</li>
           <li>Safety lessons never ask children to type or save personal details. &ldquo;Read to me&rdquo; uses voices built into the device.</li>
           <li>Some pages link to other websites, such as Amazon and YouTube, which have their own terms and privacy policies.</li>
+          {analyticsConfigured() && <li>Anonymous visit statistics (no cookies, no names) help us see which games and lessons are used, so we can make them better.</li>}
         </ul>
+        {analyticsConfigured() && <CountToggle />}
         <p className="mt-3 text-ink-soft">How the site works may change over time. The <Link className="link" href="/legal/">Terms &amp; Privacy</Link> page explains how information is handled and is updated when anything changes.</p>
       </Section>
 

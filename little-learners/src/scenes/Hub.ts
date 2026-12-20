@@ -3,6 +3,7 @@ import { AGE_LABEL, DPR, FONT, cleanName, heroKey, persist, playerName, progress
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { backdrop, label, panel, roundButton, starPill, unit } from "../kit";
 import { EPISODES } from "../stories";
+import { playing, stopPlaying, track } from "../track";
 
 interface GameCard {
   key: string;
@@ -79,6 +80,7 @@ export class Hub extends Phaser.Scene {
 
   create() {
     this.leaving = false;
+    stopPlaying(); // back at the hub: send the time spent in the last game
     this.build();
     const onResize = () => this.build();
     this.scale.on("resize", onResize);
@@ -206,6 +208,7 @@ export class Hub extends Phaser.Scene {
         }
         save.age = o.age;
         persist();
+        track("ll_age", { age: o.age });
         sfx.chime();
         vibrate(12);
         if (o.age === "big" && !save.player) {
@@ -425,6 +428,7 @@ export class Hub extends Phaser.Scene {
     const name = cleanName(nameInput?.value ?? pendingName);
     save.player = { kind: pendingKind, name };
     persist();
+    track("ll_explorer", { kind: pendingKind, named: !!name });
     removeNameInput();
     stage = "games";
     sfx.success();
@@ -562,6 +566,8 @@ export class Hub extends Phaser.Scene {
     sfx.pop();
     vibrate(12);
     speak(gm.say);
+    track("ll_game_open", { game: gm.key, age: save.age });
+    playing(gm.key);
     this.tweens.add({ targets: c, scale: 1.08, duration: 160, yoyo: true });
     this.time.delayedCall(380, () => {
       if (gm.key === "Meadow") {

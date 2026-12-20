@@ -3,6 +3,7 @@ import { BRAND_GREEN, COLOR_HEX, DPR, FONT, RES, controls, persist, playerName, 
 import { goHome, label, panel } from "../kit";
 import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { QuestManager, flowerInfo, type Quest } from "../learn";
+import { track } from "../track";
 import { rainSound, setMusic, sfx, speak, unlockAudio } from "../audio";
 
 type C = Phaser.GameObjects.Container;
@@ -359,6 +360,7 @@ export class UI extends Phaser.Scene {
     const q = this.qm.quest;
     if (!q) return;
     save.quests++;
+    track("ll_meadow_quest", { kind: q.kind, age: save.age });
     this.buildPanel(q);
     this.game.events.emit("mood", this.qm.mood());
     sfx.success();

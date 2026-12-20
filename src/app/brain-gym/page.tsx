@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GYM_ACTIVITIES, IMAGINE_PROMPTS, MEMORY_TILES, logicRounds, oddRounds, patternRounds, wordRounds, type MCRound } from "@/content/brain-gym";
+import { track } from "@/lib/analytics";
 import { addBrainGymResult, getProfile, listBrainGymResults } from "@/lib/db";
 import { localDateKey } from "@/lib/dates";
 import { randomId } from "@/lib/random";
@@ -235,6 +236,7 @@ function GymInner() {
     setDone({ score, total });
     if (!activity) return;
     await addBrainGymResult({ id: `gym_${randomId(10)}`, activity: activity.id, date: localDateKey(), score, total, durationMs: Date.now() - started.current, createdAt: Date.now() });
+    track("brain_gym", { activity: activity.id, score, total, seconds: Math.round((Date.now() - started.current) / 1000) });
     reload();
   };
 

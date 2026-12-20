@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, playerName, progressOf, save, vibrate } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
+import { track } from "../track";
 import { addStars, backdrop, confetti, goHome, label, roundButton, sparkles, starPill, unit } from "../kit";
 
 export interface Area {
@@ -187,6 +188,7 @@ export abstract class MiniGame extends Phaser.Scene {
       levelUp = true;
     }
     save.progress[`${key}:${save.age}`] = p;
+    if (levelUp) track("ll_level_up", { game: key, level: p.level, age: save.age });
     addStars(stars + (levelUp ? 3 : 0), key);
     this.pill?.refresh();
     this.drawLevel();
