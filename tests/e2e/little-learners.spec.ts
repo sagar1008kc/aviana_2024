@@ -69,8 +69,58 @@ test("Little Learners: age picker first, then every game opens at every level wi
   await name.press("Enter");
   await expect(name).toHaveCount(0);
   expect(await page.evaluate(() => (window as unknown as { __llSave: { player?: unknown } }).__llSave.player)).toEqual({ kind: "girl", name: "Aviana" });
-  // Now the seven game cards are shown.
-  await expect.poll(() => page.evaluate(() => (window as W).__game!.scene.getScene("Hub").children.list.filter((o) => o.type === "Container" && o.input && o.width > 100).length)).toBeGreaterThanOrEqual(7);
+  // Now the game cards are shown: seven, plus Brave Heart Theater for big explorers.
+  await expect.poll(() => page.evaluate(() => (window as W).__game!.scene.getScene("Hub").children.list.filter((o) => o.type === "Container" && o.input && o.width > 100).length)).toBeGreaterThanOrEqual(8);
+
+  // Brave Heart Theater: every story opens; one plays through its choice, lesson and practice to the reward.
+  type St = { mode: string; beat: number; startEpisode(i: number): void; skipBeat(good?: boolean): void; finishPractice(): void; startPractice(): void };
+  await page.evaluate(() => {
+    const g = (window as W).__game!;
+    for (const s of g.scene.getScenes(true)) g.scene.stop(s.scene.key);
+    g.scene.start("Stories");
+  });
+  await page.waitForFunction(() => (window as W).__game!.scene.isActive("Stories"));
+  for (let i = 0; i < 10; i++) {
+    await page.evaluate((i) => {
+      const s = (window as W).__game!.scene.getScene("Stories") as unknown as St;
+      s.startEpisode(i);
+      s.skipBeat();
+      s.skipBeat();
+      s.skipBeat();
+    }, i);
+    await page.waitForTimeout(250);
+  }
+  const before = await page.evaluate(() => (window as unknown as { __llSave: { stars: number } }).__llSave.stars);
+  await page.evaluate(() => ((window as W).__game!.scene.getScene("Stories") as unknown as St).startEpisode(0));
+  // Skip through the story, answering the choice well; the good answer's reason is said before it goes on.
+  await expect.poll(() => page.evaluate(() => {
+    const s = (window as W).__game!.scene.getScene("Stories") as unknown as St;
+    if (s.mode === "choice") s.skipBeat(true);
+    else if (s.mode === "play") s.skipBeat();
+    return s.mode;
+  }), { timeout: 25_000, intervals: [100] }).toBe("end");
+  await page.evaluate(() => {
+    const s = (window as W).__game!.scene.getScene("Stories") as unknown as St;
+    s.startPractice();
+    s.finishPractice();
+  });
+  expect(await page.evaluate(() => ((window as W).__game!.scene.getScene("Stories") as unknown as St).mode)).toBe("done");
+  expect(await page.evaluate(() => (window as unknown as { __llSave: { stars: number } }).__llSave.stars)).toBeGreaterThan(before);
+
+  // Big explorers' Magic Meadow has helping quests: the first one asks you to help a friend with a feeling.
+  await page.evaluate(() => {
+    const w = window as unknown as W & { __llSave: { quests: number } };
+    w.__llSave.quests = 0;
+    const g = w.__game!;
+    for (const s of g.scene.getScenes(true)) g.scene.stop(s.scene.key);
+    g.scene.start("Sky");
+    g.scene.start("World");
+    g.scene.start("UI");
+  });
+  await page.waitForFunction(() => (window as W).__game!.scene.isActive("UI"));
+  await expect.poll(() => page.evaluate(() => ((window as W).__game!.scene.getScene("UI") as unknown as { qm: { quest?: { kind: string } } }).qm.quest?.kind), { timeout: 15_000 }).toBe("feel");
+  await page.evaluate(() => ((window as W).__game!.scene.getScene("UI") as unknown as { openHelp(): void }).openHelp());
+  await page.waitForTimeout(300);
 
   for (const age of ["little", "big"]) {
     for (const key of ["Bubbles", "Orchard", "Memory", "Spell", "Patterns", "Clock"]) {

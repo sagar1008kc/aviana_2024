@@ -3,6 +3,7 @@ import { controls, heroKey, DPR, GRASS_TOP, GROUND_Y, RES, WORLD_H, WORLD_W, vib
 import { ANIMALS, THINGS, butterflyInfo, flowerInfo } from "../learn";
 import { FLOWER_COLOR_NAMES } from "../art";
 import { sfx } from "../audio";
+import { EMOJI_FONT } from "../words";
 
 type Img = Phaser.GameObjects.Image;
 
@@ -47,6 +48,11 @@ export class World extends Phaser.Scene {
   private night = false;
   private playing = false;
   private bendT = 0;
+  /** One of each animal, so a helping quest can show a feeling over it. */
+  private animalByKey: Record<string, Img> = {};
+  private moodTag?: Phaser.GameObjects.Container;
+  private moodTarget?: Img;
+  private moodDir = 0;
 
   constructor() {
     super("World");
@@ -58,6 +64,10 @@ export class World extends Phaser.Scene {
     this.stars = [];
     this.fireflies = [];
     this.rainbows = [];
+    this.animalByKey = {};
+    this.moodTag = undefined;
+    this.moodTarget = undefined;
+    this.moodDir = 0;
     this.night = false;
     this.playing = true;
     this.wasGround = true;
@@ -108,6 +118,7 @@ export class World extends Phaser.Scene {
       ["toggleNight", () => this.setNight(!this.night)],
       ["rain", (seconds: number) => this.afterRain(seconds)],
       ["cheer", () => this.cheer()],
+      ["mood", (m: { animal: string; emoji: string } | null) => this.showMood(m)],
     ];
     for (const [e, fn] of handlers) ev.on(e, fn);
     this.events.once("shutdown", () => {
@@ -263,6 +274,7 @@ export class World extends Phaser.Scene {
       const a = this.img(x, y, key, scale);
       this.learnable(a, ANIMALS[key], { pixel: true, wiggle: "hop" });
       this.wander(a, range, speed);
+      this.animalByKey[key] ??= a;
       return a;
     };
     add("goat", 720, 676, [560, 960], 55);
@@ -273,8 +285,10 @@ export class World extends Phaser.Scene {
     const duck = this.img(3000, 700, "duck", 0.75, 680);
     this.learnable(duck, ANIMALS.duck, { pixel: true, wiggle: "hop" });
     this.wander(duck, [2890, 3220], 35, false);
+    this.animalByKey.duck = duck;
     const frog = this.img(3265, 712, "frog", 0.75, 712);
     this.learnable(frog, ANIMALS.frog, { pixel: true, wiggle: "hop" });
+    this.animalByKey.frog = frog;
     this.time.addEvent({ delay: 3800, loop: true, callback: () => this.tweens.add({ targets: frog, y: 680, duration: 200, yoyo: true, ease: "Quad.out" }) });
     add("bunny", 3720, 692, [3560, 3960], 80, 0.85);
     add("goat", 4300, 670, [4200, 4360], 45, 0.8);
@@ -427,6 +441,28 @@ export class World extends Phaser.Scene {
     this.sparkles.explode(24, this.hero.x, this.hero.y - 80);
   }
 
+  /** A feeling bubble over the animal a helping quest is about (null clears it). */
+  private showMood(m: { animal: string; emoji: string } | null) {
+    this.moodTag?.destroy();
+    this.moodTag = undefined;
+    this.moodTarget = m ? this.animalByKey[m.animal] : undefined;
+    // Clear the old arrow; the next frame points to the new friend if they're off screen.
+    this.game.events.emit("moodDir", (this.moodDir = 0));
+    if (!m || !this.moodTarget) return;
+    const c = this.add.container(0, 0).setDepth(5200);
+    const g = this.add.graphics();
+    g.fillStyle(0x000000, 0.12).fillCircle(0, 4, 38);
+    g.fillStyle(0xffffff, 1).fillCircle(0, 0, 38);
+    g.fillTriangle(-10, 32, 10, 32, 0, 52);
+    g.lineStyle(4, 0xf06292, 1).strokeCircle(0, 0, 38);
+    const t = this.add.text(0, 0, m.emoji, { fontFamily: EMOJI_FONT, fontSize: "46px", padding: { top: 6, bottom: 6 } }).setOrigin(0.5);
+    c.add([g, t]);
+    c.setScale(0.2);
+    this.tweens.add({ targets: c, scale: 1, duration: 350, ease: "Back.out" });
+    this.tweens.add({ targets: t, angle: { from: -8, to: 8 }, duration: 700, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+    this.moodTag = c;
+  }
+
   // ---------- every frame ----------
 
   update(time: number, dt: number) {
@@ -481,6 +517,15 @@ export class World extends Phaser.Scene {
     const bob = onGround && moving ? Math.abs(Math.sin(time / 70)) * 4 : 0;
     const feet = this.heroBody.y + 59;
     this.hero.setPosition(this.heroBody.x, feet + 5 - bob).setDepth(feet >= 630 ? feet : 900);
+
+    // The feeling bubble follows its animal; tell the UI which way to walk when it's off screen.
+    if (this.moodTag && this.moodTarget) {
+      const a = this.moodTarget;
+      this.moodTag.setPosition(a.x, a.y - a.displayHeight - 50);
+      const view = this.cameras.main.worldView;
+      const dir = a.x < view.x + 20 ? -1 : a.x > view.right - 20 ? 1 : 0;
+      if (dir !== this.moodDir) this.game.events.emit("moodDir", (this.moodDir = dir));
+    }
 
     // Stars
     for (const s of this.stars.slice()) {

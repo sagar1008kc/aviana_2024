@@ -9,7 +9,23 @@ and linked from the site header.
   (kept only on this device). The girl explorer has a high ponytail and a lavender sweater; her round portrait is
   `src/assets/girl-avatar.webp`. The name is shown on the home screen and the Meadow, and the voice cheers them on
   by name ("Level up, Aviana!").
-- Seven games: Magic Meadow, Bubble Letters, Apple Orchard, Memory Match, Spell It, Shape Patterns and Tick Tock Time.
+- Seven games: Magic Meadow, Bubble Letters, Apple Orchard, Memory Match, Spell It, Shape Patterns and Tick Tock Time,
+  plus **Brave Heart Theater** for Big explorers only.
+- **Brave Heart Theater** (Big, 6–10): ten short animated stories about feelings and good choices, starring the
+  player's own explorer and the meadow animals on a little curtain stage, with spoken narration and captions
+  (pause, replay, skip). Each story stops for a choice ("What should Aviana do?"): a poor choice is gently explained,
+  a good one continues the story. Each ends with a lesson to remember and a practice game:
+  - The Tumbling Tower (anger: Stop · Breathe · Think · Talk), The Rainy Picnic (staying flexible: big or little problem?),
+    Wait for It! (self-control: first wait, then treat), Whole Body Listening (respect), The Big Race (being a good sport),
+    Oops, I'm Sorry (honesty), Tricky Shoelaces (never give up: "I can't do it… yet!"), The New Friend (kindness),
+    Screen Time Stop (self-discipline), Brave First Swim (worry and courage).
+  - Practice games: press-and-hold balloon breathing, "big problem or little problem?", red light / green light
+    (waiting for green), and quick "which is the respectful / honest / growth-mindset choice?" questions.
+  - The stories are plain data in `src/stories.ts`; `{N}` and `{he}`/`{his}`/`{him}`/`{self}` are filled with the player's
+    name and explorer.
+- In the **Magic Meadow**, Big explorers also get helping quests: a friend shows a feeling (sad, worried, lonely,
+  frustrated, scared…) with a bubble over its head and an arrow at the screen edge pointing the way. Tap the friend and choose
+  a kind thing to say; calm a grumpy friend with dragon breathing; or plant flowers to cheer a friend up.
 - Every game (except the Meadow, which has its own quests) has **levels**: 5 rounds per level, a level-up party and
   3 bonus stars, and new kinds of rounds as the level grows. Levels are kept per game and per age.
   - Bubble Letters: letters, numbers, vowels, sight words; for Big also rhymes, opposites, even/odd, multiples and spotting the right spelling.

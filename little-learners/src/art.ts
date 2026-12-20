@@ -814,6 +814,15 @@ function glyphs(): Art[] {
       <rect x="72" y="12" width="46" height="46" rx="4" fill="#1e88e5" stroke="#37474f" stroke-width="3"/>
       <circle cx="36" cy="88" r="24" fill="#fdd835" stroke="#37474f" stroke-width="3"/>
       <path d="M95,64 L101,80 L118,81 L105,92 L109,109 L95,100 L81,109 L85,92 L72,81 L89,80 Z" fill="#43a047" stroke="#37474f" stroke-width="3" stroke-linejoin="round"/>`) },
+    g("g_pause", `<rect x="16" y="12" width="11" height="40" rx="4" fill="${G}"/><rect x="37" y="12" width="11" height="40" rx="4" fill="${G}"/>`),
+    g("g_playg", `<path d="M20,10 L54,32 L20,54 Z" fill="${G}" stroke="${G}" stroke-width="4" stroke-linejoin="round"/>`),
+    { key: "ic_theater", w: 140, h: 120, svg: svg(140, 120, `<rect x="6" y="8" width="128" height="106" rx="14" fill="#fff3e0" stroke="#6d4c41" stroke-width="5"/>
+      <path d="M10,12 H44 Q36,60 46,110 H10 Z" fill="#c62828"/><path d="M130,12 H96 Q104,60 94,110 H130 Z" fill="#c62828"/>
+      <path d="M22,14 Q20,60 26,108 M118,14 Q120,60 114,108" stroke="#8e1515" stroke-width="4" fill="none"/>
+      <rect x="8" y="8" width="124" height="16" rx="6" fill="#c62828"/><path d="M8,24 L132,24" stroke="#ffca28" stroke-width="5" stroke-dasharray="7 5"/>
+      <path d="M70,98 C40,78 46,50 62,52 C66,52 69,55 70,59 C71,55 74,52 78,52 C94,50 100,78 70,98 Z" fill="#ec407a" stroke="#ad1457" stroke-width="3"/>
+      <circle cx="63" cy="70" r="2.6" fill="#4a148c"/><circle cx="77" cy="70" r="2.6" fill="#4a148c"/><path d="M63,78 Q70,84 77,78" stroke="#4a148c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M58,58 Q60,56 63,57" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`) },
     g("g_play", `<path d="M20,10 L54,32 L20,54 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`),
   ];
 }
