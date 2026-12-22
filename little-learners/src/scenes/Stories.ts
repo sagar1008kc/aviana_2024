@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { DPR, heroKey, persist, player, playerName, save, vibrate } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
-import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit, voiceButton } from "../kit";
+import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
 import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { track } from "../track";
 import { EPISODES, MOOD_EMOJI, SIZE_ITEMS, UNITS, fill, unitOf, type Beat, type Choice, type Episode, type Mood, type PickQ, type Prop, type SortItem } from "../stories";
@@ -148,11 +148,10 @@ export class Stories extends Phaser.Scene {
       music.img.setTexture(save.music ? "g_music" : "g_mute");
     });
     music.c.setDepth(30);
-    voiceButton(this, m + 170 * u, m + 30 * u, 60 * u).c.setDepth(30);
     this.pill = starPill(this, 0, m, u);
     this.pill.c.setX(W - m - this.pill.w).setDepth(30);
     if (!menu) {
-      const left = m + 210 * u, right = W - m - this.pill.w - 12 * u;
+      const left = m + 140 * u, right = W - m - this.pill.w - 12 * u;
       const title = `${this.episode.icon}  ${this.episode.title}`;
       const t = label(this, (left + right) / 2, m + 30 * u, title, 26 * u, "#4a148c", { stroke: "#ffffff", strokeThickness: 6 * u }).setOrigin(0.5).setDepth(30);
       if (t.width > right - left) t.setScale((right - left) / t.width);
@@ -549,7 +548,7 @@ export class Stories extends Phaser.Scene {
     this.setCaption(text);
     this.transition(prev, cur, b, tok);
     if (this.paused) return;
-    // The 🔊 button reads aloud even when the voice setting is off.
+    // Only the 🔊 button reads aloud.
     const force = this.readNow;
     this.readNow = false;
     if (b.choice) {
@@ -623,7 +622,12 @@ export class Stories extends Phaser.Scene {
     this.advance();
   }
 
+  /** The 🔊 button: read this line aloud, or stop reading if it is already reading (the story carries on). */
   private replay() {
+    if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) {
+      speechSynthesis.cancel();
+      return;
+    }
     if (this.mode === "play") {
       this.paused = false;
       this.pauseBtn?.img.setTexture("g_pause");

@@ -62,25 +62,40 @@ export function QuestHome() {
       <section aria-labelledby="subj-h">
         <h2 id="subj-h" className="mb-1 text-2xl font-bold">Choose a subject</h2>
         <p className="mb-4 text-ink-soft">Tap a subject to pick your level.</p>
-        {(["core", "additional"] as const).map((cat) => (
-          <div key={cat} className="mb-5">
-            <p className="eyebrow mb-2">{cat === "core" ? "Core subjects" : "More adventures"}</p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {SUBJECTS.filter((s) => s.category === cat).map((s) => {
-                const ready = LEVELS.some((l) => hasBank(s.id, l.grade));
-                const done = LEVELS.filter((l) => completionStatus(attempts, s.id, l.grade) === "completed").length;
-                return (
-                  <button key={s.id} type="button" aria-haspopup="dialog" onClick={() => openPicker(s.id)}
-                    className={`flex min-h-28 flex-col items-start gap-2 rounded-blob border-2 p-4 text-left transition ${ready ? "border-ink bg-white shadow-pop-sm hover:-translate-y-0.5" : "border-paper-line bg-white/70 hover:border-ink"}`}>
-                    <SubjectIcon subject={s} size={22} />
-                    <span className="font-display text-lg font-semibold leading-tight">{s.shortName}</span>
-                    <span className={`text-xs font-bold ${ready ? "text-mint-700" : "text-ink-mute"}`}>{!ready ? "Coming soon" : done ? `● ${done} level${done === 1 ? "" : "s"} done` : "● Levels ready"}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+        {(() => {
+          const ready = SUBJECTS.filter((s) => LEVELS.some((l) => hasBank(s.id, l.grade)));
+          const soon = SUBJECTS.filter((s) => !ready.includes(s));
+          const bright: Record<string, string> = { grape: "bg-grape-100", coral: "bg-coral-100", mint: "bg-mint-100", sky: "bg-sky-100" };
+          return (
+            <>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {ready.map((s) => {
+                  const levels = LEVELS.filter((l) => hasBank(s.id, l.grade)).map((l) => l.grade);
+                  const done = LEVELS.filter((l) => completionStatus(attempts, s.id, l.grade) === "completed").length;
+                  return (
+                    <button key={s.id} type="button" aria-haspopup="dialog" onClick={() => openPicker(s.id)}
+                      className={`flex min-h-32 flex-col items-start gap-2 rounded-blob border-2 border-ink p-5 text-left shadow-pop transition hover:-translate-y-0.5 ${bright[s.color] ?? "bg-white"}`}>
+                      <SubjectIcon subject={s} size={26} />
+                      <span className="font-display text-2xl font-semibold leading-tight">{s.shortName}</span>
+                      <span className="text-sm font-bold text-ink-soft">{levels.length === 1 ? "Level" : "Levels"} {levels.join(", ")}</span>
+                      <span className="text-xs font-bold text-mint-700">{done ? `● ${done} level${done === 1 ? "" : "s"} done` : "● Ready to play"}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="eyebrow mb-2 mt-6">Coming soon</p>
+              <ul className="flex flex-wrap gap-2">
+                {soon.map((s) => (
+                  <li key={s.id}>
+                    <button type="button" aria-haspopup="dialog" onClick={() => openPicker(s.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-paper-line bg-white/80 px-3 text-sm font-bold text-ink-soft hover:border-ink">
+                      <SubjectIcon subject={s} size={16} /> {s.shortName}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          );
+        })()}
       </section>
 
       {picked && <LevelPicker subject={picked} attempts={attempts} open onClose={closePicker} />}

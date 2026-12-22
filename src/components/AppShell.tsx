@@ -71,17 +71,17 @@ function useDailyHref() {
   return href;
 }
 
-/** Floating Daily Challenge button, bottom-right on every screen size. */
+/** Floating Daily Challenge button, bottom-right on every screen size. The label shows only where it fits in the side margin, so it never covers cards. */
 function DailyChallengeFab() {
   const href = useDailyHref();
   return (
     <Link href={href} aria-label="Daily Challenge"
-      className="no-print group fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-3 z-30 flex items-center gap-2 rounded-full border-2 border-ink bg-sun-500 p-1.5 shadow-pop transition hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none lg:bottom-6 lg:right-6 lg:pr-5">
+      className="no-print group fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-3 z-30 flex items-center gap-2 rounded-full border-2 border-ink bg-sun-500 p-1.5 shadow-pop transition hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none lg:bottom-6 lg:right-6 2xl:pr-5">
       <span className="grid h-12 w-12 place-items-center rounded-full bg-white/70">
         <Icon name="star" size={28} className="animate-twinkle text-ink" />
       </span>
-      <span className="hidden font-display text-lg font-semibold text-ink lg:inline" aria-hidden="true">Daily Challenge</span>
-      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full border-2 border-ink bg-coral-600 px-1.5 text-[11px] font-extrabold uppercase leading-4 text-white lg:hidden" aria-hidden="true">Daily</span>
+      <span className="hidden font-display text-lg font-semibold text-ink 2xl:inline" aria-hidden="true">Daily Challenge</span>
+      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full border-2 border-ink bg-coral-600 px-1.5 text-[11px] font-extrabold uppercase leading-4 text-white 2xl:hidden" aria-hidden="true">Daily</span>
     </Link>
   );
 }

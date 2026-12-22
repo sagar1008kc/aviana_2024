@@ -5,7 +5,8 @@ test("Little Learners: next to the logo on phones, just before More on desktop; 
   page.on("pageerror", (e) => errors.push(e.message));
 
   await page.goto("/");
-  const link = page.getByRole("link", { name: "Little Learners" }).filter({ visible: true });
+  // The header link (the home page also has Little Learners cards further down).
+  const link = page.getByRole("banner").getByRole("link", { name: "Little Learners" }).filter({ visible: true });
   await expect(link).toHaveCount(1);
   if (info.project.name === "mobile") {
     // In the header, on one line, level with the logo.

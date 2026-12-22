@@ -108,6 +108,22 @@ test.describe("Explore mode and Learning Lab", () => {
   });
 });
 
+test("new levels open and play: Math 2, Math 4 and English 2, with a lesson for English", async ({ page }) => {
+  for (const [subject, grade] of [["math", 2], ["math", 4], ["ela", 2]] as const) {
+    await page.goto(`/quest/play/?new=explore&subject=${subject}&grade=${grade}`);
+    await expect(page.getByText("Untimed")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Question 1 of \d+/ })).toBeVisible();
+    await answerCurrent(page);
+    await page.getByRole("button", { name: "Check answer" }).click();
+    await expect(page.getByText(/Brilliant!|Good try/)).toBeVisible();
+  }
+  await page.goto("/learn/skill/?id=g2e.reading");
+  await expect(page.getByRole("heading", { name: "Reading for meaning" })).toBeVisible();
+  for (const h of ["What it means", "See an example", "Try it yourself", "Mini quiz"]) {
+    await expect(page.getByRole("heading", { name: h })).toBeVisible();
+  }
+});
+
 test("quest home: tapping a subject opens the level picker", async ({ page }) => {
   await page.goto("/quest/");
   await page.getByRole("button", { name: /Math/ }).first().click();

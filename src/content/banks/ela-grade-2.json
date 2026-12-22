@@ -1,0 +1,1683 @@
+{
+ "subject": "ela",
+ "grade": 2,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "hand-authored, structurally validated",
+  "notes": "Recommend literacy-educator review before wide release."
+ },
+ "questions": [
+  {
+   "id": "ela-g2-phonics-d1-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word has the same vowel sound as \"rain\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "train"
+    },
+    {
+     "id": "b",
+     "text": "ran"
+    },
+    {
+     "id": "c",
+     "text": "rice"
+    },
+    {
+     "id": "d",
+     "text": "run"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The letters \"ai\" in rain and train make the long A sound you hear in their names.",
+   "hint": "Say each word slowly. Which one sounds like \"ay\"?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-phonics-d1-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word begins with the \"sh\" sound?",
+   "options": [
+    {
+     "id": "a",
+     "text": "shell"
+    },
+    {
+     "id": "b",
+     "text": "sell"
+    },
+    {
+     "id": "c",
+     "text": "chin"
+    },
+    {
+     "id": "d",
+     "text": "thin"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"sh\" is two letters that make one sound, like in shell, ship and shoe.",
+   "hint": "Say \"shhh\" like you are in a library.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-phonics-d1-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word rhymes with \"night\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "light"
+    },
+    {
+     "id": "b",
+     "text": "nice"
+    },
+    {
+     "id": "c",
+     "text": "net"
+    },
+    {
+     "id": "d",
+     "text": "nap"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Night and light both end with \"-ight\", so they rhyme.",
+   "hint": "Rhyming words sound the same at the end.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-phonics-d2-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many syllables (beats) are in the word \"butterfly\"?",
+   "answer": {
+    "kind": "number",
+    "value": 3
+   },
+   "explanation": "But-ter-fly: clap once for each beat. That is 3 syllables.",
+   "hint": "Clap your hands as you say the word.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-phonics-d2-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Add a silent e to \"kit\". What new word do you make?",
+   "options": [
+    {
+     "id": "a",
+     "text": "kite"
+    },
+    {
+     "id": "b",
+     "text": "kitten"
+    },
+    {
+     "id": "c",
+     "text": "kits"
+    },
+    {
+     "id": "d",
+     "text": "kid"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A silent e at the end makes the vowel say its name: kit becomes kite.",
+   "hint": "The silent e makes the i say its name.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-phonics-d2-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What does \"un\" mean in the word \"unhappy\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "not"
+    },
+    {
+     "id": "b",
+     "text": "again"
+    },
+    {
+     "id": "c",
+     "text": "very"
+    },
+    {
+     "id": "d",
+     "text": "before"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The prefix un- means \"not\". Unhappy means not happy.",
+   "hint": "Think of unlock, untie and unkind.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-phonics-d3-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word has the same vowel sound as \"boat\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "snow"
+    },
+    {
+     "id": "b",
+     "text": "cow"
+    },
+    {
+     "id": "c",
+     "text": "book"
+    },
+    {
+     "id": "d",
+     "text": "bat"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"oa\" in boat and \"ow\" in snow both make the long O sound. Different letters can spell the same sound!",
+   "hint": "Listen for the \"oh\" sound.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-phonics-d3-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Foundational skills",
+   "objective": "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.",
+   "skill": "g2e.phonics",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word means \"to read again\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "reread"
+    },
+    {
+     "id": "b",
+     "text": "unread"
+    },
+    {
+     "id": "c",
+     "text": "reader"
+    },
+    {
+     "id": "d",
+     "text": "reading"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The prefix re- means \"again\", so reread means read again.",
+   "hint": "Think of redo and retell.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.2.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d1-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word means the OPPOSITE of \"hot\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "cold"
+    },
+    {
+     "id": "b",
+     "text": "warm"
+    },
+    {
+     "id": "c",
+     "text": "sunny"
+    },
+    {
+     "id": "d",
+     "text": "big"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Hot and cold are opposites (antonyms).",
+   "hint": "Think of ice.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d1-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word means almost the SAME as \"happy\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "glad"
+    },
+    {
+     "id": "b",
+     "text": "sad"
+    },
+    {
+     "id": "c",
+     "text": "angry"
+    },
+    {
+     "id": "d",
+     "text": "tired"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Happy and glad mean nearly the same thing. Words like this are called synonyms.",
+   "hint": "Which word would make you smile?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d1-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which two words make the compound word \"sunflower\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "sun + flower"
+    },
+    {
+     "id": "b",
+     "text": "sunf + lower"
+    },
+    {
+     "id": "c",
+     "text": "sunflow + er"
+    },
+    {
+     "id": "d",
+     "text": "su + nflower"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A compound word is two small words joined together: sun + flower.",
+   "hint": "Look for two whole words you know.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d2-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Read the sentence: \"The puppy was so tiny it could fit in my hand.\" What does \"tiny\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "very small"
+    },
+    {
+     "id": "b",
+     "text": "very loud"
+    },
+    {
+     "id": "c",
+     "text": "very fast"
+    },
+    {
+     "id": "d",
+     "text": "very old"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "If it fits in a hand, it must be very small. The sentence gives us a clue.",
+   "hint": "Use the clue: it could fit in my hand.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d2-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word means the OPPOSITE of \"brave\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "scared"
+    },
+    {
+     "id": "b",
+     "text": "bold"
+    },
+    {
+     "id": "c",
+     "text": "strong"
+    },
+    {
+     "id": "d",
+     "text": "kind"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Brave means facing something hard. Scared or afraid is the opposite.",
+   "hint": "How do you feel before facing something hard?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d2-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is the most exciting way to say \"big\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "enormous"
+    },
+    {
+     "id": "b",
+     "text": "little"
+    },
+    {
+     "id": "c",
+     "text": "ok"
+    },
+    {
+     "id": "d",
+     "text": "short"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Enormous means really, really big. Strong words make writing more exciting.",
+   "hint": "Which word sounds BIGGER than big?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d3-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Read: \"Amara was famished after soccer, so she ate two bowls of rice.\" What does \"famished\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "very hungry"
+    },
+    {
+     "id": "b",
+     "text": "very sleepy"
+    },
+    {
+     "id": "c",
+     "text": "very cold"
+    },
+    {
+     "id": "d",
+     "text": "very proud"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "She ate two bowls of rice, so famished must mean very hungry.",
+   "hint": "What did she do because she was famished?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-vocabulary-d3-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Vocabulary",
+   "objective": "Use synonyms, antonyms, compound words and context clues.",
+   "skill": "g2e.vocabulary",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word fits both sentences? \"I can ___ a ball.\" \"The ___ flew out of the cave.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "bat"
+    },
+    {
+     "id": "b",
+     "text": "kick"
+    },
+    {
+     "id": "c",
+     "text": "bird"
+    },
+    {
+     "id": "d",
+     "text": "throw"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Some words have two meanings. A bat can hit a ball, and a bat is also an animal that flies.",
+   "hint": "One word, two meanings!",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.4",
+    "CCSS.ELA-LITERACY.L.2.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d1-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is a noun (a person, place or thing)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "garden"
+    },
+    {
+     "id": "b",
+     "text": "jump"
+    },
+    {
+     "id": "c",
+     "text": "quickly"
+    },
+    {
+     "id": "d",
+     "text": "green"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A garden is a place, so it is a noun.",
+   "hint": "Can you see it or touch it?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d1-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is a verb (an action word)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "swim"
+    },
+    {
+     "id": "b",
+     "text": "table"
+    },
+    {
+     "id": "c",
+     "text": "blue"
+    },
+    {
+     "id": "d",
+     "text": "happy"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Swim is something you can do. Action words are verbs.",
+   "hint": "Which one can you DO?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d1-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the plural (more than one) of \"box\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "boxes"
+    },
+    {
+     "id": "b",
+     "text": "boxs"
+    },
+    {
+     "id": "c",
+     "text": "boxen"
+    },
+    {
+     "id": "d",
+     "text": "box"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Words ending in x, s, sh or ch add -es: box → boxes.",
+   "hint": "Say it out loud: one box, two…",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d2-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Choose the adjective (describing word): \"The fluffy cat slept.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "fluffy"
+    },
+    {
+     "id": "b",
+     "text": "cat"
+    },
+    {
+     "id": "c",
+     "text": "slept"
+    },
+    {
+     "id": "d",
+     "text": "the"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Fluffy tells us what the cat is like, so it is an adjective.",
+   "hint": "Which word describes the cat?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d2-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Yesterday I ___ to the park.",
+   "options": [
+    {
+     "id": "a",
+     "text": "went"
+    },
+    {
+     "id": "b",
+     "text": "go"
+    },
+    {
+     "id": "c",
+     "text": "goes"
+    },
+    {
+     "id": "d",
+     "text": "going"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Yesterday is in the past. The past tense of go is went.",
+   "hint": "\"Yesterday\" means it already happened.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d2-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the plural of \"child\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "children"
+    },
+    {
+     "id": "b",
+     "text": "childs"
+    },
+    {
+     "id": "c",
+     "text": "childes"
+    },
+    {
+     "id": "d",
+     "text": "childrens"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Child is an irregular noun: one child, many children.",
+   "hint": "This one doesn't just add -s.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d3-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which sentence is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The dogs run in the yard."
+    },
+    {
+     "id": "b",
+     "text": "The dogs runs in the yard."
+    },
+    {
+     "id": "c",
+     "text": "The dog run in the yard."
+    },
+    {
+     "id": "d",
+     "text": "The dogs running in the yard."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "More than one dog takes \"run\"; one dog takes \"runs\".",
+   "hint": "Does the action word match how many dogs there are?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-grammar-d3-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.",
+   "skill": "g2e.grammar",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word can replace the words in brackets? \"Mia and Leo played chess. [Mia and Leo] laughed a lot.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "They"
+    },
+    {
+     "id": "b",
+     "text": "She"
+    },
+    {
+     "id": "c",
+     "text": "He"
+    },
+    {
+     "id": "d",
+     "text": "It"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Mia and Leo are two people, so we use the pronoun \"they\".",
+   "hint": "How many people are we talking about?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d1-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which end mark belongs here? \"Where is my red hat\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "?"
+    },
+    {
+     "id": "b",
+     "text": "."
+    },
+    {
+     "id": "c",
+     "text": "!"
+    },
+    {
+     "id": "d",
+     "text": ","
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The sentence asks something, so it needs a question mark.",
+   "hint": "Is it telling or asking?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d1-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word should start with a capital letter? \"We visited my aunt in cairo.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "cairo"
+    },
+    {
+     "id": "b",
+     "text": "visited"
+    },
+    {
+     "id": "c",
+     "text": "aunt"
+    },
+    {
+     "id": "d",
+     "text": "in"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Cairo is the name of a city. Names of people and places always start with a capital letter.",
+   "hint": "Look for the name of a place.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d1-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: The word \"I\" is always written with a capital letter.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "When we talk about ourselves, \"I\" is always a capital letter, even in the middle of a sentence.",
+   "hint": "Think of \"Today I can read.\"",
+   "estimatedSeconds": 60,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d2-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which end mark shows strong feeling? \"Look out, a big wave\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "!"
+    },
+    {
+     "id": "b",
+     "text": "."
+    },
+    {
+     "id": "c",
+     "text": "?"
+    },
+    {
+     "id": "d",
+     "text": ","
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "An exclamation mark shows strong feeling or surprise.",
+   "hint": "Is someone shouting a warning?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d2-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is the short way (contraction) to write \"do not\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "don't"
+    },
+    {
+     "id": "b",
+     "text": "dont"
+    },
+    {
+     "id": "c",
+     "text": "do'nt"
+    },
+    {
+     "id": "d",
+     "text": "don,t"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "In a contraction the apostrophe takes the place of the missing letter o: do not → don't.",
+   "hint": "The apostrophe goes where a letter is missing.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d2-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which list uses commas correctly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "I packed apples, bread, and juice."
+    },
+    {
+     "id": "b",
+     "text": "I packed, apples bread and juice."
+    },
+    {
+     "id": "c",
+     "text": "I packed apples bread, and, juice."
+    },
+    {
+     "id": "d",
+     "text": "I, packed apples bread and juice."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Commas separate the things in a list: apples, bread, and juice.",
+   "hint": "Put a comma between the things in the list.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d3-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which shows that the ball belongs to Ravi?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ravi's ball"
+    },
+    {
+     "id": "b",
+     "text": "Ravis ball"
+    },
+    {
+     "id": "c",
+     "text": "Ravis' ball"
+    },
+    {
+     "id": "d",
+     "text": "Ravi ball's"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "To show that something belongs to one person, add 's: Ravi's ball.",
+   "hint": "Use an apostrophe and an s.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-punctuation-d3-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Language",
+   "objective": "Use capital letters, end marks, commas and apostrophes.",
+   "skill": "g2e.punctuation",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which date is written correctly in a letter?",
+   "options": [
+    {
+     "id": "a",
+     "text": "May 4, 2026"
+    },
+    {
+     "id": "b",
+     "text": "may 4 2026"
+    },
+    {
+     "id": "c",
+     "text": "May, 4 2026"
+    },
+    {
+     "id": "d",
+     "text": "may, 4, 2026"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Months start with a capital, and a comma goes between the day and the year.",
+   "hint": "Months are names, so they need a capital.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d1-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What did Lila plant?",
+   "passage": "Lila planted a bean seed in a cup of soil. Every morning she gave it a little water and put it by the sunny window. After five days, a tiny green shoot poked out. Lila clapped her hands. \"You are growing!\" she said.",
+   "options": [
+    {
+     "id": "a",
+     "text": "a bean seed"
+    },
+    {
+     "id": "b",
+     "text": "a flower"
+    },
+    {
+     "id": "c",
+     "text": "an apple tree"
+    },
+    {
+     "id": "d",
+     "text": "a carrot"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The first sentence says Lila planted a bean seed.",
+   "hint": "Look at the first sentence.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d1-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "How many arms does an octopus have?",
+   "passage": "An octopus has eight arms and no bones, so it can squeeze into very small spaces. When it is in danger, it can change color to hide, or squirt dark ink and swim away fast. Octopuses are also clever: some can open jars to get food.",
+   "options": [
+    {
+     "id": "a",
+     "text": "eight"
+    },
+    {
+     "id": "b",
+     "text": "six"
+    },
+    {
+     "id": "c",
+     "text": "ten"
+    },
+    {
+     "id": "d",
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The text says an octopus has eight arms.",
+   "hint": "Find the number in the first sentence.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d1-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Where did Lila put the cup?",
+   "passage": "Lila planted a bean seed in a cup of soil. Every morning she gave it a little water and put it by the sunny window. After five days, a tiny green shoot poked out. Lila clapped her hands. \"You are growing!\" she said.",
+   "options": [
+    {
+     "id": "a",
+     "text": "by the sunny window"
+    },
+    {
+     "id": "b",
+     "text": "under her bed"
+    },
+    {
+     "id": "c",
+     "text": "in the fridge"
+    },
+    {
+     "id": "d",
+     "text": "in a dark box"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "She put it by the sunny window, because plants need light.",
+   "hint": "Plants need sunlight.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d2-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 2,
+   "type": "ordering",
+   "style": "reading-comprehension",
+   "prompt": "Put what happened in order.",
+   "passage": "Lila planted a bean seed in a cup of soil. Every morning she gave it a little water and put it by the sunny window. After five days, a tiny green shoot poked out. Lila clapped her hands. \"You are growing!\" she said.",
+   "items": [
+    "A green shoot poked out.",
+    "Lila planted a seed.",
+    "Lila watered it every morning."
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "Lila planted a seed.",
+     "Lila watered it every morning.",
+     "A green shoot poked out."
+    ]
+   },
+   "explanation": "First she planted, then she watered every morning, and after five days the shoot came out.",
+   "hint": "What had to happen first before anything could grow?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d2-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Why can an octopus squeeze into small spaces?",
+   "passage": "An octopus has eight arms and no bones, so it can squeeze into very small spaces. When it is in danger, it can change color to hide, or squirt dark ink and swim away fast. Octopuses are also clever: some can open jars to get food.",
+   "options": [
+    {
+     "id": "a",
+     "text": "It has no bones"
+    },
+    {
+     "id": "b",
+     "text": "It has eight arms"
+    },
+    {
+     "id": "c",
+     "text": "It is very clever"
+    },
+    {
+     "id": "d",
+     "text": "It squirts ink"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The text says it has no bones, so it can squeeze into very small spaces. \"So\" tells us the reason.",
+   "hint": "Look for the word \"so\".",
+   "estimatedSeconds": 105,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d2-03",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "How did Kofi feel when his team lost?",
+   "passage": "Kofi's team lost the race by one second. Kofi kicked a stone and felt hot tears coming. Then his coach sat down next to him. \"You ran your fastest time ever,\" she said. Kofi took a deep breath and smiled a little. \"Next time, we'll practice our handoffs,\" he said.",
+   "options": [
+    {
+     "id": "a",
+     "text": "upset"
+    },
+    {
+     "id": "b",
+     "text": "bored"
+    },
+    {
+     "id": "c",
+     "text": "sleepy"
+    },
+    {
+     "id": "d",
+     "text": "excited"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "He kicked a stone and felt tears coming. Those clues show he was upset.",
+   "hint": "What did Kofi do with his feet and his eyes?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d3-01",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What lesson does the story teach?",
+   "passage": "Kofi's team lost the race by one second. Kofi kicked a stone and felt hot tears coming. Then his coach sat down next to him. \"You ran your fastest time ever,\" she said. Kofi took a deep breath and smiled a little. \"Next time, we'll practice our handoffs,\" he said.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Doing your best and learning from losing matters"
+    },
+    {
+     "id": "b",
+     "text": "Winning is the only thing that counts"
+    },
+    {
+     "id": "c",
+     "text": "Coaches should not talk to players"
+    },
+    {
+     "id": "d",
+     "text": "You should never run races"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Kofi ran his fastest ever and planned how to improve. The story shows that effort and learning matter more than one loss.",
+   "hint": "How did Kofi change at the end?",
+   "estimatedSeconds": 120,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g2-reading-d3-02",
+   "subject": "ela",
+   "grade": 2,
+   "topic": "Reading",
+   "objective": "Answer who, what, where, why and how questions about stories and facts.",
+   "skill": "g2e.reading",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "reading-comprehension",
+   "prompt": "Which are ways an octopus stays safe? Choose all that are correct.",
+   "passage": "An octopus has eight arms and no bones, so it can squeeze into very small spaces. When it is in danger, it can change color to hide, or squirt dark ink and swim away fast. Octopuses are also clever: some can open jars to get food.",
+   "options": [
+    {
+     "id": "a",
+     "text": "It changes color to hide"
+    },
+    {
+     "id": "b",
+     "text": "It squirts dark ink"
+    },
+    {
+     "id": "c",
+     "text": "It opens jars"
+    },
+    {
+     "id": "d",
+     "text": "It swims away fast"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "b",
+     "d"
+    ]
+   },
+   "explanation": "Changing color, squirting ink and swimming away help it escape danger. Opening jars is how it gets food.",
+   "hint": "Which ones happen \"when it is in danger\"?",
+   "estimatedSeconds": 120,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.2.1",
+    "CCSS.ELA-LITERACY.RI.2.1",
+    "CCSS.ELA-LITERACY.RL.2.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}

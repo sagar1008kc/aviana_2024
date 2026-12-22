@@ -14,17 +14,23 @@ import { validateBank, checkAvailability } from "../src/lib/content-validation";
 import { getBlueprint } from "../src/content/skills";
 import { CONTENT_VERSION, mulberry32 } from "./lib/builders";
 import { generateMathGrade1 } from "./generators/math-grade1";
+import { generateMathGrade2 } from "./generators/math-grade2";
 import { generateMathGrade3 } from "./generators/math-grade3";
+import { generateMathGrade4 } from "./generators/math-grade4";
 import { generateMathGrade5 } from "./generators/math-grade5";
 import { authoredScienceGrade3 } from "./authored/science-grade3";
+import { authoredElaGrade2 } from "./authored/ela-grade2";
 
 const OUT = path.resolve(__dirname, "../src/content/banks");
 mkdirSync(OUT, { recursive: true });
 
 const plans: { subject: SubjectId; grade: number; make: () => Question[]; method: string; notes: string }[] = [
   { subject: "math", grade: 1, make: () => generateMathGrade1(mulberry32(101)), method: "template-generated, answers computed and validated", notes: "Recommend educator review of wording before wide release." },
+  { subject: "math", grade: 2, make: () => generateMathGrade2(mulberry32(202)), method: "template-generated, answers computed and validated", notes: "Recommend educator review of wording before wide release." },
   { subject: "math", grade: 3, make: () => generateMathGrade3(mulberry32(303)), method: "template-generated, answers computed and validated", notes: "Recommend educator review of wording before wide release." },
+  { subject: "math", grade: 4, make: () => generateMathGrade4(mulberry32(404)), method: "template-generated, answers computed and validated", notes: "Recommend educator review of wording before wide release." },
   { subject: "math", grade: 5, make: () => generateMathGrade5(mulberry32(505)), method: "template-generated, answers computed and validated", notes: "Recommend educator review of wording before wide release." },
+  { subject: "ela", grade: 2, make: authoredElaGrade2, method: "hand-authored, structurally validated", notes: "Recommend literacy-educator review before wide release." },
   { subject: "science", grade: 3, make: authoredScienceGrade3, method: "hand-authored, structurally validated", notes: "Recommend science-educator review before wide release." },
 ];
 

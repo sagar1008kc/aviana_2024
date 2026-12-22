@@ -1,0 +1,7440 @@
+{
+ "subject": "math",
+ "grade": 4,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "template-generated, answers computed and validated",
+  "notes": "Recommend educator review of wording before wide release."
+ },
+ "questions": [
+  {
+   "id": "math-g4-place-value-d1-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 4 in the ten thousands place of 41,793?",
+   "options": [
+    {
+     "id": "a",
+     "text": "40,000"
+    },
+    {
+     "id": "b",
+     "text": "4"
+    },
+    {
+     "id": "c",
+     "text": "400,000"
+    },
+    {
+     "id": "d",
+     "text": "4,000"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The ten thousands place is worth 10,000, so 4 there means 40,000.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 8 in the tens place of 23,187?",
+   "options": [
+    {
+     "id": "a",
+     "text": "80"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "800"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The tens place is worth 10, so 8 there means 80.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 4 in the thousands place of 54,296?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4,000"
+    },
+    {
+     "id": "b",
+     "text": "4"
+    },
+    {
+     "id": "c",
+     "text": "40,000"
+    },
+    {
+     "id": "d",
+     "text": "400"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The thousands place is worth 1,000, so 4 there means 4,000.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 1 in the hundreds place of 75,199?",
+   "options": [
+    {
+     "id": "a",
+     "text": "100"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "1,000"
+    },
+    {
+     "id": "d",
+     "text": "10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The hundreds place is worth 100, so 1 there means 100.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 3 in the hundreds place of 33,388?",
+   "options": [
+    {
+     "id": "a",
+     "text": "300"
+    },
+    {
+     "id": "b",
+     "text": "3"
+    },
+    {
+     "id": "c",
+     "text": "3,000"
+    },
+    {
+     "id": "d",
+     "text": "30"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The hundreds place is worth 100, so 3 there means 300.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What is 96,500 + 1,000?",
+   "answer": {
+    "kind": "number",
+    "value": 97500
+   },
+   "explanation": "Only the thousands digit changes: 96,500 + 1,000 = 97,500.",
+   "hint": "Add 1 to the thousands digit.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 5 in the hundreds place of 83,504?",
+   "options": [
+    {
+     "id": "a",
+     "text": "500"
+    },
+    {
+     "id": "b",
+     "text": "5"
+    },
+    {
+     "id": "c",
+     "text": "5,000"
+    },
+    {
+     "id": "d",
+     "text": "50"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The hundreds place is worth 100, so 5 there means 500.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 4 in the ten thousands place of 49,945?",
+   "options": [
+    {
+     "id": "a",
+     "text": "40,000"
+    },
+    {
+     "id": "b",
+     "text": "4"
+    },
+    {
+     "id": "c",
+     "text": "400,000"
+    },
+    {
+     "id": "d",
+     "text": "4,000"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The ten thousands place is worth 10,000, so 4 there means 40,000.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 6 in the thousands place of 76,145?",
+   "options": [
+    {
+     "id": "a",
+     "text": "6,000"
+    },
+    {
+     "id": "b",
+     "text": "6"
+    },
+    {
+     "id": "c",
+     "text": "60,000"
+    },
+    {
+     "id": "d",
+     "text": "600"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The thousands place is worth 1,000, so 6 there means 6,000.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d1-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the digit 8 in the thousands place of 68,174?",
+   "options": [
+    {
+     "id": "a",
+     "text": "8,000"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "80,000"
+    },
+    {
+     "id": "d",
+     "text": "800"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The thousands place is worth 1,000, so 8 there means 8,000.",
+   "hint": "Each place is worth 10 times the place to its right.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 37,808 to the nearest 100.",
+   "options": [
+    {
+     "id": "a",
+     "text": "37,800"
+    },
+    {
+     "id": "b",
+     "text": "37,900"
+    },
+    {
+     "id": "c",
+     "text": "38,000"
+    },
+    {
+     "id": "d",
+     "text": "38,800"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "37,808 is between 37,800 and 37,900. Look at the digit to the right of the 100s place: round down to 37,800.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 57,774 to the nearest 10.",
+   "options": [
+    {
+     "id": "a",
+     "text": "57,770"
+    },
+    {
+     "id": "b",
+     "text": "57,780"
+    },
+    {
+     "id": "c",
+     "text": "57,800"
+    },
+    {
+     "id": "d",
+     "text": "57,870"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "57,774 is between 57,770 and 57,780. Look at the digit to the right of the 10s place: round down to 57,770.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 28,527 to the nearest 100.",
+   "options": [
+    {
+     "id": "a",
+     "text": "28,500"
+    },
+    {
+     "id": "b",
+     "text": "28,600"
+    },
+    {
+     "id": "c",
+     "text": "29,000"
+    },
+    {
+     "id": "d",
+     "text": "29,500"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "28,527 is between 28,500 and 28,600. Look at the digit to the right of the 100s place: round down to 28,500.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 89,079 to the nearest 1,000.",
+   "options": [
+    {
+     "id": "a",
+     "text": "89,000"
+    },
+    {
+     "id": "b",
+     "text": "90,000"
+    },
+    {
+     "id": "c",
+     "text": "99,000"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "89,079 is between 89,000 and 90,000. Look at the digit to the right of the 1,000s place: round down to 89,000.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 11,838 to the nearest 1,000.",
+   "options": [
+    {
+     "id": "a",
+     "text": "12,000"
+    },
+    {
+     "id": "b",
+     "text": "11,000"
+    },
+    {
+     "id": "c",
+     "text": "10,000"
+    },
+    {
+     "id": "d",
+     "text": "22,000"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "11,838 is between 11,000 and 12,000. Look at the digit to the right of the 1,000s place: round up to 12,000.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 25,678 to the nearest 100.",
+   "options": [
+    {
+     "id": "a",
+     "text": "25,700"
+    },
+    {
+     "id": "b",
+     "text": "25,600"
+    },
+    {
+     "id": "c",
+     "text": "26,000"
+    },
+    {
+     "id": "d",
+     "text": "26,700"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "25,678 is between 25,600 and 25,700. Look at the digit to the right of the 100s place: round up to 25,700.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 64,115 to the nearest 10.",
+   "options": [
+    {
+     "id": "a",
+     "text": "64,120"
+    },
+    {
+     "id": "b",
+     "text": "64,110"
+    },
+    {
+     "id": "c",
+     "text": "64,100"
+    },
+    {
+     "id": "d",
+     "text": "64,220"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "64,115 is between 64,110 and 64,120. Look at the digit to the right of the 10s place: round up to 64,120.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 70,326 to the nearest 1,000.",
+   "options": [
+    {
+     "id": "a",
+     "text": "70,000"
+    },
+    {
+     "id": "b",
+     "text": "71,000"
+    },
+    {
+     "id": "c",
+     "text": "80,000"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "70,326 is between 70,000 and 71,000. Look at the digit to the right of the 1,000s place: round down to 70,000.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 33,650 to the nearest 1,000.",
+   "options": [
+    {
+     "id": "a",
+     "text": "34,000"
+    },
+    {
+     "id": "b",
+     "text": "33,000"
+    },
+    {
+     "id": "c",
+     "text": "30,000"
+    },
+    {
+     "id": "d",
+     "text": "44,000"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "33,650 is between 33,000 and 34,000. Look at the digit to the right of the 1,000s place: round up to 34,000.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d2-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Round 69,735 to the nearest 100.",
+   "options": [
+    {
+     "id": "a",
+     "text": "69,700"
+    },
+    {
+     "id": "b",
+     "text": "69,800"
+    },
+    {
+     "id": "c",
+     "text": "70,000"
+    },
+    {
+     "id": "d",
+     "text": "70,700"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "69,735 is between 69,700 and 69,800. Look at the digit to the right of the 100s place: round down to 69,700.",
+   "hint": "5 or more: round up. 4 or less: round down.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "ordering",
+   "style": "interactive-math",
+   "prompt": "Put these numbers in order from least to greatest.",
+   "items": [
+    "77,346",
+    "78,947",
+    "78,463",
+    "78,283"
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "77,346",
+     "78,283",
+     "78,463",
+     "78,947"
+    ]
+   },
+   "explanation": "Least to greatest: 77,346, 78,283, 78,463, 78,947. Compare from the biggest place to the smallest.",
+   "hint": "Line the numbers up and compare the thousands, then the hundreds.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 6 thousands, 0 hundreds, 4 tens and 4 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 6044
+   },
+   "explanation": "6000 + 0 + 40 + 4 = 6,044.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 4 thousands, 2 hundreds, 4 tens and 9 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 4249
+   },
+   "explanation": "4000 + 200 + 40 + 9 = 4,249.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 8 thousands, 7 hundreds, 7 tens and 5 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 8775
+   },
+   "explanation": "8000 + 700 + 70 + 5 = 8,775.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 4 thousands, 8 hundreds, 1 tens and 0 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 4810
+   },
+   "explanation": "4000 + 800 + 10 + 0 = 4,810.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 5 thousands, 2 hundreds, 4 tens and 5 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 5245
+   },
+   "explanation": "5000 + 200 + 40 + 5 = 5,245.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 1 thousands, 8 hundreds, 6 tens and 9 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 1869
+   },
+   "explanation": "1000 + 800 + 60 + 9 = 1,869.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 7 thousands, 1 hundreds, 2 tens and 3 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 7123
+   },
+   "explanation": "7000 + 100 + 20 + 3 = 7,123.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 4 thousands, 5 hundreds, 8 tens and 9 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 4589
+   },
+   "explanation": "4000 + 500 + 80 + 9 = 4,589.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-place-value-d3-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Place value",
+   "objective": "Read, compare and round multi-digit whole numbers.",
+   "skill": "g4.place-value",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What number is 7 thousands, 3 hundreds, 8 tens and 4 ones?",
+   "answer": {
+    "kind": "number",
+    "value": 7384
+   },
+   "explanation": "7000 + 300 + 80 + 4 = 7,384.",
+   "hint": "Write each digit in its own place.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.A.1",
+    "CCSS.MATH.4.NBT.A.2",
+    "CCSS.MATH.4.NBT.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "9 × 10 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 90
+   },
+   "explanation": "9 × 1 = 9, then add a zero: 90.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "2 × 500 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 1000
+   },
+   "explanation": "2 × 5 = 10, then add two zeros: 1,000.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "5 × 90 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 450
+   },
+   "explanation": "5 × 9 = 45, then add a zero: 450.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "4 × 600 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 2400
+   },
+   "explanation": "4 × 6 = 24, then add two zeros: 2,400.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "7 × 70 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 490
+   },
+   "explanation": "7 × 7 = 49, then add a zero: 490.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "2 × 50 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 100
+   },
+   "explanation": "2 × 5 = 10, then add a zero: 100.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "6 × 300 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 1800
+   },
+   "explanation": "6 × 3 = 18, then add two zeros: 1,800.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "8 × 700 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 5600
+   },
+   "explanation": "8 × 7 = 56, then add two zeros: 5,600.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "5 × 20 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 100
+   },
+   "explanation": "5 × 2 = 10, then add a zero: 100.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d1-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "9 × 700 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 6300
+   },
+   "explanation": "9 × 7 = 63, then add two zeros: 6,300.",
+   "hint": "Use the basic fact, then think about the zeros.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Priya packs 5 boxes with 74 pencils in each. How many pencils is that?",
+   "answer": {
+    "kind": "number",
+    "value": 370
+   },
+   "explanation": "5 equal groups of 74: 5 × 74 = 370.",
+   "hint": "Equal groups means multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Sam packs 5 boxes with 69 pencils in each. How many pencils is that?",
+   "answer": {
+    "kind": "number",
+    "value": 345
+   },
+   "explanation": "5 equal groups of 69: 5 × 69 = 345.",
+   "hint": "Equal groups means multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "154 × 3 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 462
+   },
+   "explanation": "Split 154 by place value and multiply each part by 3, then add: 462.",
+   "hint": "Multiply the ones, then the tens, then the hundreds, and add them up.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Priya packs 9 boxes with 83 pencils in each. How many pencils is that?",
+   "answer": {
+    "kind": "number",
+    "value": 747
+   },
+   "explanation": "9 equal groups of 83: 9 × 83 = 747.",
+   "hint": "Equal groups means multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Zara packs 9 boxes with 24 pencils in each. How many pencils is that?",
+   "answer": {
+    "kind": "number",
+    "value": 216
+   },
+   "explanation": "9 equal groups of 24: 9 × 24 = 216.",
+   "hint": "Equal groups means multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Omar packs 5 boxes with 55 pencils in each. How many pencils is that?",
+   "answer": {
+    "kind": "number",
+    "value": 275
+   },
+   "explanation": "5 equal groups of 55: 5 × 55 = 275.",
+   "hint": "Equal groups means multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Priya packs 6 boxes with 76 pencils in each. How many pencils is that?",
+   "answer": {
+    "kind": "number",
+    "value": 456
+   },
+   "explanation": "6 equal groups of 76: 6 × 76 = 456.",
+   "hint": "Equal groups means multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "493 × 7 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 3451
+   },
+   "explanation": "Split 493 by place value and multiply each part by 7, then add: 3,451.",
+   "hint": "Multiply the ones, then the tens, then the hundreds, and add them up.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "493 × 5 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 2465
+   },
+   "explanation": "Split 493 by place value and multiply each part by 5, then add: 2,465.",
+   "hint": "Multiply the ones, then the tens, then the hundreds, and add them up.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d2-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Omar packs 9 boxes with 52 pencils in each. How many pencils is that?",
+   "answer": {
+    "kind": "number",
+    "value": 468
+   },
+   "explanation": "9 equal groups of 52: 9 × 52 = 468.",
+   "hint": "Equal groups means multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A theater has 21 rows with 17 seats in each row. How many seats are there?",
+   "answer": {
+    "kind": "number",
+    "value": 357
+   },
+   "explanation": "21 × 17 = 357 seats.",
+   "hint": "Rows times seats in each row.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "46 × 21 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 966
+   },
+   "explanation": "46 × 20 = 920 and 46 × 1 = 46. 920 + 46 = 966.",
+   "hint": "Break 21 into 20 + 1.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "11 × 24 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 264
+   },
+   "explanation": "11 × 20 = 220 and 11 × 4 = 44. 220 + 44 = 264.",
+   "hint": "Break 24 into 20 + 4.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A theater has 21 rows with 20 seats in each row. How many seats are there?",
+   "answer": {
+    "kind": "number",
+    "value": 420
+   },
+   "explanation": "21 × 20 = 420 seats.",
+   "hint": "Rows times seats in each row.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "41 × 34 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 1394
+   },
+   "explanation": "41 × 30 = 1230 and 41 × 4 = 164. 1230 + 164 = 1,394.",
+   "hint": "Break 34 into 30 + 4.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "25 × 24 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 600
+   },
+   "explanation": "25 × 20 = 500 and 25 × 4 = 100. 500 + 100 = 600.",
+   "hint": "Break 24 into 20 + 4.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "49 × 14 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 686
+   },
+   "explanation": "49 × 10 = 490 and 49 × 4 = 196. 490 + 196 = 686.",
+   "hint": "Break 14 into 10 + 4.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "25 × 25 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 625
+   },
+   "explanation": "25 × 20 = 500 and 25 × 5 = 125. 500 + 125 = 625.",
+   "hint": "Break 25 into 20 + 5.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "39 × 32 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 1248
+   },
+   "explanation": "39 × 30 = 1170 and 39 × 2 = 78. 1170 + 78 = 1,248.",
+   "hint": "Break 32 into 30 + 2.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-multiply-d3-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Multiply up to four digits by one digit, and two digits by two digits.",
+   "skill": "g4.multiply",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "31 × 20 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 620
+   },
+   "explanation": "31 × 20 = 620 and 31 × 0 = 0. 620 + 0 = 620.",
+   "hint": "Break 20 into 20 + 0.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "400 ÷ 5 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 80
+   },
+   "explanation": "40 ÷ 5 = 8, so 400 ÷ 5 = 80.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "320 ÷ 4 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 80
+   },
+   "explanation": "32 ÷ 4 = 8, so 320 ÷ 4 = 80.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "240 ÷ 6 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 40
+   },
+   "explanation": "24 ÷ 6 = 4, so 240 ÷ 6 = 40.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "630 ÷ 9 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 70
+   },
+   "explanation": "63 ÷ 9 = 7, so 630 ÷ 9 = 70.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "540 ÷ 6 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 90
+   },
+   "explanation": "54 ÷ 6 = 9, so 540 ÷ 6 = 90.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "80 ÷ 4 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "8 ÷ 4 = 2, so 80 ÷ 4 = 20.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "720 ÷ 9 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 80
+   },
+   "explanation": "72 ÷ 9 = 8, so 720 ÷ 9 = 80.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "90 ÷ 3 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 30
+   },
+   "explanation": "9 ÷ 3 = 3, so 90 ÷ 3 = 30.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "100 ÷ 2 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 50
+   },
+   "explanation": "10 ÷ 2 = 5, so 100 ÷ 2 = 50.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d1-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "180 ÷ 9 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "18 ÷ 9 = 2, so 180 ÷ 9 = 20.",
+   "hint": "Use a fact you know, then think about the zero.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "64 ÷ 6 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10 R4"
+    },
+    {
+     "id": "b",
+     "text": "11 R4"
+    },
+    {
+     "id": "c",
+     "text": "10 R5"
+    },
+    {
+     "id": "d",
+     "text": "9 R10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "6 × 10 = 60. 64 − 60 = 4 left over. Answer: 10 R4.",
+   "hint": "The remainder must be smaller than the number you divide by.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "28 ÷ 3 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "9 R1"
+    },
+    {
+     "id": "b",
+     "text": "10 R1"
+    },
+    {
+     "id": "c",
+     "text": "9 R2"
+    },
+    {
+     "id": "d",
+     "text": "8 R4"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3 × 9 = 27. 28 − 27 = 1 left over. Answer: 9 R1.",
+   "hint": "The remainder must be smaller than the number you divide by.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "59 ÷ 8 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "7 R3"
+    },
+    {
+     "id": "b",
+     "text": "8 R3"
+    },
+    {
+     "id": "c",
+     "text": "7 R4"
+    },
+    {
+     "id": "d",
+     "text": "6 R11"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "8 × 7 = 56. 59 − 56 = 3 left over. Answer: 7 R3.",
+   "hint": "The remainder must be smaller than the number you divide by.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "32 ÷ 6 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "5 R2"
+    },
+    {
+     "id": "b",
+     "text": "6 R2"
+    },
+    {
+     "id": "c",
+     "text": "5 R3"
+    },
+    {
+     "id": "d",
+     "text": "4 R8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "6 × 5 = 30. 32 − 30 = 2 left over. Answer: 5 R2.",
+   "hint": "The remainder must be smaller than the number you divide by.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What is the remainder when 38 is divided by 4?",
+   "answer": {
+    "kind": "number",
+    "value": 2
+   },
+   "explanation": "4 × 9 = 36, and 38 − 36 = 2. So 38 ÷ 4 = 9 R2.",
+   "hint": "Find the biggest multiple of 4 that fits into 38.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What is the remainder when 39 is divided by 9?",
+   "answer": {
+    "kind": "number",
+    "value": 3
+   },
+   "explanation": "9 × 4 = 36, and 39 − 36 = 3. So 39 ÷ 9 = 4 R3.",
+   "hint": "Find the biggest multiple of 9 that fits into 39.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "32 ÷ 3 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10 R2"
+    },
+    {
+     "id": "b",
+     "text": "11 R2"
+    },
+    {
+     "id": "c",
+     "text": "9 R5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3 × 10 = 30. 32 − 30 = 2 left over. Answer: 10 R2.",
+   "hint": "The remainder must be smaller than the number you divide by.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What is the remainder when 38 is divided by 8?",
+   "answer": {
+    "kind": "number",
+    "value": 6
+   },
+   "explanation": "8 × 4 = 32, and 38 − 32 = 6. So 38 ÷ 8 = 4 R6.",
+   "hint": "Find the biggest multiple of 8 that fits into 38.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What is the remainder when 30 is divided by 4?",
+   "answer": {
+    "kind": "number",
+    "value": 2
+   },
+   "explanation": "4 × 7 = 28, and 30 − 28 = 2. So 30 ÷ 4 = 7 R2.",
+   "hint": "Find the biggest multiple of 4 that fits into 30.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d2-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "What is the remainder when 103 is divided by 8?",
+   "answer": {
+    "kind": "number",
+    "value": 7
+   },
+   "explanation": "8 × 12 = 96, and 103 − 96 = 7. So 103 ÷ 8 = 12 R7.",
+   "hint": "Find the biggest multiple of 8 that fits into 103.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Maya shares 22 stickers equally among 5 friends. How many stickers does each friend get, with some left over?",
+   "answer": {
+    "kind": "number",
+    "value": 4
+   },
+   "explanation": "22 ÷ 5 = 4 R2. Each friend gets 4, and 2 are left over.",
+   "hint": "The leftover stickers are the remainder.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "86 children go on a trip. Each van holds 10. How many vans are needed so everyone can go?",
+   "answer": {
+    "kind": "number",
+    "value": 9
+   },
+   "explanation": "86 ÷ 10 = 8 R6. The 6 extra children still need a van, so 9 vans.",
+   "hint": "If there is a remainder, do those people need a seat too?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "68 children go on a trip. Each van holds 8. How many vans are needed so everyone can go?",
+   "answer": {
+    "kind": "number",
+    "value": 9
+   },
+   "explanation": "68 ÷ 8 = 8 R4. The 4 extra children still need a van, so 9 vans.",
+   "hint": "If there is a remainder, do those people need a seat too?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "238 ÷ 7 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 34
+   },
+   "explanation": "Divide each place, or check with multiplication: 7 × 34 = 238. So the answer is 34.",
+   "hint": "Divide the hundreds, then the tens, then the ones.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "80 children go on a trip. Each van holds 11. How many vans are needed so everyone can go?",
+   "answer": {
+    "kind": "number",
+    "value": 8
+   },
+   "explanation": "80 ÷ 11 = 7 R3. The 3 extra children still need a van, so 8 vans.",
+   "hint": "If there is a remainder, do those people need a seat too?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Sam shares 94 stickers equally among 8 friends. How many stickers does each friend get, with some left over?",
+   "answer": {
+    "kind": "number",
+    "value": 11
+   },
+   "explanation": "94 ÷ 8 = 11 R6. Each friend gets 11, and 6 are left over.",
+   "hint": "The leftover stickers are the remainder.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Sam shares 19 stickers equally among 3 friends. How many stickers does each friend get, with some left over?",
+   "answer": {
+    "kind": "number",
+    "value": 6
+   },
+   "explanation": "19 ÷ 3 = 6 R1. Each friend gets 6, and 1 are left over.",
+   "hint": "The leftover stickers are the remainder.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "180 ÷ 3 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 60
+   },
+   "explanation": "Divide each place, or check with multiplication: 3 × 60 = 180. So the answer is 60.",
+   "hint": "Divide the hundreds, then the tens, then the ones.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Omar shares 32 stickers equally among 7 friends. How many stickers does each friend get, with some left over?",
+   "answer": {
+    "kind": "number",
+    "value": 4
+   },
+   "explanation": "32 ÷ 7 = 4 R4. Each friend gets 4, and 4 are left over.",
+   "hint": "The leftover stickers are the remainder.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-divide-d3-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Operations",
+   "objective": "Divide by one-digit numbers and make sense of remainders.",
+   "skill": "g4.divide",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "330 ÷ 3 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 110
+   },
+   "explanation": "Divide each place, or check with multiplication: 3 × 110 = 330. So the answer is 110.",
+   "hint": "Divide the hundreds, then the tens, then the ones.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NBT.B.6",
+    "CCSS.MATH.4.OA.A.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 28?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "12"
+    },
+    {
+     "id": "d",
+     "text": "10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "2 × 14 = 28, so 2 is a factor of 28.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 40?",
+   "options": [
+    {
+     "id": "a",
+     "text": "5"
+    },
+    {
+     "id": "b",
+     "text": "11"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    },
+    {
+     "id": "d",
+     "text": "3"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "5 × 8 = 40, so 5 is a factor of 40.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 32?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4"
+    },
+    {
+     "id": "b",
+     "text": "12"
+    },
+    {
+     "id": "c",
+     "text": "10"
+    },
+    {
+     "id": "d",
+     "text": "6"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4 × 8 = 32, so 4 is a factor of 32.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 45?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "2"
+    },
+    {
+     "id": "c",
+     "text": "6"
+    },
+    {
+     "id": "d",
+     "text": "7"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3 × 15 = 45, so 3 is a factor of 45.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 36?",
+   "options": [
+    {
+     "id": "a",
+     "text": "12"
+    },
+    {
+     "id": "b",
+     "text": "7"
+    },
+    {
+     "id": "c",
+     "text": "11"
+    },
+    {
+     "id": "d",
+     "text": "5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "12 × 3 = 36, so 12 is a factor of 36.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 18?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "12"
+    },
+    {
+     "id": "c",
+     "text": "11"
+    },
+    {
+     "id": "d",
+     "text": "10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3 × 6 = 18, so 3 is a factor of 18.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 48?",
+   "options": [
+    {
+     "id": "a",
+     "text": "24"
+    },
+    {
+     "id": "b",
+     "text": "7"
+    },
+    {
+     "id": "c",
+     "text": "11"
+    },
+    {
+     "id": "d",
+     "text": "9"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "24 × 2 = 48, so 24 is a factor of 48.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 24?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4"
+    },
+    {
+     "id": "b",
+     "text": "11"
+    },
+    {
+     "id": "c",
+     "text": "7"
+    },
+    {
+     "id": "d",
+     "text": "9"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4 × 6 = 24, so 4 is a factor of 24.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 16?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2"
+    },
+    {
+     "id": "b",
+     "text": "10"
+    },
+    {
+     "id": "c",
+     "text": "5"
+    },
+    {
+     "id": "d",
+     "text": "7"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "2 × 8 = 16, so 2 is a factor of 16.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d1-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a factor of 12?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    },
+    {
+     "id": "d",
+     "text": "11"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4 × 3 = 12, so 4 is a factor of 12.",
+   "hint": "A factor divides the number with nothing left over.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a multiple of 7?",
+   "options": [
+    {
+     "id": "a",
+     "text": "56"
+    },
+    {
+     "id": "b",
+     "text": "57"
+    },
+    {
+     "id": "c",
+     "text": "55"
+    },
+    {
+     "id": "d",
+     "text": "58"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "7 × 8 = 56, so 56 is a multiple of 7.",
+   "hint": "Count by 7s.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a multiple of 6?",
+   "options": [
+    {
+     "id": "a",
+     "text": "24"
+    },
+    {
+     "id": "b",
+     "text": "25"
+    },
+    {
+     "id": "c",
+     "text": "23"
+    },
+    {
+     "id": "d",
+     "text": "26"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "6 × 4 = 24, so 24 is a multiple of 6.",
+   "hint": "Count by 6s.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a multiple of 5?",
+   "options": [
+    {
+     "id": "a",
+     "text": "20"
+    },
+    {
+     "id": "b",
+     "text": "21"
+    },
+    {
+     "id": "c",
+     "text": "19"
+    },
+    {
+     "id": "d",
+     "text": "22"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "5 × 4 = 20, so 20 is a multiple of 5.",
+   "hint": "Count by 5s.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 11 prime or composite?",
+   "options": [
+    {
+     "id": "a",
+     "text": "prime"
+    },
+    {
+     "id": "b",
+     "text": "composite"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "11 has exactly two factors, 1 and 11, so it is prime.",
+   "hint": "A prime number has exactly two factors: 1 and itself.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 5 prime or composite?",
+   "options": [
+    {
+     "id": "a",
+     "text": "prime"
+    },
+    {
+     "id": "b",
+     "text": "composite"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "5 has exactly two factors, 1 and 5, so it is prime.",
+   "hint": "A prime number has exactly two factors: 1 and itself.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 4 prime or composite?",
+   "options": [
+    {
+     "id": "a",
+     "text": "composite"
+    },
+    {
+     "id": "b",
+     "text": "prime"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4 has more than two factors (1, 2, 4), so it is composite.",
+   "hint": "A prime number has exactly two factors: 1 and itself.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 35 prime or composite?",
+   "options": [
+    {
+     "id": "a",
+     "text": "composite"
+    },
+    {
+     "id": "b",
+     "text": "prime"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "35 has more than two factors (1, 5, 7, 35), so it is composite.",
+   "hint": "A prime number has exactly two factors: 1 and itself.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a multiple of 4?",
+   "options": [
+    {
+     "id": "a",
+     "text": "36"
+    },
+    {
+     "id": "b",
+     "text": "37"
+    },
+    {
+     "id": "c",
+     "text": "35"
+    },
+    {
+     "id": "d",
+     "text": "38"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4 × 9 = 36, so 36 is a multiple of 4.",
+   "hint": "Count by 4s.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 9 prime or composite?",
+   "options": [
+    {
+     "id": "a",
+     "text": "composite"
+    },
+    {
+     "id": "b",
+     "text": "prime"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "9 has more than two factors (1, 3, 9), so it is composite.",
+   "hint": "A prime number has exactly two factors: 1 and itself.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d2-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which number is a multiple of 9?",
+   "options": [
+    {
+     "id": "a",
+     "text": "54"
+    },
+    {
+     "id": "b",
+     "text": "55"
+    },
+    {
+     "id": "c",
+     "text": "53"
+    },
+    {
+     "id": "d",
+     "text": "56"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "9 × 6 = 54, so 54 is a multiple of 9.",
+   "hint": "Count by 9s.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many factors does 54 have?",
+   "answer": {
+    "kind": "number",
+    "value": 8
+   },
+   "explanation": "The factor pairs of 54 give 1, 2, 3, 6, 9, 18, 27, 54: 8 factors.",
+   "hint": "Find factor pairs: 1 × ?, 2 × ?, 3 × ? …",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are factors of 50? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "5"
+    },
+    {
+     "id": "b",
+     "text": "51"
+    },
+    {
+     "id": "c",
+     "text": "10"
+    },
+    {
+     "id": "d",
+     "text": "49"
+    },
+    {
+     "id": "e",
+     "text": "2"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "c",
+     "e"
+    ]
+   },
+   "explanation": "5, 10, 2 divide 50 exactly. The others leave a remainder.",
+   "hint": "Try dividing by each one.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many factors does 40 have?",
+   "answer": {
+    "kind": "number",
+    "value": 8
+   },
+   "explanation": "The factor pairs of 40 give 1, 2, 4, 5, 8, 10, 20, 40: 8 factors.",
+   "hint": "Find factor pairs: 1 × ?, 2 × ?, 3 × ? …",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many factors does 30 have?",
+   "answer": {
+    "kind": "number",
+    "value": 8
+   },
+   "explanation": "The factor pairs of 30 give 1, 2, 3, 5, 6, 10, 15, 30: 8 factors.",
+   "hint": "Find factor pairs: 1 × ?, 2 × ?, 3 × ? …",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are factors of 18? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "6"
+    },
+    {
+     "id": "b",
+     "text": "19"
+    },
+    {
+     "id": "c",
+     "text": "2"
+    },
+    {
+     "id": "d",
+     "text": "3"
+    },
+    {
+     "id": "e",
+     "text": "17"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "c",
+     "d"
+    ]
+   },
+   "explanation": "6, 2, 3 divide 18 exactly. The others leave a remainder.",
+   "hint": "Try dividing by each one.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are factors of 20? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "2"
+    },
+    {
+     "id": "b",
+     "text": "19"
+    },
+    {
+     "id": "c",
+     "text": "5"
+    },
+    {
+     "id": "d",
+     "text": "21"
+    },
+    {
+     "id": "e",
+     "text": "4"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "c",
+     "e"
+    ]
+   },
+   "explanation": "2, 5, 4 divide 20 exactly. The others leave a remainder.",
+   "hint": "Try dividing by each one.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are factors of 54? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "53"
+    },
+    {
+     "id": "c",
+     "text": "6"
+    },
+    {
+     "id": "d",
+     "text": "2"
+    },
+    {
+     "id": "e",
+     "text": "55"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "c",
+     "d"
+    ]
+   },
+   "explanation": "3, 6, 2 divide 54 exactly. The others leave a remainder.",
+   "hint": "Try dividing by each one.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are factors of 60? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "4"
+    },
+    {
+     "id": "b",
+     "text": "3"
+    },
+    {
+     "id": "c",
+     "text": "61"
+    },
+    {
+     "id": "d",
+     "text": "2"
+    },
+    {
+     "id": "e",
+     "text": "59"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "b",
+     "d"
+    ]
+   },
+   "explanation": "4, 3, 2 divide 60 exactly. The others leave a remainder.",
+   "hint": "Try dividing by each one.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are factors of 30? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "5"
+    },
+    {
+     "id": "b",
+     "text": "2"
+    },
+    {
+     "id": "c",
+     "text": "31"
+    },
+    {
+     "id": "d",
+     "text": "29"
+    },
+    {
+     "id": "e",
+     "text": "3"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "b",
+     "e"
+    ]
+   },
+   "explanation": "5, 2, 3 divide 30 exactly. The others leave a remainder.",
+   "hint": "Try dividing by each one.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-factors-d3-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Algebraic thinking",
+   "objective": "Find factors and multiples, and tell prime from composite numbers.",
+   "skill": "g4.factors",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many factors does 24 have?",
+   "answer": {
+    "kind": "number",
+    "value": 8
+   },
+   "explanation": "The factor pairs of 24 give 1, 2, 3, 4, 6, 8, 12, 24: 8 factors.",
+   "hint": "Find factor pairs: 1 × ?, 2 × ?, 3 × ? …",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.OA.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "1/6 + 1/6 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 6,
+    "shaded": 2,
+    "alt": "A bar with 2 of 6 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "2/6"
+    },
+    {
+     "id": "b",
+     "text": "2/12"
+    },
+    {
+     "id": "c",
+     "text": "1/6"
+    },
+    {
+     "id": "d",
+     "text": "3/6"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 1 + 1 = 2, so 2/6.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "3/10 + 5/10 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 8,
+    "alt": "A bar with 8 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "8/10"
+    },
+    {
+     "id": "b",
+     "text": "8/20"
+    },
+    {
+     "id": "c",
+     "text": "15/10"
+    },
+    {
+     "id": "d",
+     "text": "9/10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 3 + 5 = 8, so 8/10.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "2/12 + 3/12 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 12,
+    "shaded": 5,
+    "alt": "A bar with 5 of 12 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "5/12"
+    },
+    {
+     "id": "b",
+     "text": "5/24"
+    },
+    {
+     "id": "c",
+     "text": "6/12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 2 + 3 = 5, so 5/12.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "2/12 + 2/12 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 12,
+    "shaded": 4,
+    "alt": "A bar with 4 of 12 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "4/12"
+    },
+    {
+     "id": "b",
+     "text": "4/24"
+    },
+    {
+     "id": "c",
+     "text": "5/12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 2 + 2 = 4, so 4/12.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "3/10 + 3/10 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 6,
+    "alt": "A bar with 6 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "6/10"
+    },
+    {
+     "id": "b",
+     "text": "6/20"
+    },
+    {
+     "id": "c",
+     "text": "9/10"
+    },
+    {
+     "id": "d",
+     "text": "7/10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 3 + 3 = 6, so 6/10.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "8/12 + 1/12 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 12,
+    "shaded": 9,
+    "alt": "A bar with 9 of 12 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "9/12"
+    },
+    {
+     "id": "b",
+     "text": "9/24"
+    },
+    {
+     "id": "c",
+     "text": "8/12"
+    },
+    {
+     "id": "d",
+     "text": "10/12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 8 + 1 = 9, so 9/12.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "5/12 + 3/12 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 12,
+    "shaded": 8,
+    "alt": "A bar with 8 of 12 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "8/12"
+    },
+    {
+     "id": "b",
+     "text": "8/24"
+    },
+    {
+     "id": "c",
+     "text": "15/12"
+    },
+    {
+     "id": "d",
+     "text": "9/12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 5 + 3 = 8, so 8/12.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "2/5 + 2/5 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 5,
+    "shaded": 4,
+    "alt": "A bar with 4 of 5 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "4/5"
+    },
+    {
+     "id": "b",
+     "text": "4/10"
+    },
+    {
+     "id": "c",
+     "text": "5/5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 2 + 2 = 4, so 4/5.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "5/10 + 1/10 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 6,
+    "alt": "A bar with 6 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "6/10"
+    },
+    {
+     "id": "b",
+     "text": "6/20"
+    },
+    {
+     "id": "c",
+     "text": "5/10"
+    },
+    {
+     "id": "d",
+     "text": "7/10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 5 + 1 = 6, so 6/10.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d1-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "1/8 + 5/8 = ?",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 8,
+    "shaded": 6,
+    "alt": "A bar with 6 of 8 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "6/8"
+    },
+    {
+     "id": "b",
+     "text": "6/16"
+    },
+    {
+     "id": "c",
+     "text": "5/8"
+    },
+    {
+     "id": "d",
+     "text": "7/8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Same-size pieces: add the tops and keep the bottom. 1 + 5 = 6, so 6/8.",
+   "hint": "When the bottoms match, only add the tops.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is equivalent to 3/4?",
+   "options": [
+    {
+     "id": "a",
+     "text": "12/16"
+    },
+    {
+     "id": "b",
+     "text": "7/16"
+    },
+    {
+     "id": "c",
+     "text": "13/16"
+    },
+    {
+     "id": "d",
+     "text": "3/16"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Multiply the top and the bottom by 4: 3/4 = 12/16.",
+   "hint": "Multiply the top and bottom by the same number.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is greater: 1/6 or 1/4?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/4"
+    },
+    {
+     "id": "b",
+     "text": "1/6"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Give them a common bottom: 1/6 = 4/24 and 1/4 = 6/24. 1/4 is greater.",
+   "hint": "Rewrite both fractions with the same denominator.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: 1/3 and 2/6 are equal.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Cross-multiply: 1 × 6 = 2 × 3, so they are equal.",
+   "hint": "Make the bottoms the same, then compare.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is greater: 1/6 or 3/4?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3/4"
+    },
+    {
+     "id": "b",
+     "text": "1/6"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Give them a common bottom: 1/6 = 4/24 and 3/4 = 18/24. 3/4 is greater.",
+   "hint": "Rewrite both fractions with the same denominator.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is greater: 2/5 or 3/12?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2/5"
+    },
+    {
+     "id": "b",
+     "text": "3/12"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Give them a common bottom: 2/5 = 24/60 and 3/12 = 15/60. 2/5 is greater.",
+   "hint": "Rewrite both fractions with the same denominator.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is greater: 1/6 or 2/3?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2/3"
+    },
+    {
+     "id": "b",
+     "text": "1/6"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Give them a common bottom: 1/6 = 3/18 and 2/3 = 12/18. 2/3 is greater.",
+   "hint": "Rewrite both fractions with the same denominator.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is equivalent to 1/2?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3/6"
+    },
+    {
+     "id": "b",
+     "text": "2/3"
+    },
+    {
+     "id": "c",
+     "text": "1/6"
+    },
+    {
+     "id": "d",
+     "text": "3/5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Multiply the top and the bottom by 3: 1/2 = 3/6.",
+   "hint": "Multiply the top and bottom by the same number.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is equivalent to 2/3?",
+   "options": [
+    {
+     "id": "a",
+     "text": "6/9"
+    },
+    {
+     "id": "b",
+     "text": "5/9"
+    },
+    {
+     "id": "c",
+     "text": "7/9"
+    },
+    {
+     "id": "d",
+     "text": "2/9"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Multiply the top and the bottom by 3: 2/3 = 6/9.",
+   "hint": "Multiply the top and bottom by the same number.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is greater: 2/12 or 1/3?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/3"
+    },
+    {
+     "id": "b",
+     "text": "2/12"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Give them a common bottom: 2/12 = 6/36 and 1/3 = 12/36. 1/3 is greater.",
+   "hint": "Rewrite both fractions with the same denominator.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d2-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which fraction is greater: 3/5 or 1/6?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3/5"
+    },
+    {
+     "id": "b",
+     "text": "1/6"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Give them a common bottom: 3/5 = 18/30 and 1/6 = 5/30. 3/5 is greater.",
+   "hint": "Rewrite both fractions with the same denominator.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "fill-blank",
+   "style": "word-problem",
+   "prompt": "Sam had 7/8 of a pizza and ate 4/8. What fraction of the pizza is left? (Write a fraction, like 1/2)",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "3/8"
+    ]
+   },
+   "explanation": "7/8 − 4/8 = 3/8. Subtract the tops and keep the bottom.",
+   "hint": "Same denominators: subtract the numerators.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "fill-blank",
+   "style": "word-problem",
+   "prompt": "Ava had 5/6 of a pizza and ate 2/6. What fraction of the pizza is left? (Write a fraction, like 1/2)",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "3/6",
+     "1/2"
+    ]
+   },
+   "explanation": "5/6 − 2/6 = 3/6. Subtract the tops and keep the bottom.",
+   "hint": "Same denominators: subtract the numerators.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 13/5 as a mixed number.",
+   "options": [
+    {
+     "id": "a",
+     "text": "2 3/5"
+    },
+    {
+     "id": "b",
+     "text": "3 3/5"
+    },
+    {
+     "id": "c",
+     "text": "2 2/5"
+    },
+    {
+     "id": "d",
+     "text": "3 2/5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "5/5 is 1 whole. 13 ÷ 5 = 2 with 3 left over: 2 3/5.",
+   "hint": "How many groups of 5 fit in 13?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "4 × 1/3 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1 1/3"
+    },
+    {
+     "id": "b",
+     "text": "4/12"
+    },
+    {
+     "id": "c",
+     "text": "5/3"
+    },
+    {
+     "id": "d",
+     "text": "1/12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4 groups of 1/3 is 4/3, which is 1 1/3.",
+   "hint": "Multiply the whole number by the top only.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "2 × 3/4 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1 1/2"
+    },
+    {
+     "id": "b",
+     "text": "6/8"
+    },
+    {
+     "id": "c",
+     "text": "5/4"
+    },
+    {
+     "id": "d",
+     "text": "3/8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "2 groups of 3/4 is 6/4, which is 1 1/2.",
+   "hint": "Multiply the whole number by the top only.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 22/8 as a mixed number.",
+   "options": [
+    {
+     "id": "a",
+     "text": "2 6/8"
+    },
+    {
+     "id": "b",
+     "text": "3 6/8"
+    },
+    {
+     "id": "c",
+     "text": "2 2/8"
+    },
+    {
+     "id": "d",
+     "text": "6 2/8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "8/8 is 1 whole. 22 ÷ 8 = 2 with 6 left over: 2 6/8.",
+   "hint": "How many groups of 8 fit in 22?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "fill-blank",
+   "style": "word-problem",
+   "prompt": "Omar had 7/8 of a pizza and ate 5/8. What fraction of the pizza is left? (Write a fraction, like 1/2)",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "2/8",
+     "1/4"
+    ]
+   },
+   "explanation": "7/8 − 5/8 = 2/8. Subtract the tops and keep the bottom.",
+   "hint": "Same denominators: subtract the numerators.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "4 × 2/3 = ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2 2/3"
+    },
+    {
+     "id": "b",
+     "text": "8/12"
+    },
+    {
+     "id": "c",
+     "text": "6/3"
+    },
+    {
+     "id": "d",
+     "text": "2/12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4 groups of 2/3 is 8/3, which is 2 2/3.",
+   "hint": "Multiply the whole number by the top only.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 22/6 as a mixed number.",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 4/6"
+    },
+    {
+     "id": "b",
+     "text": "4 4/6"
+    },
+    {
+     "id": "c",
+     "text": "3 2/6"
+    },
+    {
+     "id": "d",
+     "text": "4 3/6"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "6/6 is 1 whole. 22 ÷ 6 = 3 with 4 left over: 3 4/6.",
+   "hint": "How many groups of 6 fit in 22?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-fractions-d3-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.",
+   "skill": "g4.fractions",
+   "difficulty": 3,
+   "type": "fill-blank",
+   "style": "word-problem",
+   "prompt": "Maya had 6/10 of a pizza and ate 1/10. What fraction of the pizza is left? (Write a fraction, like 1/2)",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "5/10",
+     "1/2"
+    ]
+   },
+   "explanation": "6/10 − 1/10 = 5/10. Subtract the tops and keep the bottom.",
+   "hint": "Same denominators: subtract the numerators.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.A.1",
+    "CCSS.MATH.4.NF.A.2",
+    "CCSS.MATH.4.NF.B.3",
+    "CCSS.MATH.4.NF.B.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 36/100 as a decimal.",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.36"
+    },
+    {
+     "id": "b",
+     "text": "36.0"
+    },
+    {
+     "id": "c",
+     "text": "0.036"
+    },
+    {
+     "id": "d",
+     "text": "3.6"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "36/100 means 36 hundredths, written 0.36.",
+   "hint": "Hundredths use two places after the point.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 1/10 as a decimal.",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 1,
+    "alt": "A bar with 1 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "0.1"
+    },
+    {
+     "id": "b",
+     "text": "0.01"
+    },
+    {
+     "id": "c",
+     "text": "1.0"
+    },
+    {
+     "id": "d",
+     "text": "1.1"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "1/10 means 1 tenths, written 0.1.",
+   "hint": "The first place after the point is tenths.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 5/10 as a decimal.",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 5,
+    "alt": "A bar with 5 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "0.5"
+    },
+    {
+     "id": "b",
+     "text": "0.05"
+    },
+    {
+     "id": "c",
+     "text": "5.0"
+    },
+    {
+     "id": "d",
+     "text": "1.5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "5/10 means 5 tenths, written 0.5.",
+   "hint": "The first place after the point is tenths.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 78/100 as a decimal.",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.78"
+    },
+    {
+     "id": "b",
+     "text": "78.0"
+    },
+    {
+     "id": "c",
+     "text": "0.078"
+    },
+    {
+     "id": "d",
+     "text": "7.8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "78/100 means 78 hundredths, written 0.78.",
+   "hint": "Hundredths use two places after the point.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 9/10 as a decimal.",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 9,
+    "alt": "A bar with 9 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "0.9"
+    },
+    {
+     "id": "b",
+     "text": "0.09"
+    },
+    {
+     "id": "c",
+     "text": "9.0"
+    },
+    {
+     "id": "d",
+     "text": "1.9"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "9/10 means 9 tenths, written 0.9.",
+   "hint": "The first place after the point is tenths.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 65/100 as a decimal.",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.65"
+    },
+    {
+     "id": "b",
+     "text": "65.0"
+    },
+    {
+     "id": "c",
+     "text": "0.065"
+    },
+    {
+     "id": "d",
+     "text": "6.5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "65/100 means 65 hundredths, written 0.65.",
+   "hint": "Hundredths use two places after the point.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 3/10 as a decimal.",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 3,
+    "alt": "A bar with 3 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "0.3"
+    },
+    {
+     "id": "b",
+     "text": "0.03"
+    },
+    {
+     "id": "c",
+     "text": "3.0"
+    },
+    {
+     "id": "d",
+     "text": "1.3"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3/10 means 3 tenths, written 0.3.",
+   "hint": "The first place after the point is tenths.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 27/100 as a decimal.",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.27"
+    },
+    {
+     "id": "b",
+     "text": "27.0"
+    },
+    {
+     "id": "c",
+     "text": "0.027"
+    },
+    {
+     "id": "d",
+     "text": "2.7"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "27/100 means 27 hundredths, written 0.27.",
+   "hint": "Hundredths use two places after the point.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 2/10 as a decimal.",
+   "media": {
+    "kind": "fraction-bar",
+    "parts": 10,
+    "shaded": 2,
+    "alt": "A bar with 2 of 10 parts shaded"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "0.2"
+    },
+    {
+     "id": "b",
+     "text": "0.02"
+    },
+    {
+     "id": "c",
+     "text": "2.0"
+    },
+    {
+     "id": "d",
+     "text": "1.2"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "2/10 means 2 tenths, written 0.2.",
+   "hint": "The first place after the point is tenths.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d1-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Write 38/100 as a decimal.",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.38"
+    },
+    {
+     "id": "b",
+     "text": "38.0"
+    },
+    {
+     "id": "c",
+     "text": "0.038"
+    },
+    {
+     "id": "d",
+     "text": "3.8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "38/100 means 38 hundredths, written 0.38.",
+   "hint": "Hundredths use two places after the point.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "fill-blank",
+   "style": "standard",
+   "prompt": "Fill in the blank: 7/10 = __/100",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "70"
+    ]
+   },
+   "explanation": "Each tenth is 10 hundredths, so 7/10 = 70/100.",
+   "hint": "Multiply the top and bottom by 10.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which decimal is greater: 0.93 or 0.04?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.93"
+    },
+    {
+     "id": "b",
+     "text": "0.04"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Compare tenths first, then hundredths: 0.93 is greater.",
+   "hint": "Compare the tenths digit first.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which decimal is greater: 0.60 or 0.85?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.85"
+    },
+    {
+     "id": "b",
+     "text": "0.60"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Compare tenths first, then hundredths: 0.85 is greater.",
+   "hint": "Compare the tenths digit first.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which decimal is greater: 0.95 or 0.22?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.95"
+    },
+    {
+     "id": "b",
+     "text": "0.22"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Compare tenths first, then hundredths: 0.95 is greater.",
+   "hint": "Compare the tenths digit first.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which decimal is greater: 0.95 or 0.08?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.95"
+    },
+    {
+     "id": "b",
+     "text": "0.08"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Compare tenths first, then hundredths: 0.95 is greater.",
+   "hint": "Compare the tenths digit first.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which decimal is greater: 0.61 or 0.92?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.92"
+    },
+    {
+     "id": "b",
+     "text": "0.61"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Compare tenths first, then hundredths: 0.92 is greater.",
+   "hint": "Compare the tenths digit first.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which decimal is greater: 0.43 or 0.57?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.57"
+    },
+    {
+     "id": "b",
+     "text": "0.43"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Compare tenths first, then hundredths: 0.57 is greater.",
+   "hint": "Compare the tenths digit first.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which decimal is greater: 0.89 or 0.98?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.98"
+    },
+    {
+     "id": "b",
+     "text": "0.89"
+    },
+    {
+     "id": "c",
+     "text": "They are equal"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Compare tenths first, then hundredths: 0.98 is greater.",
+   "hint": "Compare the tenths digit first.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "fill-blank",
+   "style": "standard",
+   "prompt": "Fill in the blank: 8/10 = __/100",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "80"
+    ]
+   },
+   "explanation": "Each tenth is 10 hundredths, so 8/10 = 80/100.",
+   "hint": "Multiply the top and bottom by 10.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d2-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 2,
+   "type": "fill-blank",
+   "style": "standard",
+   "prompt": "Fill in the blank: 1/10 = __/100",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "10"
+    ]
+   },
+   "explanation": "Each tenth is 10 hundredths, so 1/10 = 10/100.",
+   "hint": "Multiply the top and bottom by 10.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "ordering",
+   "style": "interactive-math",
+   "prompt": "Put these decimals in order from least to greatest.",
+   "items": [
+    "0.71",
+    "0.55",
+    "0.3",
+    "0.8"
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "0.3",
+     "0.55",
+     "0.71",
+     "0.8"
+    ]
+   },
+   "explanation": "Least to greatest: 0.3, 0.55, 0.71, 0.8. Tip: write 0.5 as 0.50 so all have two places.",
+   "hint": "Give every number two decimal places, then compare.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 4/10 + 8/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.48"
+    },
+    {
+     "id": "b",
+     "text": "0.84"
+    },
+    {
+     "id": "c",
+     "text": "4.8"
+    },
+    {
+     "id": "d",
+     "text": "0.12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "4/10 = 40/100. 40/100 + 8/100 = 48/100 = 0.48.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 8/10 + 2/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.82"
+    },
+    {
+     "id": "b",
+     "text": "0.28"
+    },
+    {
+     "id": "c",
+     "text": "8.2"
+    },
+    {
+     "id": "d",
+     "text": "0.10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "8/10 = 80/100. 80/100 + 2/100 = 82/100 = 0.82.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 7/10 + 8/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.78"
+    },
+    {
+     "id": "b",
+     "text": "0.87"
+    },
+    {
+     "id": "c",
+     "text": "7.8"
+    },
+    {
+     "id": "d",
+     "text": "0.15"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "7/10 = 70/100. 70/100 + 8/100 = 78/100 = 0.78.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 3/10 + 4/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.34"
+    },
+    {
+     "id": "b",
+     "text": "0.43"
+    },
+    {
+     "id": "c",
+     "text": "3.4"
+    },
+    {
+     "id": "d",
+     "text": "0.7"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3/10 = 30/100. 30/100 + 4/100 = 34/100 = 0.34.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 8/10 + 5/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.85"
+    },
+    {
+     "id": "b",
+     "text": "0.58"
+    },
+    {
+     "id": "c",
+     "text": "8.5"
+    },
+    {
+     "id": "d",
+     "text": "0.13"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "8/10 = 80/100. 80/100 + 5/100 = 85/100 = 0.85.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 7/10 + 5/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.75"
+    },
+    {
+     "id": "b",
+     "text": "0.57"
+    },
+    {
+     "id": "c",
+     "text": "7.5"
+    },
+    {
+     "id": "d",
+     "text": "0.12"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "7/10 = 70/100. 70/100 + 5/100 = 75/100 = 0.75.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 1/10 + 8/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.18"
+    },
+    {
+     "id": "b",
+     "text": "0.81"
+    },
+    {
+     "id": "c",
+     "text": "1.8"
+    },
+    {
+     "id": "d",
+     "text": "0.9"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "1/10 = 10/100. 10/100 + 8/100 = 18/100 = 0.18.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 3/10 + 3/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.33"
+    },
+    {
+     "id": "b",
+     "text": "3.3"
+    },
+    {
+     "id": "c",
+     "text": "0.6"
+    },
+    {
+     "id": "d",
+     "text": "0.303"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3/10 = 30/100. 30/100 + 3/100 = 33/100 = 0.33.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-decimals-d3-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Fractions",
+   "objective": "Write tenths and hundredths as decimals and compare them.",
+   "skill": "g4.decimals",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is 5/10 + 3/100 as a decimal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0.53"
+    },
+    {
+     "id": "b",
+     "text": "0.35"
+    },
+    {
+     "id": "c",
+     "text": "5.3"
+    },
+    {
+     "id": "d",
+     "text": "0.8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "5/10 = 50/100. 50/100 + 3/100 = 53/100 = 0.53.",
+   "hint": "Change the tenths into hundredths first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.NF.C.5",
+    "CCSS.MATH.4.NF.C.6",
+    "CCSS.MATH.4.NF.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "An angle measures 150°. What kind of angle is it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "obtuse"
+    },
+    {
+     "id": "b",
+     "text": "acute"
+    },
+    {
+     "id": "c",
+     "text": "right"
+    },
+    {
+     "id": "d",
+     "text": "straight"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Acute is less than 90°, right is exactly 90°, obtuse is between 90° and 180°. 150° is obtuse.",
+   "hint": "Compare it with the corner of a book: 90°.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "An angle measures 45°. What kind of angle is it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "acute"
+    },
+    {
+     "id": "b",
+     "text": "right"
+    },
+    {
+     "id": "c",
+     "text": "obtuse"
+    },
+    {
+     "id": "d",
+     "text": "straight"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Acute is less than 90°, right is exactly 90°, obtuse is between 90° and 180°. 45° is acute.",
+   "hint": "Compare it with the corner of a book: 90°.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many seconds are in 5 minutes?",
+   "answer": {
+    "kind": "number",
+    "value": 300
+   },
+   "explanation": "1 minute = 60 seconds, so 5 minutes = 5 × 60 = 300 seconds.",
+   "hint": "Remember: 1 minute = 60 seconds.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "seconds",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "An angle measures 35°. What kind of angle is it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "acute"
+    },
+    {
+     "id": "b",
+     "text": "right"
+    },
+    {
+     "id": "c",
+     "text": "obtuse"
+    },
+    {
+     "id": "d",
+     "text": "straight"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Acute is less than 90°, right is exactly 90°, obtuse is between 90° and 180°. 35° is acute.",
+   "hint": "Compare it with the corner of a book: 90°.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many meters are in 3 kilometers?",
+   "answer": {
+    "kind": "number",
+    "value": 3000
+   },
+   "explanation": "1 kilometer = 1000 meters, so 3 kilometers = 3 × 1000 = 3,000 meters.",
+   "hint": "Remember: 1 kilometer = 1000 meters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "meters",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many grams are in 4 kilograms?",
+   "answer": {
+    "kind": "number",
+    "value": 4000
+   },
+   "explanation": "1 kilogram = 1000 grams, so 4 kilograms = 4 × 1000 = 4,000 grams.",
+   "hint": "Remember: 1 kilogram = 1000 grams.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "grams",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many meters are in 2 kilometers?",
+   "answer": {
+    "kind": "number",
+    "value": 2000
+   },
+   "explanation": "1 kilometer = 1000 meters, so 2 kilometers = 2 × 1000 = 2,000 meters.",
+   "hint": "Remember: 1 kilometer = 1000 meters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "meters",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many centimeters are in 6 meters?",
+   "answer": {
+    "kind": "number",
+    "value": 600
+   },
+   "explanation": "1 meter = 100 centimeters, so 6 meters = 6 × 100 = 600 centimeters.",
+   "hint": "Remember: 1 meter = 100 centimeters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "centimeters",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "An angle measures 120°. What kind of angle is it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "obtuse"
+    },
+    {
+     "id": "b",
+     "text": "acute"
+    },
+    {
+     "id": "c",
+     "text": "right"
+    },
+    {
+     "id": "d",
+     "text": "straight"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Acute is less than 90°, right is exactly 90°, obtuse is between 90° and 180°. 120° is obtuse.",
+   "hint": "Compare it with the corner of a book: 90°.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d1-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "An angle measures 170°. What kind of angle is it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "obtuse"
+    },
+    {
+     "id": "b",
+     "text": "acute"
+    },
+    {
+     "id": "c",
+     "text": "right"
+    },
+    {
+     "id": "d",
+     "text": "straight"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Acute is less than 90°, right is exactly 90°, obtuse is between 90° and 180°. 170° is obtuse.",
+   "hint": "Compare it with the corner of a book: 90°.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A garden is 20 m long and 3 m wide. What is its area?",
+   "answer": {
+    "kind": "number",
+    "value": 60
+   },
+   "explanation": "Area = length × width = 20 × 3 = 60 square meters.",
+   "hint": "Area covers the inside: multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "square meters",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Two angles together make a straight line (180°). One is 35°. What is the other?",
+   "answer": {
+    "kind": "number",
+    "value": 145
+   },
+   "explanation": "180° − 35° = 145°.",
+   "hint": "The two angles add up to 180°.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "°",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Two angles together make a straight line (180°). One is 60°. What is the other?",
+   "answer": {
+    "kind": "number",
+    "value": 120
+   },
+   "explanation": "180° − 60° = 120°.",
+   "hint": "The two angles add up to 180°.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "°",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Two angles together make a right angle (90°). One is 30°. What is the other?",
+   "answer": {
+    "kind": "number",
+    "value": 60
+   },
+   "explanation": "90° − 30° = 60°.",
+   "hint": "The two angles add up to 90°.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "°",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Two angles together make a right angle (90°). One is 55°. What is the other?",
+   "answer": {
+    "kind": "number",
+    "value": 35
+   },
+   "explanation": "90° − 55° = 35°.",
+   "hint": "The two angles add up to 90°.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "°",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A garden is 15 m long and 3 m wide. What is its area?",
+   "answer": {
+    "kind": "number",
+    "value": 45
+   },
+   "explanation": "Area = length × width = 15 × 3 = 45 square meters.",
+   "hint": "Area covers the inside: multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "square meters",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A garden is 6 m long and 5 m wide. What is its area?",
+   "answer": {
+    "kind": "number",
+    "value": 30
+   },
+   "explanation": "Area = length × width = 6 × 5 = 30 square meters.",
+   "hint": "Area covers the inside: multiply.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "square meters",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Two angles together make a right angle (90°). One is 40°. What is the other?",
+   "answer": {
+    "kind": "number",
+    "value": 50
+   },
+   "explanation": "90° − 40° = 50°.",
+   "hint": "The two angles add up to 90°.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "°",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Two angles together make a straight line (180°). One is 25°. What is the other?",
+   "answer": {
+    "kind": "number",
+    "value": 155
+   },
+   "explanation": "180° − 25° = 155°.",
+   "hint": "The two angles add up to 180°.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "°",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d2-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A garden is 21 m long and 15 m wide. What is its perimeter?",
+   "answer": {
+    "kind": "number",
+    "value": 72
+   },
+   "explanation": "Perimeter = 2 × (21 + 15) = 72 m.",
+   "hint": "Perimeter goes around the edge: add all sides.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "m",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-01",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A ribbon is 4 m 69 cm long. How long is it in centimeters?",
+   "answer": {
+    "kind": "number",
+    "value": 469
+   },
+   "explanation": "4 m = 400 cm. 400 + 69 = 469 cm.",
+   "hint": "1 meter = 100 centimeters.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "cm",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-02",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A ribbon is 9 m 83 cm long. How long is it in centimeters?",
+   "answer": {
+    "kind": "number",
+    "value": 983
+   },
+   "explanation": "9 m = 900 cm. 900 + 83 = 983 cm.",
+   "hint": "1 meter = 100 centimeters.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "cm",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-03",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A ribbon is 4 m 77 cm long. How long is it in centimeters?",
+   "answer": {
+    "kind": "number",
+    "value": 477
+   },
+   "explanation": "4 m = 400 cm. 400 + 77 = 477 cm.",
+   "hint": "1 meter = 100 centimeters.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "cm",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-04",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "How many degrees is a full turn?",
+   "options": [
+    {
+     "id": "a",
+     "text": "360°"
+    },
+    {
+     "id": "b",
+     "text": "90°"
+    },
+    {
+     "id": "c",
+     "text": "180°"
+    },
+    {
+     "id": "d",
+     "text": "270°"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A full turn is 360°, so a full turn is 360°.",
+   "hint": "A full turn is 360°.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-05",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "How many degrees is a quarter turn?",
+   "options": [
+    {
+     "id": "a",
+     "text": "90°"
+    },
+    {
+     "id": "b",
+     "text": "180°"
+    },
+    {
+     "id": "c",
+     "text": "270°"
+    },
+    {
+     "id": "d",
+     "text": "360°"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A full turn is 360°, so a quarter turn is 90°.",
+   "hint": "A full turn is 360°.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-06",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "How many degrees is three quarters of a turn?",
+   "options": [
+    {
+     "id": "a",
+     "text": "270°"
+    },
+    {
+     "id": "b",
+     "text": "90°"
+    },
+    {
+     "id": "c",
+     "text": "180°"
+    },
+    {
+     "id": "d",
+     "text": "360°"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A full turn is 360°, so three quarters of a turn is 270°.",
+   "hint": "A full turn is 360°.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-07",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A ribbon is 5 m 37 cm long. How long is it in centimeters?",
+   "answer": {
+    "kind": "number",
+    "value": 537
+   },
+   "explanation": "5 m = 500 cm. 500 + 37 = 537 cm.",
+   "hint": "1 meter = 100 centimeters.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "cm",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-08",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A rectangle has an area of 24 square cm. Its length is 8 cm. What is its perimeter?",
+   "answer": {
+    "kind": "number",
+    "value": 22
+   },
+   "explanation": "Width = 24 ÷ 8 = 3 cm. Perimeter = 2 × (8 + 3) = 22 cm.",
+   "hint": "Find the missing side first, then go around.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "cm",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-09",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "How many degrees is a half turn?",
+   "options": [
+    {
+     "id": "a",
+     "text": "180°"
+    },
+    {
+     "id": "b",
+     "text": "90°"
+    },
+    {
+     "id": "c",
+     "text": "270°"
+    },
+    {
+     "id": "d",
+     "text": "360°"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A full turn is 360°, so a half turn is 180°.",
+   "hint": "A full turn is 360°.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g4-angles-measure-d3-10",
+   "subject": "math",
+   "grade": 4,
+   "topic": "Measurement & geometry",
+   "objective": "Classify angles, find unknown angles, convert units and use area and perimeter.",
+   "skill": "g4.angles-measure",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A ribbon is 2 m 21 cm long. How long is it in centimeters?",
+   "answer": {
+    "kind": "number",
+    "value": 221
+   },
+   "explanation": "2 m = 200 cm. 200 + 21 = 221 cm.",
+   "hint": "1 meter = 100 centimeters.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.4.MD.A.1",
+    "CCSS.MATH.4.MD.A.3",
+    "CCSS.MATH.4.MD.C.5",
+    "CCSS.MATH.4.MD.C.7"
+   ],
+   "unit": "cm",
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}
