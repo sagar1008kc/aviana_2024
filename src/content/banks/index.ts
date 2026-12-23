@@ -11,7 +11,9 @@ const loaders: Record<string, () => Promise<{ default: unknown }>> = {
   "math-3": () => import("./math-grade-3.json"),
   "math-4": () => import("./math-grade-4.json"),
   "math-5": () => import("./math-grade-5.json"),
+  "ela-1": () => import("./ela-grade-1.json"),
   "ela-2": () => import("./ela-grade-2.json"),
+  "ela-3": () => import("./ela-grade-3.json"),
   "science-3": () => import("./science-grade-3.json"),
 };
 

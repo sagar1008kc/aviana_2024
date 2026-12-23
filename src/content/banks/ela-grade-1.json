@@ -1,0 +1,1738 @@
+{
+ "subject": "ela",
+ "grade": 1,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "hand-authored, structurally validated",
+  "notes": "Recommend literacy-educator review before wide release."
+ },
+ "questions": [
+  {
+   "id": "ela-g1-letters-sounds-d1-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What sound does this word start with? 🐟 fish",
+   "media": {
+    "kind": "objects",
+    "emoji": "🐟",
+    "count": 1,
+    "alt": "A fish"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "f"
+    },
+    {
+     "id": "b",
+     "text": "s"
+    },
+    {
+     "id": "c",
+     "text": "m"
+    },
+    {
+     "id": "d",
+     "text": "t"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Fish starts with the \"fff\" sound, like a little fan blowing.",
+   "hint": "Say \"fish\" slowly. What does your mouth do first?",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-letters-sounds-d1-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What sound does this word start with? 🐝 bee",
+   "media": {
+    "kind": "objects",
+    "emoji": "🐝",
+    "count": 1,
+    "alt": "A bee"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "b"
+    },
+    {
+     "id": "b",
+     "text": "d"
+    },
+    {
+     "id": "c",
+     "text": "p"
+    },
+    {
+     "id": "d",
+     "text": "v"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Bee starts with \"b\": your lips pop together.",
+   "hint": "Put your lips together and pop!",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-letters-sounds-d1-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which word starts with the same sound as ☀️ sun?",
+   "media": {
+    "kind": "objects",
+    "emoji": "☀️",
+    "count": 1,
+    "alt": "The sun"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "sock"
+    },
+    {
+     "id": "b",
+     "text": "moon"
+    },
+    {
+     "id": "c",
+     "text": "fox"
+    },
+    {
+     "id": "d",
+     "text": "cup"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Sun and sock both start with \"sss\", like a snake.",
+   "hint": "Listen for the snake sound: sss.",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-letters-sounds-d2-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What sound does this word END with? 🐱 cat",
+   "media": {
+    "kind": "objects",
+    "emoji": "🐱",
+    "count": 1,
+    "alt": "A cat"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "t"
+    },
+    {
+     "id": "b",
+     "text": "c"
+    },
+    {
+     "id": "c",
+     "text": "a"
+    },
+    {
+     "id": "d",
+     "text": "p"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "c-a-t: the last sound is \"t\".",
+   "hint": "Say the word and listen to the very end.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-letters-sounds-d2-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word has the short \"a\" sound, like in \"apple\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "hat"
+    },
+    {
+     "id": "b",
+     "text": "hot"
+    },
+    {
+     "id": "c",
+     "text": "hit"
+    },
+    {
+     "id": "d",
+     "text": "hut"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "h-a-t has the short \"a\" sound, just like apple.",
+   "hint": "Say \"a-a-apple\". Which word has that sound in the middle?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-letters-sounds-d2-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Put the sounds together: c - u - p. What word is it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "cup"
+    },
+    {
+     "id": "b",
+     "text": "cap"
+    },
+    {
+     "id": "c",
+     "text": "pup"
+    },
+    {
+     "id": "d",
+     "text": "cut"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "c + u + p blends into \"cup\".",
+   "hint": "Say the sounds faster and faster until they join.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-letters-sounds-d3-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "image",
+   "prompt": "How many sounds do you hear in the word \"ship\"? 🚢",
+   "media": {
+    "kind": "objects",
+    "emoji": "🚢",
+    "count": 1,
+    "alt": "A ship"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 3
+   },
+   "explanation": "sh - i - p: 3 sounds. \"sh\" is two letters but only one sound!",
+   "hint": "Tap a finger for each sound you hear.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-letters-sounds-d3-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.",
+   "skill": "g1e.letters-sounds",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Change the first sound in \"pig\" to \"w\". What new word do you make?",
+   "options": [
+    {
+     "id": "a",
+     "text": "wig"
+    },
+    {
+     "id": "b",
+     "text": "wag"
+    },
+    {
+     "id": "c",
+     "text": "win"
+    },
+    {
+     "id": "d",
+     "text": "pin"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "pig → wig. Only the first sound changes.",
+   "hint": "Keep \"-ig\" and put \"w\" in front.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.2",
+    "CCSS.ELA-LITERACY.RF.1.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d1-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is \"the\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "the"
+    },
+    {
+     "id": "b",
+     "text": "then"
+    },
+    {
+     "id": "c",
+     "text": "they"
+    },
+    {
+     "id": "d",
+     "text": "he"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"the\" is one of the most used words in English. Learning it by sight helps you read fast.",
+   "hint": "It is a short word with 3 letters: t-h-e.",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d1-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word rhymes with \"cat\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "hat"
+    },
+    {
+     "id": "b",
+     "text": "cup"
+    },
+    {
+     "id": "c",
+     "text": "dog"
+    },
+    {
+     "id": "d",
+     "text": "car"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "cat and hat both end with \"-at\". They are in the same word family.",
+   "hint": "Rhyming words sound the same at the end.",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d1-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Finish the sentence: \"I ___ a dog.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "see"
+    },
+    {
+     "id": "b",
+     "text": "sea"
+    },
+    {
+     "id": "c",
+     "text": "she"
+    },
+    {
+     "id": "d",
+     "text": "so"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"I see a dog.\" makes sense. \"see\" means look with your eyes.",
+   "hint": "Which word means look?",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d2-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word belongs in the \"-op\" family, like \"top\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "hop"
+    },
+    {
+     "id": "b",
+     "text": "hip"
+    },
+    {
+     "id": "c",
+     "text": "hat"
+    },
+    {
+     "id": "d",
+     "text": "hot"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "top, hop, mop and stop all end with \"-op\".",
+   "hint": "Look at the end of each word.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d2-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Finish the sentence: \"Can you come ___ my house?\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "to"
+    },
+    {
+     "id": "b",
+     "text": "go"
+    },
+    {
+     "id": "c",
+     "text": "no"
+    },
+    {
+     "id": "d",
+     "text": "do"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"Can you come to my house?\" uses \"to\".",
+   "hint": "Read the sentence with each word. Which one sounds right?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d2-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Finish the sentence: \"They ___ playing in the park.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "are"
+    },
+    {
+     "id": "b",
+     "text": "is"
+    },
+    {
+     "id": "c",
+     "text": "am"
+    },
+    {
+     "id": "d",
+     "text": "be"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "We say \"they are\": more than one person takes \"are\".",
+   "hint": "They means more than one person.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d3-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word does NOT rhyme with the others: \"cake, lake, bike, make\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "bike"
+    },
+    {
+     "id": "b",
+     "text": "cake"
+    },
+    {
+     "id": "c",
+     "text": "lake"
+    },
+    {
+     "id": "d",
+     "text": "make"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "cake, lake and make end with \"-ake\". bike ends with \"-ike\".",
+   "hint": "Say each word and listen to the end.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sight-words-d3-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Foundational skills",
+   "objective": "Read common sight words and words that rhyme in the same word family.",
+   "skill": "g1e.sight-words",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Finish the sentence: \"___ is your name?\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "What"
+    },
+    {
+     "id": "b",
+     "text": "Who"
+    },
+    {
+     "id": "c",
+     "text": "Where"
+    },
+    {
+     "id": "d",
+     "text": "When"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"What is your name?\" asks for a name. Who asks for a person, where for a place, when for a time.",
+   "hint": "You are asking for a name, not a place or a time.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.1.3.G",
+    "CCSS.ELA-LITERACY.RF.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d1-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which one is a fruit?",
+   "options": [
+    {
+     "id": "a",
+     "text": "banana 🍌"
+    },
+    {
+     "id": "b",
+     "text": "chair 🪑"
+    },
+    {
+     "id": "c",
+     "text": "shoe 👟"
+    },
+    {
+     "id": "d",
+     "text": "car 🚗"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A banana is a fruit. The others are things we use.",
+   "hint": "Which one can you eat?",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d1-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the opposite of \"big\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "small"
+    },
+    {
+     "id": "b",
+     "text": "tall"
+    },
+    {
+     "id": "c",
+     "text": "huge"
+    },
+    {
+     "id": "d",
+     "text": "round"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Big and small are opposites.",
+   "hint": "Think of an elephant and a mouse.",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d1-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word tells about color?",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "run"
+    },
+    {
+     "id": "c",
+     "text": "ten"
+    },
+    {
+     "id": "d",
+     "text": "soft"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Red is a color. Words that describe things are called describing words.",
+   "hint": "Look around: which word is a color?",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d2-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word does NOT belong: dog, cat, cow, apple?",
+   "options": [
+    {
+     "id": "a",
+     "text": "apple"
+    },
+    {
+     "id": "b",
+     "text": "dog"
+    },
+    {
+     "id": "c",
+     "text": "cat"
+    },
+    {
+     "id": "d",
+     "text": "cow"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Dog, cat and cow are animals. An apple is a fruit.",
+   "hint": "Three of them are animals.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d2-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the opposite of \"up\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "down"
+    },
+    {
+     "id": "b",
+     "text": "out"
+    },
+    {
+     "id": "c",
+     "text": "on"
+    },
+    {
+     "id": "d",
+     "text": "over"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Up and down are opposites.",
+   "hint": "Where does a ball go after you throw it up?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d2-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word means almost the same as \"happy\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "glad"
+    },
+    {
+     "id": "b",
+     "text": "sad"
+    },
+    {
+     "id": "c",
+     "text": "mad"
+    },
+    {
+     "id": "d",
+     "text": "bad"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Happy and glad mean nearly the same thing.",
+   "hint": "Which word would make you smile?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d3-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is the biggest way to say \"big\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "giant"
+    },
+    {
+     "id": "b",
+     "text": "big"
+    },
+    {
+     "id": "c",
+     "text": "large"
+    },
+    {
+     "id": "d",
+     "text": "little"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Big → large → giant. Giant is the strongest word.",
+   "hint": "Which word sounds the most enormous?",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-words-d3-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Vocabulary",
+   "objective": "Sort words into groups, find opposites and use describing words.",
+   "skill": "g1e.words",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A spoon, a fork and a cup are all things we use to…",
+   "options": [
+    {
+     "id": "a",
+     "text": "eat and drink"
+    },
+    {
+     "id": "b",
+     "text": "write"
+    },
+    {
+     "id": "c",
+     "text": "play music"
+    },
+    {
+     "id": "d",
+     "text": "sleep"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "We use a spoon, a fork and a cup when we eat and drink.",
+   "hint": "Where do you use these things?",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d1-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which one is a complete sentence?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The bird can fly."
+    },
+    {
+     "id": "b",
+     "text": "the bird"
+    },
+    {
+     "id": "c",
+     "text": "can fly"
+    },
+    {
+     "id": "d",
+     "text": "bird fly the"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A sentence tells a whole idea: who (the bird) and what it does (can fly).",
+   "hint": "Which one tells a whole idea?",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d1-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which end mark goes here? \"I like to read\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "."
+    },
+    {
+     "id": "b",
+     "text": "?"
+    },
+    {
+     "id": "c",
+     "text": ","
+    },
+    {
+     "id": "d",
+     "text": "-"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "It is a telling sentence, so it ends with a period (full stop).",
+   "hint": "Is it telling or asking?",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d1-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word should start with a capital letter? \"my dog is fun.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "my"
+    },
+    {
+     "id": "b",
+     "text": "dog"
+    },
+    {
+     "id": "c",
+     "text": "is"
+    },
+    {
+     "id": "d",
+     "text": "fun"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The first word of a sentence always starts with a capital letter: \"My dog is fun.\"",
+   "hint": "Look at the very first word.",
+   "estimatedSeconds": 55,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d2-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which end mark goes here? \"Do you like pizza\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "?"
+    },
+    {
+     "id": "b",
+     "text": "."
+    },
+    {
+     "id": "c",
+     "text": "!"
+    },
+    {
+     "id": "d",
+     "text": ","
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The sentence asks something, so it needs a question mark.",
+   "hint": "Is it asking?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d2-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is an action word (something you can do)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "jump"
+    },
+    {
+     "id": "b",
+     "text": "ball"
+    },
+    {
+     "id": "c",
+     "text": "blue"
+    },
+    {
+     "id": "d",
+     "text": "tree"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "You can jump! Action words are called verbs.",
+   "hint": "Which one can you DO?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d2-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "One cat, two…",
+   "options": [
+    {
+     "id": "a",
+     "text": "cats"
+    },
+    {
+     "id": "b",
+     "text": "cat"
+    },
+    {
+     "id": "c",
+     "text": "cates"
+    },
+    {
+     "id": "d",
+     "text": "catz"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "For more than one, we usually add -s: cat → cats.",
+   "hint": "Add a letter to show more than one.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d3-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word needs a capital letter? \"I play with ali at the park.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "ali"
+    },
+    {
+     "id": "b",
+     "text": "play"
+    },
+    {
+     "id": "c",
+     "text": "with"
+    },
+    {
+     "id": "d",
+     "text": "park"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Ali is a person's name. Names of people start with a capital letter: \"I play with Ali at the park.\"",
+   "hint": "Look for a person's name.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-sentences-d3-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Language",
+   "objective": "Build complete sentences with capitals, end marks, action words and plurals.",
+   "skill": "g1e.sentences",
+   "difficulty": 3,
+   "type": "ordering",
+   "style": "standard",
+   "prompt": "Put the words in order to make a sentence.",
+   "items": [
+    "park.",
+    "We",
+    "the",
+    "to",
+    "went"
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "We",
+     "went",
+     "to",
+     "the",
+     "park."
+    ]
+   },
+   "explanation": "\"We went to the park.\" It starts with a capital and ends with a period.",
+   "hint": "The word with a capital goes first; the word with the period goes last.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.1.1",
+    "CCSS.ELA-LITERACY.L.1.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d1-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What color is Tom's ball?",
+   "passage": "Tom has a red ball. He kicks the ball to his sister Nia. Nia kicks it back. The ball goes up, up, up into a tree! Dad gets it down. Tom and Nia say, \"Thank you, Dad!\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "yellow"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The first sentence says Tom has a red ball.",
+   "hint": "Look at the first sentence.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d1-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Where does the duck live?",
+   "passage": "A little duck lives on a pond. Every morning she swims to find food. She eats bugs and plants. At night she sleeps in the tall grass where she is safe and warm.",
+   "options": [
+    {
+     "id": "a",
+     "text": "on a pond"
+    },
+    {
+     "id": "b",
+     "text": "in a house"
+    },
+    {
+     "id": "c",
+     "text": "in a tree"
+    },
+    {
+     "id": "d",
+     "text": "at school"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The story says the little duck lives on a pond.",
+   "hint": "Look at the first sentence.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d1-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What was the weather like?",
+   "passage": "It was raining. Zoe was sad because she could not go outside. Then Grandma had an idea. They built a big blanket fort and read books inside it. Zoe laughed. \"Rainy days can be fun!\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "rainy"
+    },
+    {
+     "id": "b",
+     "text": "sunny"
+    },
+    {
+     "id": "c",
+     "text": "snowy"
+    },
+    {
+     "id": "d",
+     "text": "windy"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The story starts: \"It was raining.\"",
+   "hint": "Read the first sentence.",
+   "estimatedSeconds": 85,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d2-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Where did the ball go?",
+   "passage": "Tom has a red ball. He kicks the ball to his sister Nia. Nia kicks it back. The ball goes up, up, up into a tree! Dad gets it down. Tom and Nia say, \"Thank you, Dad!\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "into a tree"
+    },
+    {
+     "id": "b",
+     "text": "into the sea"
+    },
+    {
+     "id": "c",
+     "text": "under a car"
+    },
+    {
+     "id": "d",
+     "text": "into a box"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The ball went up, up, up into a tree.",
+   "hint": "What did Dad have to get it down from?",
+   "estimatedSeconds": 100,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d2-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What does the duck eat?",
+   "passage": "A little duck lives on a pond. Every morning she swims to find food. She eats bugs and plants. At night she sleeps in the tall grass where she is safe and warm.",
+   "options": [
+    {
+     "id": "a",
+     "text": "bugs and plants"
+    },
+    {
+     "id": "b",
+     "text": "pizza and cake"
+    },
+    {
+     "id": "c",
+     "text": "rocks and sand"
+    },
+    {
+     "id": "d",
+     "text": "fish and bread"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The story says she eats bugs and plants.",
+   "hint": "Find the sentence with the word \"eats\".",
+   "estimatedSeconds": 100,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d2-03",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Why was Zoe sad at first?",
+   "passage": "It was raining. Zoe was sad because she could not go outside. Then Grandma had an idea. They built a big blanket fort and read books inside it. Zoe laughed. \"Rainy days can be fun!\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "She could not go outside"
+    },
+    {
+     "id": "b",
+     "text": "She lost her book"
+    },
+    {
+     "id": "c",
+     "text": "Grandma went home"
+    },
+    {
+     "id": "d",
+     "text": "Her fort fell down"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The story says Zoe was sad because she could not go outside.",
+   "hint": "Look for the word \"because\".",
+   "estimatedSeconds": 100,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d3-01",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "How did Zoe feel at the end?",
+   "passage": "It was raining. Zoe was sad because she could not go outside. Then Grandma had an idea. They built a big blanket fort and read books inside it. Zoe laughed. \"Rainy days can be fun!\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "happy"
+    },
+    {
+     "id": "b",
+     "text": "sad"
+    },
+    {
+     "id": "c",
+     "text": "angry"
+    },
+    {
+     "id": "d",
+     "text": "scared"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Zoe laughed and said rainy days can be fun, so she felt happy.",
+   "hint": "What did Zoe do and say at the end?",
+   "estimatedSeconds": 115,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g1-reading-d3-02",
+   "subject": "ela",
+   "grade": 1,
+   "topic": "Reading",
+   "objective": "Answer questions about key details and retell short stories in order.",
+   "skill": "g1e.reading",
+   "difficulty": 3,
+   "type": "ordering",
+   "style": "reading-comprehension",
+   "prompt": "Put what happened in order.",
+   "passage": "Tom has a red ball. He kicks the ball to his sister Nia. Nia kicks it back. The ball goes up, up, up into a tree! Dad gets it down. Tom and Nia say, \"Thank you, Dad!\"",
+   "items": [
+    "Dad got the ball down.",
+    "Tom kicked the ball to Nia.",
+    "The ball went into a tree."
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "Tom kicked the ball to Nia.",
+     "The ball went into a tree.",
+     "Dad got the ball down."
+    ]
+   },
+   "explanation": "First Tom kicked the ball, then it went into the tree, then Dad got it down.",
+   "hint": "What happened first in the story?",
+   "estimatedSeconds": 115,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.1.1",
+    "CCSS.ELA-LITERACY.RL.1.2",
+    "CCSS.ELA-LITERACY.RI.1.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}
