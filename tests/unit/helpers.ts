@@ -10,7 +10,7 @@ export function readBank(subject: string, grade: number): QuestionBank {
   const file = path.resolve(__dirname, `../../src/content/banks/${subject}-grade-${grade}.json`);
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
-export const ALL_BANKS = [["math", 1], ["math", 2], ["math", 3], ["math", 4], ["math", 5], ["ela", 2], ["science", 3]] as const;
+export const ALL_BANKS = [["math", 1], ["math", 2], ["math", 3], ["math", 4], ["math", 5], ["ela", 1], ["ela", 2], ["ela", 3], ["science", 3]] as const;
 
 export function correctResponse(q: Question): Response {
   const a = q.answer;

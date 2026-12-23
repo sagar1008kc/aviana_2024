@@ -1,0 +1,1722 @@
+{
+ "subject": "ela",
+ "grade": 3,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "hand-authored, structurally validated",
+  "notes": "Recommend literacy-educator review before wide release."
+ },
+ "questions": [
+  {
+   "id": "ela-g3-word-study-d1-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What does the suffix \"-ful\" mean in \"helpful\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "full of"
+    },
+    {
+     "id": "b",
+     "text": "without"
+    },
+    {
+     "id": "c",
+     "text": "again"
+    },
+    {
+     "id": "d",
+     "text": "not"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "-ful means \"full of\". Helpful means full of help.",
+   "hint": "Think of cheerful and careful.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-word-study-d1-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What does \"pre-\" mean in \"preheat\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "before"
+    },
+    {
+     "id": "b",
+     "text": "after"
+    },
+    {
+     "id": "c",
+     "text": "again"
+    },
+    {
+     "id": "d",
+     "text": "not"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "pre- means before. You preheat an oven before you bake.",
+   "hint": "Think of preview: you see it before.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-word-study-d1-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many syllables are in the word \"dinosaur\"?",
+   "answer": {
+    "kind": "number",
+    "value": 3
+   },
+   "explanation": "di-no-saur: 3 syllables.",
+   "hint": "Clap the beats as you say it.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-word-study-d2-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What does \"careless\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "without care"
+    },
+    {
+     "id": "b",
+     "text": "full of care"
+    },
+    {
+     "id": "c",
+     "text": "caring again"
+    },
+    {
+     "id": "d",
+     "text": "before caring"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "-less means without. Careless means without care.",
+   "hint": "Think of homeless, fearless, endless.",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-word-study-d2-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word means \"to not agree\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "disagree"
+    },
+    {
+     "id": "b",
+     "text": "reagree"
+    },
+    {
+     "id": "c",
+     "text": "agreeful"
+    },
+    {
+     "id": "d",
+     "text": "agreeless"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "dis- means not or the opposite of. Disagree means not agree.",
+   "hint": "Think of dislike and disappear.",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-word-study-d2-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the base (root) word in \"unbreakable\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "break"
+    },
+    {
+     "id": "b",
+     "text": "able"
+    },
+    {
+     "id": "c",
+     "text": "un"
+    },
+    {
+     "id": "d",
+     "text": "breaka"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "un + break + able. The base word is break. Unbreakable means not able to be broken.",
+   "hint": "Cover the beginning and the ending. What is left?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-word-study-d3-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Add \"-ing\" to \"hop\". Which spelling is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "hopping"
+    },
+    {
+     "id": "b",
+     "text": "hoping"
+    },
+    {
+     "id": "c",
+     "text": "hopeing"
+    },
+    {
+     "id": "d",
+     "text": "hopying"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "For a short word with one short vowel and one final consonant, double the consonant: hop → hopping. (\"hoping\" comes from hope!)",
+   "hint": "hop has a short o. Do you double the p?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-word-study-d3-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Foundational skills",
+   "objective": "Use prefixes, suffixes and base words to read and spell new words.",
+   "skill": "g3e.word-study",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word means \"one who teaches\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "teacher"
+    },
+    {
+     "id": "b",
+     "text": "teaching"
+    },
+    {
+     "id": "c",
+     "text": "taught"
+    },
+    {
+     "id": "d",
+     "text": "teachable"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The suffix -er can mean \"a person who\": teach → teacher, paint → painter.",
+   "hint": "Think of baker and farmer.",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.RF.3.3",
+    "CCSS.ELA-LITERACY.L.3.4.B"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d1-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "\"The ancient castle was built over 800 years ago.\" What does \"ancient\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "very old"
+    },
+    {
+     "id": "b",
+     "text": "very tall"
+    },
+    {
+     "id": "c",
+     "text": "brand new"
+    },
+    {
+     "id": "d",
+     "text": "very small"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The clue \"over 800 years ago\" tells us ancient means very old.",
+   "hint": "Use the clue: when was it built?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d1-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is an antonym (opposite) of \"generous\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "selfish"
+    },
+    {
+     "id": "b",
+     "text": "kind"
+    },
+    {
+     "id": "c",
+     "text": "giving"
+    },
+    {
+     "id": "d",
+     "text": "friendly"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Generous means happy to share. Selfish means not wanting to share.",
+   "hint": "Generous people share. What is the opposite?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d1-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is a synonym (same meaning) of \"quick\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "fast"
+    },
+    {
+     "id": "b",
+     "text": "slow"
+    },
+    {
+     "id": "c",
+     "text": "quiet"
+    },
+    {
+     "id": "d",
+     "text": "late"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Quick and fast mean the same thing.",
+   "hint": "A cheetah is quick. It is also…",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d2-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "\"It's raining cats and dogs!\" What does this mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is raining very hard"
+    },
+    {
+     "id": "b",
+     "text": "Pets are falling from the sky"
+    },
+    {
+     "id": "c",
+     "text": "It is a little cloudy"
+    },
+    {
+     "id": "d",
+     "text": "Animals are playing outside"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "This is an idiom: a saying that doesn't mean exactly what the words say. It means it's raining very hard.",
+   "hint": "Idioms are not meant to be taken word for word.",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d2-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word shows the strongest feeling? (warm, hot, boiling)",
+   "options": [
+    {
+     "id": "a",
+     "text": "boiling"
+    },
+    {
+     "id": "b",
+     "text": "warm"
+    },
+    {
+     "id": "c",
+     "text": "hot"
+    },
+    {
+     "id": "d",
+     "text": "cool"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "warm → hot → boiling. Words can show shades of meaning, from a little to a lot.",
+   "hint": "Which one is the hottest?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d2-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "In which sentence does \"light\" mean \"not heavy\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The bag is light enough to carry."
+    },
+    {
+     "id": "b",
+     "text": "Turn on the light, please."
+    },
+    {
+     "id": "c",
+     "text": "The sun gives us light."
+    },
+    {
+     "id": "d",
+     "text": "Light the candle carefully."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Some words have more than one meaning. \"Light enough to carry\" means not heavy.",
+   "hint": "Which one is about how much something weighs?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d3-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "\"Ravi was all ears when his grandpa told stories.\" What does \"all ears\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "listening carefully"
+    },
+    {
+     "id": "b",
+     "text": "having big ears"
+    },
+    {
+     "id": "c",
+     "text": "falling asleep"
+    },
+    {
+     "id": "d",
+     "text": "talking loudly"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"All ears\" is an idiom that means listening very carefully.",
+   "hint": "What do you use your ears for?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-vocabulary-d3-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Vocabulary",
+   "objective": "Use context clues, multiple meanings, shades of meaning and idioms.",
+   "skill": "g3e.vocabulary",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "\"The hikers were exhausted after climbing all day, so they rested.\" What does \"exhausted\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "very tired"
+    },
+    {
+     "id": "b",
+     "text": "very excited"
+    },
+    {
+     "id": "c",
+     "text": "very lost"
+    },
+    {
+     "id": "d",
+     "text": "very cold"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "They climbed all day and then rested, so exhausted must mean very tired.",
+   "hint": "Why did they need to rest?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.4",
+    "CCSS.ELA-LITERACY.L.3.5"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d1-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Choose the past tense: \"Yesterday, we ___ a song.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "sang"
+    },
+    {
+     "id": "b",
+     "text": "sing"
+    },
+    {
+     "id": "c",
+     "text": "sings"
+    },
+    {
+     "id": "d",
+     "text": "singing"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Sing is an irregular verb. Its past tense is sang.",
+   "hint": "Yesterday means it already happened.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d1-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Choose the future tense: \"Tomorrow, I ___ my grandma.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "will visit"
+    },
+    {
+     "id": "b",
+     "text": "visited"
+    },
+    {
+     "id": "c",
+     "text": "visits"
+    },
+    {
+     "id": "d",
+     "text": "was visiting"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"Will\" shows that something is going to happen in the future.",
+   "hint": "Tomorrow hasn't happened yet.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d1-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word is an adverb (it tells HOW)? \"The turtle walked slowly.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "slowly"
+    },
+    {
+     "id": "b",
+     "text": "turtle"
+    },
+    {
+     "id": "c",
+     "text": "walked"
+    },
+    {
+     "id": "d",
+     "text": "the"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Slowly tells how the turtle walked. Many adverbs end in -ly.",
+   "hint": "Which word tells how it walked?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d2-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is correct? \"A cheetah is ___ than a lion.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "faster"
+    },
+    {
+     "id": "b",
+     "text": "fast"
+    },
+    {
+     "id": "c",
+     "text": "fastest"
+    },
+    {
+     "id": "d",
+     "text": "more fast"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "To compare two things, add -er: fast → faster. Use -est for three or more.",
+   "hint": "You are comparing two animals.",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d2-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which sentence is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "My brother plays the drums."
+    },
+    {
+     "id": "b",
+     "text": "My brother play the drums."
+    },
+    {
+     "id": "c",
+     "text": "My brother playing the drums."
+    },
+    {
+     "id": "d",
+     "text": "My brother are playing the drums."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "One person (my brother) takes \"plays\". The subject and verb must agree.",
+   "hint": "One brother → plays.",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d2-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Choose the best joining word: \"I wanted to go outside, ___ it was raining.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "but"
+    },
+    {
+     "id": "b",
+     "text": "and"
+    },
+    {
+     "id": "c",
+     "text": "so"
+    },
+    {
+     "id": "d",
+     "text": "because"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"But\" joins two ideas that go against each other: wanting to go out, but rain.",
+   "hint": "The second part is a problem for the first part.",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d3-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is correct? \"Of the three hills, this one is the ___.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "highest"
+    },
+    {
+     "id": "b",
+     "text": "higher"
+    },
+    {
+     "id": "c",
+     "text": "high"
+    },
+    {
+     "id": "d",
+     "text": "most high"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Comparing three or more things uses -est: highest.",
+   "hint": "How many hills are being compared?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-grammar-d3-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.",
+   "skill": "g3e.grammar",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the plural of \"mouse\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "mice"
+    },
+    {
+     "id": "b",
+     "text": "mouses"
+    },
+    {
+     "id": "c",
+     "text": "mousies"
+    },
+    {
+     "id": "d",
+     "text": "meese"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Mouse is an irregular noun: one mouse, two mice.",
+   "hint": "This one changes its middle, like foot → feet.",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d1-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which sentence uses quotation marks correctly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Lena said, \"Let's play.\""
+    },
+    {
+     "id": "b",
+     "text": "Lena said, Let's play.\""
+    },
+    {
+     "id": "c",
+     "text": "\"Lena said, Let's play."
+    },
+    {
+     "id": "d",
+     "text": "Lena \"said, Let's play.\""
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Quotation marks go around the exact words someone says: \"Let's play.\"",
+   "hint": "Put the marks around only the words Lena says.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d1-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which shows the toys belong to one dog?",
+   "options": [
+    {
+     "id": "a",
+     "text": "the dog's toys"
+    },
+    {
+     "id": "b",
+     "text": "the dogs toys"
+    },
+    {
+     "id": "c",
+     "text": "the dogs' toy"
+    },
+    {
+     "id": "d",
+     "text": "the dog toys's"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "For one owner, add 's: the dog's toys.",
+   "hint": "One dog: apostrophe, then s.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d1-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A book is called \"the lost kite\". Which words in the title need capital letters?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The, Lost and Kite"
+    },
+    {
+     "id": "b",
+     "text": "only The"
+    },
+    {
+     "id": "c",
+     "text": "only Kite"
+    },
+    {
+     "id": "d",
+     "text": "none of them"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "In titles, the first word and the important words start with capital letters: The Lost Kite.",
+   "hint": "The first word and the important words get capitals.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d2-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is the contraction for \"they are\"?",
+   "options": [
+    {
+     "id": "a",
+     "text": "they're"
+    },
+    {
+     "id": "b",
+     "text": "their"
+    },
+    {
+     "id": "c",
+     "text": "there"
+    },
+    {
+     "id": "d",
+     "text": "theyre"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "they're = they are. The apostrophe takes the place of the missing letter a.",
+   "hint": "Which one has an apostrophe?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d2-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Where does the comma go? \"After lunch we went swimming.\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "After lunch, we went swimming."
+    },
+    {
+     "id": "b",
+     "text": "After, lunch we went swimming."
+    },
+    {
+     "id": "c",
+     "text": "After lunch we, went swimming."
+    },
+    {
+     "id": "d",
+     "text": "After lunch we went, swimming."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A comma goes after an opening phrase like \"After lunch\" so the reader pauses.",
+   "hint": "Where would you take a little breath?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d2-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which sentence uses \"their\" correctly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The children packed their bags."
+    },
+    {
+     "id": "b",
+     "text": "Their going to the zoo."
+    },
+    {
+     "id": "c",
+     "text": "Put the box over their."
+    },
+    {
+     "id": "d",
+     "text": "Their is a cat outside."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "\"Their\" means belonging to them. \"They're\" means they are, and \"there\" is a place.",
+   "hint": "Which one is about something that belongs to them?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d3-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which shows the bikes belong to two girls?",
+   "options": [
+    {
+     "id": "a",
+     "text": "the girls' bikes"
+    },
+    {
+     "id": "b",
+     "text": "the girl's bikes"
+    },
+    {
+     "id": "c",
+     "text": "the girls bikes"
+    },
+    {
+     "id": "d",
+     "text": "the girls's bikes"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "For a plural owner that ends in s, put the apostrophe after the s: the girls' bikes.",
+   "hint": "Two girls → girls, then the apostrophe.",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-punctuation-d3-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Language",
+   "objective": "Punctuate dialogue, possessives, contractions and titles correctly.",
+   "skill": "g3e.punctuation",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which sentence is punctuated correctly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\"Watch out!\" shouted Mo."
+    },
+    {
+     "id": "b",
+     "text": "\"Watch out\" shouted Mo!"
+    },
+    {
+     "id": "c",
+     "text": "Watch out! \"shouted Mo.\""
+    },
+    {
+     "id": "d",
+     "text": "\"Watch out!\" shouted Mo!"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The exclamation mark belongs to Mo's words, so it goes inside the quotation marks.",
+   "hint": "Which words are Mo's exact words?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "CCSS.ELA-LITERACY.L.3.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d1-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What is the main idea of this text?",
+   "passage": "Bees are tiny, but they do a giant job. As bees fly from flower to flower to drink nectar, they carry pollen with them. This helps plants make fruits and seeds. Without bees, we would have far fewer apples, berries and almonds. That is why many people plant flowers to help bees.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bees do an important job helping plants"
+    },
+    {
+     "id": "b",
+     "text": "Bees are very small"
+    },
+    {
+     "id": "c",
+     "text": "Almonds grow on trees"
+    },
+    {
+     "id": "d",
+     "text": "Flowers come in many colors"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Most of the sentences explain how bees help plants make fruit and seeds. That is the main idea.",
+   "hint": "What is the whole text mostly about?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d1-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What was the problem in the story?",
+   "passage": "Sana's kite would not fly. She ran and ran, but it kept crashing. Her friend Jun said, \"Let's look at it.\" Together they found that the tail was too short. Sana tied on a longer ribbon. This time, the kite climbed high into the sky. \"We fixed it together!\" Sana cheered.",
+   "options": [
+    {
+     "id": "a",
+     "text": "The kite would not fly"
+    },
+    {
+     "id": "b",
+     "text": "Sana lost her friend"
+    },
+    {
+     "id": "c",
+     "text": "It started to rain"
+    },
+    {
+     "id": "d",
+     "text": "The kite was the wrong color"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The story starts with the problem: Sana's kite would not fly.",
+   "hint": "What went wrong at the beginning?",
+   "estimatedSeconds": 105,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d1-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Where do hermit crabs live?",
+   "passage": "Hermit crabs do not grow their own shells. Instead, they live in empty shells left by other animals. As a hermit crab grows, its shell gets too tight. Then it searches for a bigger shell and moves in. Some hermit crabs even line up from biggest to smallest to swap shells!",
+   "options": [
+    {
+     "id": "a",
+     "text": "in empty shells from other animals"
+    },
+    {
+     "id": "b",
+     "text": "in shells they grow themselves"
+    },
+    {
+     "id": "c",
+     "text": "in holes in trees"
+    },
+    {
+     "id": "d",
+     "text": "in nests made of grass"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The text says they live in empty shells left by other animals.",
+   "hint": "Look at the second sentence.",
+   "estimatedSeconds": 105,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d2-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Why does a hermit crab look for a new shell?",
+   "passage": "Hermit crabs do not grow their own shells. Instead, they live in empty shells left by other animals. As a hermit crab grows, its shell gets too tight. Then it searches for a bigger shell and moves in. Some hermit crabs even line up from biggest to smallest to swap shells!",
+   "options": [
+    {
+     "id": "a",
+     "text": "Its shell gets too tight as it grows"
+    },
+    {
+     "id": "b",
+     "text": "It wants a prettier color"
+    },
+    {
+     "id": "c",
+     "text": "Its shell breaks every day"
+    },
+    {
+     "id": "d",
+     "text": "Other crabs tell it to move"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "As it grows, its shell gets too tight. That is the cause; finding a new shell is the effect.",
+   "hint": "Look for what happens \"as a hermit crab grows\".",
+   "estimatedSeconds": 120,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d2-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "How did Sana and Jun solve the problem?",
+   "passage": "Sana's kite would not fly. She ran and ran, but it kept crashing. Her friend Jun said, \"Let's look at it.\" Together they found that the tail was too short. Sana tied on a longer ribbon. This time, the kite climbed high into the sky. \"We fixed it together!\" Sana cheered.",
+   "options": [
+    {
+     "id": "a",
+     "text": "They tied on a longer tail"
+    },
+    {
+     "id": "b",
+     "text": "They bought a new kite"
+    },
+    {
+     "id": "c",
+     "text": "They waited for more wind"
+    },
+    {
+     "id": "d",
+     "text": "They gave up and went home"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "They found the tail was too short, so Sana tied on a longer ribbon.",
+   "hint": "What did they find and change?",
+   "estimatedSeconds": 120,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d2-03",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Which sentence is an opinion, not a fact?",
+   "passage": "Bees are tiny, but they do a giant job. As bees fly from flower to flower to drink nectar, they carry pollen with them. This helps plants make fruits and seeds. Without bees, we would have far fewer apples, berries and almonds. That is why many people plant flowers to help bees.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bees are the most beautiful insects."
+    },
+    {
+     "id": "b",
+     "text": "Bees carry pollen from flower to flower."
+    },
+    {
+     "id": "c",
+     "text": "Bees drink nectar."
+    },
+    {
+     "id": "d",
+     "text": "Bees help plants make seeds."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A fact can be checked. \"Most beautiful\" is what someone thinks or feels, so it is an opinion.",
+   "hint": "Which one can't be proved true for everyone?",
+   "estimatedSeconds": 120,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d3-01",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "What lesson does the story teach?",
+   "passage": "Sana's kite would not fly. She ran and ran, but it kept crashing. Her friend Jun said, \"Let's look at it.\" Together they found that the tail was too short. Sana tied on a longer ribbon. This time, the kite climbed high into the sky. \"We fixed it together!\" Sana cheered.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Working together can help solve problems"
+    },
+    {
+     "id": "b",
+     "text": "Kites are too hard to fly"
+    },
+    {
+     "id": "c",
+     "text": "Always buy a long kite"
+    },
+    {
+     "id": "d",
+     "text": "Never ask friends for help"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Sana cheers, \"We fixed it together!\" The lesson is about teamwork and not giving up.",
+   "hint": "What does Sana say at the end?",
+   "estimatedSeconds": 135,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "ela-g3-reading-d3-02",
+   "subject": "ela",
+   "grade": 3,
+   "topic": "Reading",
+   "objective": "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.",
+   "skill": "g3e.reading",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "reading-comprehension",
+   "prompt": "Why do many people plant flowers? Use the text.",
+   "passage": "Bees are tiny, but they do a giant job. As bees fly from flower to flower to drink nectar, they carry pollen with them. This helps plants make fruits and seeds. Without bees, we would have far fewer apples, berries and almonds. That is why many people plant flowers to help bees.",
+   "options": [
+    {
+     "id": "a",
+     "text": "To help bees"
+    },
+    {
+     "id": "b",
+     "text": "To scare bees away"
+    },
+    {
+     "id": "c",
+     "text": "To make honey themselves"
+    },
+    {
+     "id": "d",
+     "text": "To grow almonds in the garden"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The last sentence says people plant flowers to help bees.",
+   "hint": "Look for the words \"That is why\".",
+   "estimatedSeconds": 135,
+   "standards": [
+    "CCSS.ELA-LITERACY.RL.3.2",
+    "CCSS.ELA-LITERACY.RL.3.3",
+    "CCSS.ELA-LITERACY.RI.3.2",
+    "CCSS.ELA-LITERACY.RI.3.3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}

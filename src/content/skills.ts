@@ -50,12 +50,26 @@ export const SKILLS: Skill[] = [
   { id: "g5.expressions", subject: "math", grade: 5, topic: "Algebraic thinking", name: "Expressions & order of operations", objective: "Evaluate and write numerical expressions with parentheses.", standards: ["CCSS.MATH.5.OA.A.1", "CCSS.MATH.5.OA.A.2"] },
   { id: "g5.coordinate", subject: "math", grade: 5, topic: "Geometry", name: "The coordinate plane", objective: "Plot and read points on a coordinate grid.", standards: ["CCSS.MATH.5.G.A.1", "CCSS.MATH.5.G.A.2"] },
 
+  // ── English Language Arts · Grade 1 ─────────────────────────────────
+  { id: "g1e.letters-sounds", subject: "ela", grade: 1, topic: "Foundational skills", name: "Letters & sounds", objective: "Hear first, middle and last sounds; blend sounds into words and swap sounds to make new words.", standards: ["CCSS.ELA-LITERACY.RF.1.2", "CCSS.ELA-LITERACY.RF.1.3"] },
+  { id: "g1e.sight-words", subject: "ela", grade: 1, topic: "Foundational skills", name: "Sight words & word families", objective: "Read common sight words and words that rhyme in the same word family.", standards: ["CCSS.ELA-LITERACY.RF.1.3.G", "CCSS.ELA-LITERACY.RF.1.2"] },
+  { id: "g1e.words", subject: "ela", grade: 1, topic: "Vocabulary", name: "Word meanings", objective: "Sort words into groups, find opposites and use describing words.", standards: ["CCSS.ELA-LITERACY.L.1.5"] },
+  { id: "g1e.sentences", subject: "ela", grade: 1, topic: "Language", name: "First sentences", objective: "Build complete sentences with capitals, end marks, action words and plurals.", standards: ["CCSS.ELA-LITERACY.L.1.1", "CCSS.ELA-LITERACY.L.1.2"] },
+  { id: "g1e.reading", subject: "ela", grade: 1, topic: "Reading", name: "Reading short stories", objective: "Answer questions about key details and retell short stories in order.", standards: ["CCSS.ELA-LITERACY.RL.1.1", "CCSS.ELA-LITERACY.RL.1.2", "CCSS.ELA-LITERACY.RI.1.1"] },
+
   // ── English Language Arts · Grade 2 ─────────────────────────────────
   { id: "g2e.phonics", subject: "ela", grade: 2, topic: "Foundational skills", name: "Phonics & word parts", objective: "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.", standards: ["CCSS.ELA-LITERACY.RF.2.3"] },
   { id: "g2e.vocabulary", subject: "ela", grade: 2, topic: "Vocabulary", name: "Word meanings", objective: "Use synonyms, antonyms, compound words and context clues.", standards: ["CCSS.ELA-LITERACY.L.2.4", "CCSS.ELA-LITERACY.L.2.5"] },
   { id: "g2e.grammar", subject: "ela", grade: 2, topic: "Language", name: "Grammar", objective: "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.", standards: ["CCSS.ELA-LITERACY.L.2.1"] },
   { id: "g2e.punctuation", subject: "ela", grade: 2, topic: "Language", name: "Capitals & punctuation", objective: "Use capital letters, end marks, commas and apostrophes.", standards: ["CCSS.ELA-LITERACY.L.2.2"] },
   { id: "g2e.reading", subject: "ela", grade: 2, topic: "Reading", name: "Reading for meaning", objective: "Answer who, what, where, why and how questions about stories and facts.", standards: ["CCSS.ELA-LITERACY.RL.2.1", "CCSS.ELA-LITERACY.RI.2.1", "CCSS.ELA-LITERACY.RL.2.2"] },
+
+  // ── English Language Arts · Grade 3 ─────────────────────────────────
+  { id: "g3e.word-study", subject: "ela", grade: 3, topic: "Foundational skills", name: "Prefixes, suffixes & spelling", objective: "Use prefixes, suffixes and base words to read and spell new words.", standards: ["CCSS.ELA-LITERACY.RF.3.3", "CCSS.ELA-LITERACY.L.3.4.B"] },
+  { id: "g3e.vocabulary", subject: "ela", grade: 3, topic: "Vocabulary", name: "Context clues & idioms", objective: "Use context clues, multiple meanings, shades of meaning and idioms.", standards: ["CCSS.ELA-LITERACY.L.3.4", "CCSS.ELA-LITERACY.L.3.5"] },
+  { id: "g3e.grammar", subject: "ela", grade: 3, topic: "Language", name: "Tenses, adverbs & comparing", objective: "Use verb tenses, adverbs, comparatives, joining words and subject-verb agreement.", standards: ["CCSS.ELA-LITERACY.L.3.1"] },
+  { id: "g3e.punctuation", subject: "ela", grade: 3, topic: "Language", name: "Dialogue, apostrophes & commas", objective: "Punctuate dialogue, possessives, contractions and titles correctly.", standards: ["CCSS.ELA-LITERACY.L.3.2"] },
+  { id: "g3e.reading", subject: "ela", grade: 3, topic: "Reading", name: "Main idea, problem & lesson", objective: "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.", standards: ["CCSS.ELA-LITERACY.RL.3.2", "CCSS.ELA-LITERACY.RL.3.3", "CCSS.ELA-LITERACY.RI.3.2", "CCSS.ELA-LITERACY.RI.3.3"] },
 
   // ── Science · Grade 3 ───────────────────────────────────────────────
   { id: "g3s.life-cycles", subject: "science", grade: 3, topic: "Life science", name: "Life cycles & traits", objective: "Describe life cycles and how offspring inherit traits from parents.", standards: ["NGSS.3-LS1-1", "NGSS.3-LS3-1", "NGSS.3-LS3-2"] },
@@ -138,6 +152,16 @@ export const BLUEPRINTS: AssessmentBlueprint[] = [
     ],
   },
   {
+    id: "ela-1@1.0.0", subject: "ela", grade: 1, version: "1.0.0", standardsFramework: "CCSS English Language Arts (2010)",
+    topics: [
+      { skill: "g1e.letters-sounds", count: 7 },
+      { skill: "g1e.sight-words", count: 7 },
+      { skill: "g1e.words", count: 7 },
+      { skill: "g1e.sentences", count: 7 },
+      { skill: "g1e.reading", count: 7 },
+    ],
+  },
+  {
     id: "ela-2@1.0.0", subject: "ela", grade: 2, version: "1.0.0", standardsFramework: "CCSS English Language Arts (2010)",
     topics: [
       { skill: "g2e.phonics", count: 7 },
@@ -145,6 +169,16 @@ export const BLUEPRINTS: AssessmentBlueprint[] = [
       { skill: "g2e.grammar", count: 7 },
       { skill: "g2e.punctuation", count: 7 },
       { skill: "g2e.reading", count: 7 },
+    ],
+  },
+  {
+    id: "ela-3@1.0.0", subject: "ela", grade: 3, version: "1.0.0", standardsFramework: "CCSS English Language Arts (2010)",
+    topics: [
+      { skill: "g3e.word-study", count: 7 },
+      { skill: "g3e.vocabulary", count: 7 },
+      { skill: "g3e.grammar", count: 7 },
+      { skill: "g3e.punctuation", count: 7 },
+      { skill: "g3e.reading", count: 7 },
     ],
   },
   {
