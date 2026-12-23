@@ -16,6 +16,14 @@ export const SKILLS: Skill[] = [
   { id: "g1.time", subject: "math", grade: 1, topic: "Measurement", name: "Telling time", objective: "Tell time to the hour and half hour on a clock.", standards: ["CCSS.MATH.1.MD.B.3"] },
 
   // ── Mathematics · Grade 3 ───────────────────────────────────────────
+  // ── Mathematics · Grade 2 ───────────────────────────────────────────
+  { id: "g2.place-value", subject: "math", grade: 2, topic: "Place value", name: "Hundreds, tens & ones", objective: "Read, write and compare numbers to 1,000 using hundreds, tens and ones.", standards: ["CCSS.MATH.2.NBT.A.1", "CCSS.MATH.2.NBT.A.3", "CCSS.MATH.2.NBT.A.4"] },
+  { id: "g2.add-sub", subject: "math", grade: 2, topic: "Operations", name: "Add & subtract within 100", objective: "Add and subtract within 100, including regrouping.", standards: ["CCSS.MATH.2.NBT.B.5", "CCSS.MATH.2.NBT.B.6", "CCSS.MATH.2.NBT.B.8"] },
+  { id: "g2.word-problems", subject: "math", grade: 2, topic: "Operations", name: "Word problems", objective: "Solve one- and two-step adding and subtracting word problems.", standards: ["CCSS.MATH.2.OA.A.1"] },
+  { id: "g2.groups", subject: "math", grade: 2, topic: "Algebraic thinking", name: "Equal groups, even & odd", objective: "Use arrays and equal groups, skip count, and tell even from odd.", standards: ["CCSS.MATH.2.OA.C.3", "CCSS.MATH.2.OA.C.4", "CCSS.MATH.2.NBT.A.2"] },
+  { id: "g2.time", subject: "math", grade: 2, topic: "Measurement", name: "Time to 5 minutes", objective: "Tell time to the nearest five minutes and use a.m. and p.m.", standards: ["CCSS.MATH.2.MD.C.7"] },
+  { id: "g2.money", subject: "math", grade: 2, topic: "Measurement", name: "Money", objective: "Count coins and bills and work out change.", standards: ["CCSS.MATH.2.MD.C.8"] },
+
   { id: "g3.multiply", subject: "math", grade: 3, topic: "Operations", name: "Multiplication", objective: "Multiply within 100 using equal groups, arrays and facts.", standards: ["CCSS.MATH.3.OA.A.1", "CCSS.MATH.3.OA.A.3", "CCSS.MATH.3.OA.C.7"] },
   { id: "g3.divide", subject: "math", grade: 3, topic: "Operations", name: "Division", objective: "Divide within 100 by sharing and by thinking of multiplication.", standards: ["CCSS.MATH.3.OA.A.2", "CCSS.MATH.3.OA.B.6", "CCSS.MATH.3.OA.C.7"] },
   { id: "g3.fractions", subject: "math", grade: 3, topic: "Fractions", name: "Understanding fractions", objective: "Understand fractions as equal parts; compare and find equivalent fractions.", standards: ["CCSS.MATH.3.NF.A.1", "CCSS.MATH.3.NF.A.3"] },
@@ -23,6 +31,15 @@ export const SKILLS: Skill[] = [
   { id: "g3.rounding", subject: "math", grade: 3, topic: "Place value", name: "Rounding", objective: "Round whole numbers to the nearest 10 or 100.", standards: ["CCSS.MATH.3.NBT.A.1"] },
   { id: "g3.add-sub", subject: "math", grade: 3, topic: "Operations", name: "Add & subtract within 1,000", objective: "Fluently add and subtract within 1,000.", standards: ["CCSS.MATH.3.NBT.A.2"] },
   { id: "g3.time", subject: "math", grade: 3, topic: "Measurement", name: "Time & elapsed time", objective: "Tell time to the minute and solve elapsed-time problems.", standards: ["CCSS.MATH.3.MD.A.1"] },
+
+  // ── Mathematics · Grade 4 ───────────────────────────────────────────
+  { id: "g4.place-value", subject: "math", grade: 4, topic: "Place value", name: "Big numbers & rounding", objective: "Read, compare and round multi-digit whole numbers.", standards: ["CCSS.MATH.4.NBT.A.1", "CCSS.MATH.4.NBT.A.2", "CCSS.MATH.4.NBT.A.3"] },
+  { id: "g4.multiply", subject: "math", grade: 4, topic: "Operations", name: "Multi-digit multiplication", objective: "Multiply up to four digits by one digit, and two digits by two digits.", standards: ["CCSS.MATH.4.NBT.B.5"] },
+  { id: "g4.divide", subject: "math", grade: 4, topic: "Operations", name: "Division with remainders", objective: "Divide by one-digit numbers and make sense of remainders.", standards: ["CCSS.MATH.4.NBT.B.6", "CCSS.MATH.4.OA.A.3"] },
+  { id: "g4.factors", subject: "math", grade: 4, topic: "Algebraic thinking", name: "Factors, multiples & primes", objective: "Find factors and multiples, and tell prime from composite numbers.", standards: ["CCSS.MATH.4.OA.B.4"] },
+  { id: "g4.fractions", subject: "math", grade: 4, topic: "Fractions", name: "Fractions: equivalence & operations", objective: "Compare fractions, add and subtract like fractions, and multiply a fraction by a whole number.", standards: ["CCSS.MATH.4.NF.A.1", "CCSS.MATH.4.NF.A.2", "CCSS.MATH.4.NF.B.3", "CCSS.MATH.4.NF.B.4"] },
+  { id: "g4.decimals", subject: "math", grade: 4, topic: "Fractions", name: "Tenths & hundredths", objective: "Write tenths and hundredths as decimals and compare them.", standards: ["CCSS.MATH.4.NF.C.5", "CCSS.MATH.4.NF.C.6", "CCSS.MATH.4.NF.C.7"] },
+  { id: "g4.angles-measure", subject: "math", grade: 4, topic: "Measurement & geometry", name: "Angles & measurement", objective: "Classify angles, find unknown angles, convert units and use area and perimeter.", standards: ["CCSS.MATH.4.MD.A.1", "CCSS.MATH.4.MD.A.3", "CCSS.MATH.4.MD.C.5", "CCSS.MATH.4.MD.C.7"] },
 
   // ── Mathematics · Grade 5 ───────────────────────────────────────────
   { id: "g5.place-value", subject: "math", grade: 5, topic: "Place value", name: "Decimals & powers of 10", objective: "Read, compare and round decimals; multiply and divide by powers of 10.", standards: ["CCSS.MATH.5.NBT.A.1", "CCSS.MATH.5.NBT.A.2", "CCSS.MATH.5.NBT.A.3", "CCSS.MATH.5.NBT.A.4"] },
@@ -32,6 +49,13 @@ export const SKILLS: Skill[] = [
   { id: "g5.volume", subject: "math", grade: 5, topic: "Measurement", name: "Volume", objective: "Find the volume of rectangular prisms.", standards: ["CCSS.MATH.5.MD.C.3", "CCSS.MATH.5.MD.C.5"] },
   { id: "g5.expressions", subject: "math", grade: 5, topic: "Algebraic thinking", name: "Expressions & order of operations", objective: "Evaluate and write numerical expressions with parentheses.", standards: ["CCSS.MATH.5.OA.A.1", "CCSS.MATH.5.OA.A.2"] },
   { id: "g5.coordinate", subject: "math", grade: 5, topic: "Geometry", name: "The coordinate plane", objective: "Plot and read points on a coordinate grid.", standards: ["CCSS.MATH.5.G.A.1", "CCSS.MATH.5.G.A.2"] },
+
+  // ── English Language Arts · Grade 2 ─────────────────────────────────
+  { id: "g2e.phonics", subject: "ela", grade: 2, topic: "Foundational skills", name: "Phonics & word parts", objective: "Hear and spell vowel sounds, digraphs and syllables; use prefixes like un- and re-.", standards: ["CCSS.ELA-LITERACY.RF.2.3"] },
+  { id: "g2e.vocabulary", subject: "ela", grade: 2, topic: "Vocabulary", name: "Word meanings", objective: "Use synonyms, antonyms, compound words and context clues.", standards: ["CCSS.ELA-LITERACY.L.2.4", "CCSS.ELA-LITERACY.L.2.5"] },
+  { id: "g2e.grammar", subject: "ela", grade: 2, topic: "Language", name: "Grammar", objective: "Use nouns, verbs, adjectives, pronouns, plurals and past tense correctly.", standards: ["CCSS.ELA-LITERACY.L.2.1"] },
+  { id: "g2e.punctuation", subject: "ela", grade: 2, topic: "Language", name: "Capitals & punctuation", objective: "Use capital letters, end marks, commas and apostrophes.", standards: ["CCSS.ELA-LITERACY.L.2.2"] },
+  { id: "g2e.reading", subject: "ela", grade: 2, topic: "Reading", name: "Reading for meaning", objective: "Answer who, what, where, why and how questions about stories and facts.", standards: ["CCSS.ELA-LITERACY.RL.2.1", "CCSS.ELA-LITERACY.RI.2.1", "CCSS.ELA-LITERACY.RL.2.2"] },
 
   // ── Science · Grade 3 ───────────────────────────────────────────────
   { id: "g3s.life-cycles", subject: "science", grade: 3, topic: "Life science", name: "Life cycles & traits", objective: "Describe life cycles and how offspring inherit traits from parents.", standards: ["NGSS.3-LS1-1", "NGSS.3-LS3-1", "NGSS.3-LS3-2"] },
@@ -67,6 +91,17 @@ export const BLUEPRINTS: AssessmentBlueprint[] = [
     ],
   },
   {
+    id: "math-2@1.0.0", subject: "math", grade: 2, version: "1.0.0", standardsFramework: "CCSS Mathematics (2010)",
+    topics: [
+      { skill: "g2.place-value", count: 6, difficultyMix: { 1: 2, 2: 3, 3: 1 } },
+      { skill: "g2.add-sub", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
+      { skill: "g2.word-problems", count: 6, difficultyMix: { 1: 2, 2: 2, 3: 2 } },
+      { skill: "g2.groups", count: 6, difficultyMix: { 1: 2, 2: 3, 3: 1 } },
+      { skill: "g2.time", count: 5, difficultyMix: { 1: 2, 2: 2, 3: 1 } },
+      { skill: "g2.money", count: 5, difficultyMix: { 1: 2, 2: 2, 3: 1 } },
+    ],
+  },
+  {
     id: "math-3@1.0.0", subject: "math", grade: 3, version: "1.0.0", standardsFramework: "CCSS Mathematics (2010)",
     topics: [
       { skill: "g3.multiply", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
@@ -79,6 +114,18 @@ export const BLUEPRINTS: AssessmentBlueprint[] = [
     ],
   },
   {
+    id: "math-4@1.0.0", subject: "math", grade: 4, version: "1.0.0", standardsFramework: "CCSS Mathematics (2010)",
+    topics: [
+      { skill: "g4.place-value", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
+      { skill: "g4.multiply", count: 8, difficultyMix: { 1: 2, 2: 4, 3: 2 } },
+      { skill: "g4.divide", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
+      { skill: "g4.factors", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
+      { skill: "g4.fractions", count: 8, difficultyMix: { 1: 2, 2: 4, 3: 2 } },
+      { skill: "g4.decimals", count: 6, difficultyMix: { 1: 2, 2: 2, 3: 2 } },
+      { skill: "g4.angles-measure", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
+    ],
+  },
+  {
     id: "math-5@1.0.0", subject: "math", grade: 5, version: "1.0.0", standardsFramework: "CCSS Mathematics (2010)",
     topics: [
       { skill: "g5.place-value", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
@@ -88,6 +135,16 @@ export const BLUEPRINTS: AssessmentBlueprint[] = [
       { skill: "g5.volume", count: 6, difficultyMix: { 1: 2, 2: 2, 3: 2 } },
       { skill: "g5.expressions", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
       { skill: "g5.coordinate", count: 7, difficultyMix: { 1: 2, 2: 3, 3: 2 } },
+    ],
+  },
+  {
+    id: "ela-2@1.0.0", subject: "ela", grade: 2, version: "1.0.0", standardsFramework: "CCSS English Language Arts (2010)",
+    topics: [
+      { skill: "g2e.phonics", count: 7 },
+      { skill: "g2e.vocabulary", count: 7 },
+      { skill: "g2e.grammar", count: 7 },
+      { skill: "g2e.punctuation", count: 7 },
+      { skill: "g2e.reading", count: 7 },
     ],
   },
   {

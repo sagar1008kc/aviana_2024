@@ -61,11 +61,11 @@ describe("recommendations", () => {
     expect(next.label).toBe("Mastery Challenge");
     expect(encouragement(result)).toMatch(/Great effort!.*understanding fractions/i);
   });
-  it("suggests the next available level after completion when a bank exists", () => {
+  it("suggests the very next level after completion (no skipped levels)", () => {
     const { attempt, qm } = makeAttempt("math", 1);
     for (const id of attempt.questionIds) attempt.responses[id] = correctResponse(qm.get(id)!);
     const result = scoreAttempt(attempt, qm, getBlueprint("math", 1), 1000);
-    expect(recommendationsFor(attempt, result).next.href).toContain("grade=3");
+    expect(recommendationsFor(attempt, result).next.href).toContain("grade=2");
   });
 });
 

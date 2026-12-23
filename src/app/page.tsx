@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { getSubject } from "@/content/catalog";
 import { listAttempts, listBrainGymResults, listCertificates, listDiaryEntries, listPowerProgress, getProfile, getMeta, setMeta } from "@/lib/db";
-import { dailyChallengeTarget, modeLabel } from "@/lib/quest";
+import { modeLabel } from "@/lib/quest";
 import { lastNDays, localDateKey } from "@/lib/dates";
 import { Quizzy } from "@/components/Brand";
 import { Icon } from "@/components/Icon";
@@ -19,6 +19,25 @@ const PLAN_LABELS: Record<string, { label: string; href: string; icon: string }>
   "brain-gym": { label: "Brain Gym", href: "/brain-gym/", icon: "brain" },
   diary: { label: "Diary", href: "/diary/", icon: "diary" },
 };
+
+/** Paths by age, so a family new to the site knows where to start. Ages, not school grades, so it works in any country. */
+const AGE_PATHS = [
+  {
+    age: "Ages 3–5", title: "Little Explorers", emoji: "🐰", bg: "bg-sun-100", btn: "btn-sun", cta: "Start playing", start: "/little-learners/",
+    text: "Letters, numbers, shapes and colours, all by playing. Pictures and sounds do the teaching.",
+    links: [{ label: "Little Learners", href: "/little-learners/" }, { label: "Books", href: "/books/" }],
+  },
+  {
+    age: "Ages 6–8", title: "Big Explorers", emoji: "🚀", bg: "bg-mint-100", btn: "btn-mint", cta: "Find my level", start: "/quest/?subject=math",
+    text: "Reading, adding, telling time and first science, plus feelings and friendship skills.",
+    links: [{ label: "Math Levels 1–3", href: "/quest/?subject=math" }, { label: "English", href: "/quest/?subject=ela" }, { label: "Superpowers", href: "/powers/" }, { label: "Little Learners", href: "/little-learners/" }],
+  },
+  {
+    age: "Ages 9–12", title: "Champions", emoji: "🏆", bg: "bg-grape-100", btn: "btn-primary", cta: "Take a challenge", start: "/quest/",
+    text: "Times tables to big numbers, fractions and decimals, science investigations, puzzles and life skills.",
+    links: [{ label: "Math Levels 3–5", href: "/quest/?subject=math" }, { label: "Science", href: "/quest/?subject=science" }, { label: "Learning Lab", href: "/learn/" }, { label: "Brain Gym", href: "/brain-gym/" }],
+  },
+];
 
 export default function Home() {
   const { data, loading, error, reload } = useAsync(async () => {
@@ -41,7 +60,6 @@ export default function Home() {
   const week = lastNDays(7);
   const inProgress = attempts.filter((a) => a.status === "in-progress");
   const lastDone = attempts.find((a) => a.status === "submitted" && a.result && a.mode !== "explore");
-  const daily = dailyChallengeTarget(profile.homeGrade);
   const dailyDone = attempts.some((a) => a.mode === "daily" && dayOf(a.startedAt) === today && a.status === "submitted");
   const name = profile.displayName.trim();
 
@@ -55,11 +73,40 @@ export default function Home() {
         </div>
       )}
 
-      <section className="flex items-center gap-3 sm:gap-4">
-        <Quizzy mood="wave" size={84} className="shrink-0 animate-float sm:hidden" />
-        <Quizzy mood="wave" size={120} className="hidden shrink-0 animate-float sm:block" title="Quizzy waving hello" />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-balance text-3xl font-bold sm:text-5xl">Hi{name ? `, ${name}` : ", explorer"}! Ready to learn something new?</h1>
+      {/* Welcome banner: a bright sky with floating shapes, then "who's learning?" paths by age. */}
+      <section className="card relative overflow-hidden border-ink bg-gradient-to-br from-sky-500 via-grape-500 to-berry-500 px-5 py-6 text-white sm:px-8 sm:py-8">
+        <span aria-hidden="true" className="pointer-events-none absolute -left-8 -top-8 h-28 w-28 rounded-full bg-white/15" />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-6 h-36 w-36 rounded-full bg-white/15" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-6 top-4 animate-twinkle text-3xl">⭐</span>
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-4 animate-float text-2xl">🎈</span>
+        <span aria-hidden="true" className="pointer-events-none absolute right-1/3 top-6 hidden animate-twinkle text-2xl sm:block">✨</span>
+        <div className="relative flex items-center gap-3 sm:gap-5">
+          <Quizzy mood="wave" size={84} className="shrink-0 animate-float sm:hidden" />
+          <Quizzy mood="wave" size={130} className="hidden shrink-0 animate-float sm:block" title="Quizzy waving hello" />
+          <div className="min-w-0 flex-1">
+            <h1 className="text-balance text-3xl font-bold drop-shadow-[0_2px_0_rgba(29,22,64,0.45)] sm:text-5xl">Hi{name ? `, ${name}` : ", explorer"}! Ready to learn something new?</h1>
+            <p className="mt-2 text-lg font-semibold text-white">Play, learn and grow: pick your path below.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="paths-h">
+        <h2 id="paths-h" className="mb-3 text-2xl font-bold">Who&apos;s learning today?</h2>
+        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          {AGE_PATHS.map((p) => (
+            <div key={p.age} className={`card relative flex flex-col gap-2 overflow-hidden p-4 ${p.bg}`}>
+              <span aria-hidden="true" className="absolute -right-3 -top-3 text-6xl opacity-90">{p.emoji}</span>
+              <p className="font-display text-sm font-bold uppercase tracking-wide text-ink-soft">{p.age}</p>
+              <h3 className="pr-12 text-2xl font-bold leading-tight">{p.title}</h3>
+              <p className="text-sm text-ink-soft">{p.text}</p>
+              <ul className="mt-1 flex flex-wrap gap-1.5">
+                {p.links.map((l) => (
+                  <li key={l.href}><Link href={l.href} className="inline-flex min-h-11 items-center rounded-full border-2 border-ink/15 bg-white px-3 text-sm font-bold hover:border-ink">{l.label}</Link></li>
+                ))}
+              </ul>
+              <Link href={p.start} className={`btn btn-sm mt-auto self-start ${p.btn}`}>{p.cta} <Icon name="arrowRight" size={18} /></Link>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -84,9 +131,25 @@ export default function Home() {
         </Link>
       </section>
 
+      {/* Little Learners: the most playful corner, so it gets its own bright card. */}
+      <a href="/little-learners/" className="card group relative flex flex-col gap-4 overflow-hidden bg-gradient-to-r from-leaf-500 via-mint-500 to-sky-500 p-5 sm:flex-row sm:items-center">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-sun-500/50" />
+        <div className="relative min-w-0 flex-1">
+          <p className="font-display text-sm font-bold tracking-wide text-ink">AGES 3–10 · PLAY & LEARN</p>
+          <h2 className="mt-1 text-3xl font-bold text-ink">Little Learners</h2>
+          <p className="mt-1 font-semibold text-ink">Bubble letters, apple maths, clocks, spelling and the Magic Meadow, plus Brave Heart Theater stories about feelings and friends.</p>
+          <span className="btn btn-sun btn-sm mt-3">Let&apos;s play <Icon name="arrowRight" size={18} /></span>
+        </div>
+        <ul className="relative grid grid-cols-4 gap-2 sm:w-80" aria-hidden="true">
+          {["🫧", "🍎", "⏰", "🔤", "🐰", "🎭", "🌈", "🧩"].map((e, i) => (
+            <li key={e} className="grid aspect-square place-items-center rounded-2xl border-2 border-ink bg-white text-3xl shadow-pop-sm transition-transform group-hover:-translate-y-1" style={{ transitionDelay: `${i * 30}ms` }}>{e}</li>
+          ))}
+        </ul>
+      </a>
+
       {/* Games and books from Avianaa */}
       <section aria-label="Games and books" className="grid gap-3 sm:gap-4 lg:grid-cols-2">
-        <Link href="/games/" className="card group flex flex-col gap-3 p-5 hover:bg-paper">
+        <Link href="/games/" className="card group flex flex-col gap-3 bg-sky-50 p-5 hover:bg-sky-100">
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-sky-500 text-white"><Icon name="gamepad" size={24} /></span>
             <div className="min-w-0 flex-1">
@@ -95,13 +158,13 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-4 gap-2" aria-hidden="true">
-            {GAMES.slice(0, 4).map((g) => (
-              <img key={g.slug} src={g.image} alt="" width={160} height={160} loading="lazy" className="aspect-square w-full rounded-xl border-2 border-ink/10 object-cover" />
+            {GAMES.slice(0, 8).map((g, i) => (
+              <img key={g.slug} src={g.image} alt="" width={160} height={160} loading="lazy" className={`aspect-square w-full rounded-xl border-2 border-ink/10 object-cover ${i >= 4 ? "hidden lg:block" : ""}`} />
             ))}
           </div>
           <span className="btn btn-sm btn-primary self-start">Play games <Icon name="arrowRight" size={18} /></span>
         </Link>
-        <Link href="/books/" className="card group flex flex-col gap-3 p-5 hover:bg-paper">
+        <Link href="/books/" className="card group flex flex-col gap-3 bg-sun-50 p-5 hover:bg-sun-100">
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-sun-500 text-ink"><Icon name="book" size={24} /></span>
             <div className="min-w-0 flex-1">
@@ -188,15 +251,14 @@ export default function Home() {
       {/* Main tiles: two heroes, then a compact grid (2 columns even on small phones). */}
       <section aria-label="More to explore" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {[
-          ...(daily ? [{ href: dailyDone ? "/progress/" : `/quest/play/?new=daily&subject=${daily.subject}&grade=${daily.grade}`, title: "Today's Challenge", text: dailyDone ? "Done for today!" : "5 quick questions", icon: "target", color: "bg-sun-500 text-ink" }] : []),
-          { href: "/learn/", title: "Learning Lab", text: "Short lessons", icon: "learn", color: "bg-mint-500 text-ink" },
-          { href: "/brain-gym/", title: "Brain Gym", text: "Puzzle workouts", icon: "brain", color: "bg-coral-500 text-white" },
-          { href: "/diary/", title: "My Diary", text: diary.some((d) => d.date === today) ? "You wrote today ✨" : "Write about today", icon: "diary", color: "bg-berry-500 text-white" },
-          { href: "/progress/", title: "My Progress", text: "See yourself grow", icon: "progress", color: "bg-sky-500 text-white" },
-          { href: "/tools/", title: "Tools", text: "Calculator, timer & more", icon: "tools", color: "bg-ocean-500 text-white" },
-          { href: "/progress/#certificates", title: "Certificates", text: certs.length ? `${certs.length} earned!` : "Complete a level", icon: "trophy", color: "bg-sun-500 text-ink" },
+          { href: "/learn/", title: "Learning Lab", text: "Short lessons", icon: "learn", color: "bg-mint-500 text-ink", bg: "bg-mint-50 hover:bg-mint-100" },
+          { href: "/brain-gym/", title: "Brain Gym", text: "Puzzle workouts", icon: "brain", color: "bg-coral-500 text-white", bg: "bg-coral-50 hover:bg-coral-100" },
+          { href: "/diary/", title: "My Diary", text: diary.some((d) => d.date === today) ? "You wrote today ✨" : "Write about today", icon: "diary", color: "bg-berry-500 text-white", bg: "bg-berry-50 hover:bg-berry-100" },
+          { href: "/progress/", title: "My Progress", text: dailyDone ? "Daily Challenge done! ⭐" : "See yourself grow", icon: "progress", color: "bg-sky-500 text-white", bg: "bg-sky-50 hover:bg-sky-100" },
+          { href: "/tools/", title: "Tools", text: "Calculator, timer & more", icon: "tools", color: "bg-ocean-500 text-white", bg: "bg-ocean-50 hover:bg-ocean-100" },
+          { href: "/progress/#certificates", title: "Certificates", text: certs.length ? `${certs.length} earned!` : "Complete a level", icon: "trophy", color: "bg-sun-500 text-ink", bg: "bg-sun-50 hover:bg-sun-100" },
         ].map((t) => (
-          <Link key={t.title} href={t.href} className="card flex min-h-32 flex-col gap-2 p-4 hover:bg-paper">
+          <Link key={t.title} href={t.href} className={`card flex min-h-32 flex-col gap-2 p-4 ${t.bg}`}>
             <span className={`grid h-11 w-11 place-items-center rounded-2xl border-2 border-ink ${t.color}`}><Icon name={t.icon} size={22} /></span>
             <h2 className="text-lg font-bold leading-tight sm:text-xl">{t.title}</h2>
             <p className="text-sm text-ink-soft">{t.text}</p>

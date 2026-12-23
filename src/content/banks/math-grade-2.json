@@ -1,0 +1,5815 @@
+{
+ "subject": "math",
+ "grade": 2,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "template-generated, answers computed and validated",
+  "notes": "Recommend educator review of wording before wide release."
+ },
+ "questions": [
+  {
+   "id": "math-g2-place-value-d1-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 1,
+    "tens": 9,
+    "ones": 2,
+    "alt": "1 hundred flats, 9 ten-rods and 2 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 192
+   },
+   "explanation": "1 hundreds = 100, 9 tens = 90, 2 ones = 2. Together: 192.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 2,
+    "tens": 3,
+    "ones": 2,
+    "alt": "2 hundred flats, 3 ten-rods and 2 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 232
+   },
+   "explanation": "2 hundreds = 200, 3 tens = 30, 2 ones = 2. Together: 232.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 1,
+    "tens": 1,
+    "ones": 6,
+    "alt": "1 hundred flats, 1 ten-rods and 6 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 116
+   },
+   "explanation": "1 hundreds = 100, 1 tens = 10, 6 ones = 6. Together: 116.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 3,
+    "tens": 6,
+    "ones": 2,
+    "alt": "3 hundred flats, 6 ten-rods and 2 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 362
+   },
+   "explanation": "3 hundreds = 300, 6 tens = 60, 2 ones = 2. Together: 362.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 3,
+    "tens": 1,
+    "ones": 9,
+    "alt": "3 hundred flats, 1 ten-rods and 9 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 319
+   },
+   "explanation": "3 hundreds = 300, 1 tens = 10, 9 ones = 9. Together: 319.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 2,
+    "tens": 1,
+    "ones": 7,
+    "alt": "2 hundred flats, 1 ten-rods and 7 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 217
+   },
+   "explanation": "2 hundreds = 200, 1 tens = 10, 7 ones = 7. Together: 217.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 1,
+    "tens": 4,
+    "ones": 4,
+    "alt": "1 hundred flats, 4 ten-rods and 4 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 144
+   },
+   "explanation": "1 hundreds = 100, 4 tens = 40, 4 ones = 4. Together: 144.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 3,
+    "tens": 0,
+    "ones": 8,
+    "alt": "3 hundred flats, 0 ten-rods and 8 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 308
+   },
+   "explanation": "3 hundreds = 300, 0 tens = 0, 8 ones = 8. Together: 308.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 4,
+    "tens": 6,
+    "ones": 8,
+    "alt": "4 hundred flats, 6 ten-rods and 8 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 468
+   },
+   "explanation": "4 hundreds = 400, 6 tens = 60, 8 ones = 8. Together: 468.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d1-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "What number do these blocks show?",
+   "media": {
+    "kind": "base-ten",
+    "hundreds": 1,
+    "tens": 5,
+    "ones": 2,
+    "alt": "1 hundred flats, 5 ten-rods and 2 single cubes"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 152
+   },
+   "explanation": "1 hundreds = 100, 5 tens = 50, 2 ones = 2. Together: 152.",
+   "hint": "A flat is 100, a rod is 10 and a cube is 1.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the ones digit in 923?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "30"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "In 923 the ones digit is 3, so it is worth 3.",
+   "hint": "Hundreds, tens, ones: read the places from left to right.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is 868 in expanded form?",
+   "options": [
+    {
+     "id": "a",
+     "text": "800 + 60 + 8"
+    },
+    {
+     "id": "b",
+     "text": "8 + 6 + 8"
+    },
+    {
+     "id": "c",
+     "text": "800 + 6 + 80"
+    },
+    {
+     "id": "d",
+     "text": "80 + 60 + 8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "868 = 8 hundreds + 6 tens + 8 ones = 800 + 60 + 8.",
+   "hint": "Write what each digit is worth, then add them.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is 317 in expanded form?",
+   "options": [
+    {
+     "id": "a",
+     "text": "300 + 10 + 7"
+    },
+    {
+     "id": "b",
+     "text": "3 + 1 + 7"
+    },
+    {
+     "id": "c",
+     "text": "300 + 1 + 70"
+    },
+    {
+     "id": "d",
+     "text": "30 + 10 + 7"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "317 = 3 hundreds + 1 tens + 7 ones = 300 + 10 + 7.",
+   "hint": "Write what each digit is worth, then add them.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is 992 in expanded form?",
+   "options": [
+    {
+     "id": "a",
+     "text": "900 + 90 + 2"
+    },
+    {
+     "id": "b",
+     "text": "9 + 9 + 2"
+    },
+    {
+     "id": "c",
+     "text": "900 + 9 + 20"
+    },
+    {
+     "id": "d",
+     "text": "90 + 90 + 2"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "992 = 9 hundreds + 9 tens + 2 ones = 900 + 90 + 2.",
+   "hint": "Write what each digit is worth, then add them.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the tens digit in 196?",
+   "options": [
+    {
+     "id": "a",
+     "text": "90"
+    },
+    {
+     "id": "b",
+     "text": "9"
+    },
+    {
+     "id": "c",
+     "text": "900"
+    },
+    {
+     "id": "d",
+     "text": "60"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "In 196 the tens digit is 9, so it is worth 90.",
+   "hint": "Hundreds, tens, ones: read the places from left to right.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is 997 in expanded form?",
+   "options": [
+    {
+     "id": "a",
+     "text": "900 + 90 + 7"
+    },
+    {
+     "id": "b",
+     "text": "9 + 9 + 7"
+    },
+    {
+     "id": "c",
+     "text": "900 + 9 + 70"
+    },
+    {
+     "id": "d",
+     "text": "90 + 90 + 7"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "997 = 9 hundreds + 9 tens + 7 ones = 900 + 90 + 7.",
+   "hint": "Write what each digit is worth, then add them.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the value of the ones digit in 348?",
+   "options": [
+    {
+     "id": "a",
+     "text": "8"
+    },
+    {
+     "id": "b",
+     "text": "80"
+    },
+    {
+     "id": "c",
+     "text": "3"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "In 348 the ones digit is 8, so it is worth 8.",
+   "hint": "Hundreds, tens, ones: read the places from left to right.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is 486 in expanded form?",
+   "options": [
+    {
+     "id": "a",
+     "text": "400 + 80 + 6"
+    },
+    {
+     "id": "b",
+     "text": "4 + 8 + 6"
+    },
+    {
+     "id": "c",
+     "text": "400 + 8 + 60"
+    },
+    {
+     "id": "d",
+     "text": "40 + 80 + 6"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "486 = 4 hundreds + 8 tens + 6 ones = 400 + 80 + 6.",
+   "hint": "Write what each digit is worth, then add them.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is 778 in expanded form?",
+   "options": [
+    {
+     "id": "a",
+     "text": "700 + 70 + 8"
+    },
+    {
+     "id": "b",
+     "text": "7 + 7 + 8"
+    },
+    {
+     "id": "c",
+     "text": "700 + 7 + 80"
+    },
+    {
+     "id": "d",
+     "text": "70 + 70 + 8"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "778 = 7 hundreds + 7 tens + 8 ones = 700 + 70 + 8.",
+   "hint": "Write what each digit is worth, then add them.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d2-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which is 715 in expanded form?",
+   "options": [
+    {
+     "id": "a",
+     "text": "700 + 10 + 5"
+    },
+    {
+     "id": "b",
+     "text": "7 + 1 + 5"
+    },
+    {
+     "id": "c",
+     "text": "700 + 1 + 50"
+    },
+    {
+     "id": "d",
+     "text": "70 + 10 + 5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "715 = 7 hundreds + 1 tens + 5 ones = 700 + 10 + 5.",
+   "hint": "Write what each digit is worth, then add them.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which symbol makes this true?  530 ☐ 620",
+   "options": [
+    {
+     "id": "a",
+     "text": "<"
+    },
+    {
+     "id": "b",
+     "text": ">"
+    },
+    {
+     "id": "c",
+     "text": "="
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "530 < 620. Compare the hundreds, then the tens, then the ones.",
+   "hint": "Find the first place where the digits are different.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "ordering",
+   "style": "interactive-math",
+   "prompt": "Put these numbers in order from least to greatest.",
+   "items": [
+    "757",
+    "967",
+    "338",
+    "778"
+   ],
+   "answer": {
+    "kind": "ordering",
+    "order": [
+     "338",
+     "757",
+     "778",
+     "967"
+    ]
+   },
+   "explanation": "Least to greatest: 338, 757, 778, 967. Compare hundreds first, then tens, then ones.",
+   "hint": "Look at the hundreds digit first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Skip count: 120, 130, 140, __. What comes next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "150"
+    },
+    {
+     "id": "b",
+     "text": "151"
+    },
+    {
+     "id": "c",
+     "text": "250"
+    },
+    {
+     "id": "d",
+     "text": "140"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Each number goes up by 10, so the next one is 150.",
+   "hint": "How much bigger is each number than the one before?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which symbol makes this true?  610 ☐ 611",
+   "options": [
+    {
+     "id": "a",
+     "text": "<"
+    },
+    {
+     "id": "b",
+     "text": ">"
+    },
+    {
+     "id": "c",
+     "text": "="
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "610 < 611. Compare the hundreds, then the tens, then the ones.",
+   "hint": "Find the first place where the digits are different.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Skip count: 780, 880, 980, __. What comes next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1080"
+    },
+    {
+     "id": "b",
+     "text": "1090"
+    },
+    {
+     "id": "c",
+     "text": "980"
+    },
+    {
+     "id": "d",
+     "text": "1081"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Each number goes up by 100, so the next one is 1080.",
+   "hint": "How much bigger is each number than the one before?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Skip count: 500, 510, 520, __. What comes next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "530"
+    },
+    {
+     "id": "b",
+     "text": "531"
+    },
+    {
+     "id": "c",
+     "text": "520"
+    },
+    {
+     "id": "d",
+     "text": "540"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Each number goes up by 10, so the next one is 530.",
+   "hint": "How much bigger is each number than the one before?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which symbol makes this true?  955 ☐ 964",
+   "options": [
+    {
+     "id": "a",
+     "text": "<"
+    },
+    {
+     "id": "b",
+     "text": ">"
+    },
+    {
+     "id": "c",
+     "text": "="
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "955 < 964. Compare the hundreds, then the tens, then the ones.",
+   "hint": "Find the first place where the digits are different.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which symbol makes this true?  134 ☐ 135",
+   "options": [
+    {
+     "id": "a",
+     "text": "<"
+    },
+    {
+     "id": "b",
+     "text": ">"
+    },
+    {
+     "id": "c",
+     "text": "="
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "134 < 135. Compare the hundreds, then the tens, then the ones.",
+   "hint": "Find the first place where the digits are different.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which symbol makes this true?  750 ☐ 751",
+   "options": [
+    {
+     "id": "a",
+     "text": "<"
+    },
+    {
+     "id": "b",
+     "text": ">"
+    },
+    {
+     "id": "c",
+     "text": "="
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "750 < 751. Compare the hundreds, then the tens, then the ones.",
+   "hint": "Find the first place where the digits are different.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-place-value-d3-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Place value",
+   "objective": "Read, write and compare numbers to 1,000 using hundreds, tens and ones.",
+   "skill": "g2.place-value",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Skip count: 330, 430, 530, __. What comes next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "630"
+    },
+    {
+     "id": "b",
+     "text": "730"
+    },
+    {
+     "id": "c",
+     "text": "631"
+    },
+    {
+     "id": "d",
+     "text": "640"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Each number goes up by 100, so the next one is 630.",
+   "hint": "How much bigger is each number than the one before?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.A.1",
+    "CCSS.MATH.2.NBT.A.3",
+    "CCSS.MATH.2.NBT.A.4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "32 + 21 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 53
+   },
+   "explanation": "Add the tens, then the ones: 32 + 21 = 53.",
+   "hint": "Add the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "82 − 32 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 50
+   },
+   "explanation": "Take away the tens, then the ones: 82 − 32 = 50.",
+   "hint": "Subtract the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "47 + 11 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 58
+   },
+   "explanation": "Add the tens, then the ones: 47 + 11 = 58.",
+   "hint": "Add the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "39 − 1 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 38
+   },
+   "explanation": "Take away the tens, then the ones: 39 − 1 = 38.",
+   "hint": "Subtract the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "79 − 34 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 45
+   },
+   "explanation": "Take away the tens, then the ones: 79 − 34 = 45.",
+   "hint": "Subtract the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "55 + 34 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 89
+   },
+   "explanation": "Add the tens, then the ones: 55 + 34 = 89.",
+   "hint": "Add the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "58 + 21 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 79
+   },
+   "explanation": "Add the tens, then the ones: 58 + 21 = 79.",
+   "hint": "Add the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "76 − 34 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 42
+   },
+   "explanation": "Take away the tens, then the ones: 76 − 34 = 42.",
+   "hint": "Subtract the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "22 + 23 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 45
+   },
+   "explanation": "Add the tens, then the ones: 22 + 23 = 45.",
+   "hint": "Add the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d1-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "58 + 11 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 69
+   },
+   "explanation": "Add the tens, then the ones: 58 + 11 = 69.",
+   "hint": "Add the ones first, then the tens.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "55 + 39 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 94
+   },
+   "explanation": "5 + 9 = 14 ones, which makes a new ten. Then add the tens: 55 + 39 = 94.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "36 + 15 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 51
+   },
+   "explanation": "6 + 5 = 11 ones, which makes a new ten. Then add the tens: 36 + 15 = 51.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "17 + 38 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 55
+   },
+   "explanation": "7 + 8 = 15 ones, which makes a new ten. Then add the tens: 17 + 38 = 55.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "83 − 54 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 29
+   },
+   "explanation": "There are not enough ones, so break a ten into 10 ones. 83 − 54 = 29.",
+   "hint": "Not enough ones? Trade one ten for ten ones.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "51 + 39 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 90
+   },
+   "explanation": "1 + 9 = 10 ones, which makes a new ten. Then add the tens: 51 + 39 = 90.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "39 + 17 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 56
+   },
+   "explanation": "9 + 7 = 16 ones, which makes a new ten. Then add the tens: 39 + 17 = 56.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "29 + 25 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 54
+   },
+   "explanation": "9 + 5 = 14 ones, which makes a new ten. Then add the tens: 29 + 25 = 54.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "75 − 46 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 29
+   },
+   "explanation": "There are not enough ones, so break a ten into 10 ones. 75 − 46 = 29.",
+   "hint": "Not enough ones? Trade one ten for ten ones.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "21 + 39 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 60
+   },
+   "explanation": "1 + 9 = 10 ones, which makes a new ten. Then add the tens: 21 + 39 = 60.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d2-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "21 + 19 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 40
+   },
+   "explanation": "1 + 9 = 10 ones, which makes a new ten. Then add the tens: 21 + 19 = 40.",
+   "hint": "If the ones add up to 10 or more, make a new ten.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "19 + 45 + 7 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 71
+   },
+   "explanation": "19 + 45 = 64, then 64 + 7 = 71.",
+   "hint": "Add two numbers first, then add the third.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "interactive-math",
+   "prompt": "Find the missing number: 21 + __ = 54",
+   "answer": {
+    "kind": "number",
+    "value": 33
+   },
+   "explanation": "Count up from 21 to 54, or subtract: 54 − 21 = 33.",
+   "hint": "Subtraction undoes addition.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "120 − 70 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 50
+   },
+   "explanation": "Only the tens (and maybe the hundreds) change: 120 − 70 = 50.",
+   "hint": "Count back by tens.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "33 + 16 + 21 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 70
+   },
+   "explanation": "33 + 16 = 49, then 49 + 21 = 70.",
+   "hint": "Add two numbers first, then add the third.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "511 − 90 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 421
+   },
+   "explanation": "Only the tens (and maybe the hundreds) change: 511 − 90 = 421.",
+   "hint": "Count back by tens.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "interactive-math",
+   "prompt": "Find the missing number: 26 + __ = 59",
+   "answer": {
+    "kind": "number",
+    "value": 33
+   },
+   "explanation": "Count up from 26 to 59, or subtract: 59 − 26 = 33.",
+   "hint": "Subtraction undoes addition.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "interactive-math",
+   "prompt": "Find the missing number: 44 + __ = 69",
+   "answer": {
+    "kind": "number",
+    "value": 25
+   },
+   "explanation": "Count up from 44 to 69, or subtract: 69 − 44 = 25.",
+   "hint": "Subtraction undoes addition.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "interactive-math",
+   "prompt": "Find the missing number: 51 + __ = 84",
+   "answer": {
+    "kind": "number",
+    "value": 33
+   },
+   "explanation": "Count up from 51 to 84, or subtract: 84 − 51 = 33.",
+   "hint": "Subtraction undoes addition.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "33 + 37 + 17 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 87
+   },
+   "explanation": "33 + 37 = 70, then 70 + 17 = 87.",
+   "hint": "Add two numbers first, then add the third.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-add-sub-d3-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Add and subtract within 100, including regrouping.",
+   "skill": "g2.add-sub",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "27 + 16 + 9 = ?",
+   "answer": {
+    "kind": "number",
+    "value": 52
+   },
+   "explanation": "27 + 16 = 43, then 43 + 9 = 52.",
+   "hint": "Add two numbers first, then add the third.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.NBT.B.5",
+    "CCSS.MATH.2.NBT.B.6",
+    "CCSS.MATH.2.NBT.B.8"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Ava had 25 beads and gave away 8. How many are left?",
+   "answer": {
+    "kind": "number",
+    "value": 17
+   },
+   "explanation": "\"Gave away\" means take away: 25 − 8 = 17 beads.",
+   "hint": "Giving some away makes the number smaller.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Omar has 20 crayons. A friend gives Omar 11 more. How many crayons does Omar have now?",
+   "answer": {
+    "kind": "number",
+    "value": 31
+   },
+   "explanation": "\"More\" means add: 20 + 11 = 31 crayons.",
+   "hint": "Is the number getting bigger or smaller?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Eli has 33 crayons. A friend gives Eli 10 more. How many crayons does Eli have now?",
+   "answer": {
+    "kind": "number",
+    "value": 43
+   },
+   "explanation": "\"More\" means add: 33 + 10 = 43 crayons.",
+   "hint": "Is the number getting bigger or smaller?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Leo has 29 marbles. A friend gives Leo 13 more. How many marbles does Leo have now?",
+   "answer": {
+    "kind": "number",
+    "value": 42
+   },
+   "explanation": "\"More\" means add: 29 + 13 = 42 marbles.",
+   "hint": "Is the number getting bigger or smaller?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Priya had 57 stickers and gave away 17. How many are left?",
+   "answer": {
+    "kind": "number",
+    "value": 40
+   },
+   "explanation": "\"Gave away\" means take away: 57 − 17 = 40 stickers.",
+   "hint": "Giving some away makes the number smaller.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Lily had 48 marbles and gave away 19. How many are left?",
+   "answer": {
+    "kind": "number",
+    "value": 29
+   },
+   "explanation": "\"Gave away\" means take away: 48 − 19 = 29 marbles.",
+   "hint": "Giving some away makes the number smaller.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Noah had 48 marbles and gave away 19. How many are left?",
+   "answer": {
+    "kind": "number",
+    "value": 29
+   },
+   "explanation": "\"Gave away\" means take away: 48 − 19 = 29 marbles.",
+   "hint": "Giving some away makes the number smaller.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Lily has 21 stamps. A friend gives Lily 7 more. How many stamps does Lily have now?",
+   "answer": {
+    "kind": "number",
+    "value": 28
+   },
+   "explanation": "\"More\" means add: 21 + 7 = 28 stamps.",
+   "hint": "Is the number getting bigger or smaller?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Maya has 33 marbles. A friend gives Maya 9 more. How many marbles does Maya have now?",
+   "answer": {
+    "kind": "number",
+    "value": 42
+   },
+   "explanation": "\"More\" means add: 33 + 9 = 42 marbles.",
+   "hint": "Is the number getting bigger or smaller?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d1-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Omar had 46 shells and gave away 8. How many are left?",
+   "answer": {
+    "kind": "number",
+    "value": 38
+   },
+   "explanation": "\"Gave away\" means take away: 46 − 8 = 38 shells.",
+   "hint": "Giving some away makes the number smaller.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Noah has 21 marbles. Ava has 13 more than Noah. How many marbles does Ava have?",
+   "answer": {
+    "kind": "number",
+    "value": 34
+   },
+   "explanation": "Ava has 13 more, so add: 21 + 13 = 34.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Priya has 46 stickers. Omar has 6 more than Priya. How many stickers does Omar have?",
+   "answer": {
+    "kind": "number",
+    "value": 52
+   },
+   "explanation": "Omar has 6 more, so add: 46 + 6 = 52.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Ava has 49 stickers. Sam has 12 more than Ava. How many stickers does Sam have?",
+   "answer": {
+    "kind": "number",
+    "value": 61
+   },
+   "explanation": "Sam has 12 more, so add: 49 + 12 = 61.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Lily has 44 stickers. Leo has 16 more than Lily. How many stickers does Leo have?",
+   "answer": {
+    "kind": "number",
+    "value": 60
+   },
+   "explanation": "Leo has 16 more, so add: 44 + 16 = 60.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Zara has 25 stickers. Leo has 21 more than Zara. How many stickers does Leo have?",
+   "answer": {
+    "kind": "number",
+    "value": 46
+   },
+   "explanation": "Leo has 21 more, so add: 25 + 21 = 46.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Kai has 21 marbles. Noah has 11 more than Kai. How many marbles does Noah have?",
+   "answer": {
+    "kind": "number",
+    "value": 32
+   },
+   "explanation": "Noah has 11 more, so add: 21 + 11 = 32.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Eli has 64 crayons. Zara has 43. How many more crayons does Eli have than Zara?",
+   "answer": {
+    "kind": "number",
+    "value": 21
+   },
+   "explanation": "To compare, subtract: 64 − 43 = 21.",
+   "hint": "\"How many more\" means find the difference.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Noah has 25 beads. Ava has 11 more than Noah. How many beads does Ava have?",
+   "answer": {
+    "kind": "number",
+    "value": 36
+   },
+   "explanation": "Ava has 11 more, so add: 25 + 11 = 36.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Lily has 47 shells. Eli has 14 more than Lily. How many shells does Eli have?",
+   "answer": {
+    "kind": "number",
+    "value": 61
+   },
+   "explanation": "Eli has 14 more, so add: 47 + 14 = 61.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d2-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Maya has 59 stamps. Zara has 15 more than Maya. How many stamps does Zara have?",
+   "answer": {
+    "kind": "number",
+    "value": 74
+   },
+   "explanation": "Zara has 15 more, so add: 59 + 15 = 74.",
+   "hint": "\"More than\" here means add to find the bigger amount.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Noah had 34 stickers. Noah bought 13 more, then gave 14 to a little brother. How many stickers does Noah have now?",
+   "answer": {
+    "kind": "number",
+    "value": 33
+   },
+   "explanation": "Two steps: 34 + 13 = 47, then 47 − 14 = 33.",
+   "hint": "Do one step at a time: first the buying, then the giving.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 64 crayons in two days. They collected 44 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "The two days together make 64. 64 − 44 = 20.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 37 stamps in two days. They collected 27 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 10
+   },
+   "explanation": "The two days together make 37. 37 − 27 = 10.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 65 beads in two days. They collected 41 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 24
+   },
+   "explanation": "The two days together make 65. 65 − 41 = 24.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 51 marbles in two days. They collected 25 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 26
+   },
+   "explanation": "The two days together make 51. 51 − 25 = 26.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 83 crayons in two days. They collected 60 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 23
+   },
+   "explanation": "The two days together make 83. 83 − 60 = 23.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 60 shells in two days. They collected 30 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 30
+   },
+   "explanation": "The two days together make 60. 60 − 30 = 30.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Omar had 55 marbles. Omar bought 18 more, then gave 11 to a little brother. How many marbles does Omar have now?",
+   "answer": {
+    "kind": "number",
+    "value": 62
+   },
+   "explanation": "Two steps: 55 + 18 = 73, then 73 − 11 = 62.",
+   "hint": "Do one step at a time: first the buying, then the giving.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 82 stickers in two days. They collected 60 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 22
+   },
+   "explanation": "The two days together make 82. 82 − 60 = 22.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-word-problems-d3-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Operations",
+   "objective": "Solve one- and two-step adding and subtracting word problems.",
+   "skill": "g2.word-problems",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "A class collected 41 stickers in two days. They collected 26 on Monday. How many did they collect on Tuesday?",
+   "answer": {
+    "kind": "number",
+    "value": 15
+   },
+   "explanation": "The two days together make 41. 41 − 26 = 15.",
+   "hint": "You know the total and one part. Find the other part.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.A.1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Is the number of pictures even or odd?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🐟",
+    "count": 10,
+    "alt": "10 🐟 pictures"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "even"
+    },
+    {
+     "id": "b",
+     "text": "odd"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 10. They pair up with none left over, so 10 is even.",
+   "hint": "Try to put them in pairs. Is one left over?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 32 even or odd?",
+   "options": [
+    {
+     "id": "a",
+     "text": "even"
+    },
+    {
+     "id": "b",
+     "text": "odd"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Look at the ones digit: 2. 0, 2, 4, 6 and 8 are even.",
+   "hint": "Only the ones digit matters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 18 even or odd?",
+   "options": [
+    {
+     "id": "a",
+     "text": "even"
+    },
+    {
+     "id": "b",
+     "text": "odd"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Look at the ones digit: 8. 0, 2, 4, 6 and 8 are even.",
+   "hint": "Only the ones digit matters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 33 even or odd?",
+   "options": [
+    {
+     "id": "a",
+     "text": "odd"
+    },
+    {
+     "id": "b",
+     "text": "even"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Look at the ones digit: 3. 1, 3, 5, 7 and 9 are odd.",
+   "hint": "Only the ones digit matters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Is the number of pictures even or odd?",
+   "media": {
+    "kind": "objects",
+    "emoji": "⭐",
+    "count": 10,
+    "alt": "10 ⭐ pictures"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "even"
+    },
+    {
+     "id": "b",
+     "text": "odd"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 10. They pair up with none left over, so 10 is even.",
+   "hint": "Try to put them in pairs. Is one left over?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Is the number of pictures even or odd?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🎈",
+    "count": 8,
+    "alt": "8 🎈 pictures"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "even"
+    },
+    {
+     "id": "b",
+     "text": "odd"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 8. They pair up with none left over, so 8 is even.",
+   "hint": "Try to put them in pairs. Is one left over?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Is the number of pictures even or odd?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🎈",
+    "count": 5,
+    "alt": "5 🎈 pictures"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "odd"
+    },
+    {
+     "id": "b",
+     "text": "even"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 5. When you make pairs, one is left over, so 5 is odd.",
+   "hint": "Try to put them in pairs. Is one left over?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 42 even or odd?",
+   "options": [
+    {
+     "id": "a",
+     "text": "even"
+    },
+    {
+     "id": "b",
+     "text": "odd"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Look at the ones digit: 2. 0, 2, 4, 6 and 8 are even.",
+   "hint": "Only the ones digit matters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Is 45 even or odd?",
+   "options": [
+    {
+     "id": "a",
+     "text": "odd"
+    },
+    {
+     "id": "b",
+     "text": "even"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Look at the ones digit: 5. 1, 3, 5, 7 and 9 are odd.",
+   "hint": "Only the ones digit matters.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d1-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Is the number of pictures even or odd?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🍎",
+    "count": 4,
+    "alt": "4 🍎 pictures"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "even"
+    },
+    {
+     "id": "b",
+     "text": "odd"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 4. They pair up with none left over, so 4 is even.",
+   "hint": "Try to put them in pairs. Is one left over?",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "diagram",
+   "prompt": "Which addition matches this array?",
+   "media": {
+    "kind": "array",
+    "rows": 4,
+    "cols": 3,
+    "alt": "An array with 4 rows of 3 dots"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "3 + 3 + 3 + 3"
+    },
+    {
+     "id": "b",
+     "text": "4 + 4 + 4 + 4"
+    },
+    {
+     "id": "c",
+     "text": "4 + 3"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 4 rows and each row has 3, so add 3 4 times.",
+   "hint": "How many dots in one row? How many rows?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "diagram",
+   "prompt": "Which addition matches this array?",
+   "media": {
+    "kind": "array",
+    "rows": 4,
+    "cols": 4,
+    "alt": "An array with 4 rows of 4 dots"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "4 + 4 + 4 + 4"
+    },
+    {
+     "id": "b",
+     "text": "4 + 4 + 4 + 4 + 4"
+    },
+    {
+     "id": "c",
+     "text": "4 + 4"
+    },
+    {
+     "id": "d",
+     "text": "5 + 5 + 5 + 5"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 4 rows and each row has 4, so add 4 4 times.",
+   "hint": "How many dots in one row? How many rows?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "How many dots are in this array? Add the rows.",
+   "media": {
+    "kind": "array",
+    "rows": 2,
+    "cols": 4,
+    "alt": "An array with 2 rows of 4 dots"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 8
+   },
+   "explanation": "2 rows of 4: 4 + 4 = 8.",
+   "hint": "Count one row, then keep adding that number for each row.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "How many dots are in this array? Add the rows.",
+   "media": {
+    "kind": "array",
+    "rows": 2,
+    "cols": 3,
+    "alt": "An array with 2 rows of 3 dots"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 6
+   },
+   "explanation": "2 rows of 3: 3 + 3 = 6.",
+   "hint": "Count one row, then keep adding that number for each row.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "diagram",
+   "prompt": "Which addition matches this array?",
+   "media": {
+    "kind": "array",
+    "rows": 3,
+    "cols": 5,
+    "alt": "An array with 3 rows of 5 dots"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "5 + 5 + 5"
+    },
+    {
+     "id": "b",
+     "text": "3 + 3 + 3 + 3 + 3 + 3"
+    },
+    {
+     "id": "c",
+     "text": "3 + 5"
+    },
+    {
+     "id": "d",
+     "text": "6 + 6 + 6"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 3 rows and each row has 5, so add 5 3 times.",
+   "hint": "How many dots in one row? How many rows?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "How many dots are in this array? Add the rows.",
+   "media": {
+    "kind": "array",
+    "rows": 3,
+    "cols": 4,
+    "alt": "An array with 3 rows of 4 dots"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 12
+   },
+   "explanation": "3 rows of 4: 4 + 4 + 4 = 12.",
+   "hint": "Count one row, then keep adding that number for each row.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "How many dots are in this array? Add the rows.",
+   "media": {
+    "kind": "array",
+    "rows": 3,
+    "cols": 2,
+    "alt": "An array with 3 rows of 2 dots"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 6
+   },
+   "explanation": "3 rows of 2: 2 + 2 + 2 = 6.",
+   "hint": "Count one row, then keep adding that number for each row.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "How many dots are in this array? Add the rows.",
+   "media": {
+    "kind": "array",
+    "rows": 3,
+    "cols": 3,
+    "alt": "An array with 3 rows of 3 dots"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 9
+   },
+   "explanation": "3 rows of 3: 3 + 3 + 3 = 9.",
+   "hint": "Count one row, then keep adding that number for each row.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "diagram",
+   "prompt": "How many dots are in this array? Add the rows.",
+   "media": {
+    "kind": "array",
+    "rows": 4,
+    "cols": 5,
+    "alt": "An array with 4 rows of 5 dots"
+   },
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "4 rows of 5: 5 + 5 + 5 + 5 = 20.",
+   "hint": "Count one row, then keep adding that number for each row.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d2-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "diagram",
+   "prompt": "Which addition matches this array?",
+   "media": {
+    "kind": "array",
+    "rows": 3,
+    "cols": 3,
+    "alt": "An array with 3 rows of 3 dots"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "3 + 3 + 3"
+    },
+    {
+     "id": "b",
+     "text": "3 + 3 + 3 + 3"
+    },
+    {
+     "id": "c",
+     "text": "3 + 3"
+    },
+    {
+     "id": "d",
+     "text": "4 + 4 + 4"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "There are 3 rows and each row has 3, so add 3 3 times.",
+   "hint": "How many dots in one row? How many rows?",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Mia puts 4 apples in each of 5 baskets. How many apples is that altogether?",
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "5 equal groups of 4: 4 + 4 + 4 + 4 + 4 = 20.",
+   "hint": "Add the same number once for every basket.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Leo puts 5 apples in each of 4 baskets. How many apples is that altogether?",
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "4 equal groups of 5: 5 + 5 + 5 + 5 = 20.",
+   "hint": "Add the same number once for every basket.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Skip count by 5s: 10, 15, 20, 25, __",
+   "answer": {
+    "kind": "number",
+    "value": 30
+   },
+   "explanation": "Add 5 each time: 25 + 5 = 30.",
+   "hint": "Keep adding 5.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Skip count by 2s: 6, 8, 10, 12, __",
+   "answer": {
+    "kind": "number",
+    "value": 14
+   },
+   "explanation": "Add 2 each time: 12 + 2 = 14.",
+   "hint": "Keep adding 2.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Skip count by 5s: 5, 10, 15, 20, __",
+   "answer": {
+    "kind": "number",
+    "value": 25
+   },
+   "explanation": "Add 5 each time: 20 + 5 = 25.",
+   "hint": "Keep adding 5.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Kai puts 2 apples in each of 3 baskets. How many apples is that altogether?",
+   "answer": {
+    "kind": "number",
+    "value": 6
+   },
+   "explanation": "3 equal groups of 2: 2 + 2 + 2 = 6.",
+   "hint": "Add the same number once for every basket.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Priya puts 4 apples in each of 4 baskets. How many apples is that altogether?",
+   "answer": {
+    "kind": "number",
+    "value": 16
+   },
+   "explanation": "4 equal groups of 4: 4 + 4 + 4 + 4 = 16.",
+   "hint": "Add the same number once for every basket.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Skip count by 10s: 40, 50, 60, 70, __",
+   "answer": {
+    "kind": "number",
+    "value": 80
+   },
+   "explanation": "Add 10 each time: 70 + 10 = 80.",
+   "hint": "Keep adding 10.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "Skip count by 2s: 12, 14, 16, 18, __",
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "Add 2 each time: 18 + 2 = 20.",
+   "hint": "Keep adding 2.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-groups-d3-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Algebraic thinking",
+   "objective": "Use arrays and equal groups, skip count, and tell even from odd.",
+   "skill": "g2.groups",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Ava puts 4 apples in each of 4 baskets. How many apples is that altogether?",
+   "answer": {
+    "kind": "number",
+    "value": 16
+   },
+   "explanation": "4 equal groups of 4: 4 + 4 + 4 + 4 = 16.",
+   "hint": "Add the same number once for every basket.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.OA.C.3",
+    "CCSS.MATH.2.OA.C.4",
+    "CCSS.MATH.2.NBT.A.2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 1,
+    "minute": 45,
+    "alt": "An analog clock showing 1:45"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "1:45"
+    },
+    {
+     "id": "b",
+     "text": "2:45"
+    },
+    {
+     "id": "c",
+     "text": "1:15"
+    },
+    {
+     "id": "d",
+     "text": "9:05"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 1 (a little past). The long hand points to 9, which is 45 minutes. It is 1:45.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 12,
+    "minute": 0,
+    "alt": "An analog clock showing 12:00"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "12:00"
+    },
+    {
+     "id": "b",
+     "text": "1:00"
+    },
+    {
+     "id": "c",
+     "text": "12:30"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 12. The long hand points to 12, which is 0 minutes. It is 12:00.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 8,
+    "minute": 0,
+    "alt": "An analog clock showing 8:00"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "8:00"
+    },
+    {
+     "id": "b",
+     "text": "9:00"
+    },
+    {
+     "id": "c",
+     "text": "8:30"
+    },
+    {
+     "id": "d",
+     "text": "12:40"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 8. The long hand points to 12, which is 0 minutes. It is 8:00.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 3,
+    "minute": 30,
+    "alt": "An analog clock showing 3:30"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "3:30"
+    },
+    {
+     "id": "b",
+     "text": "4:30"
+    },
+    {
+     "id": "c",
+     "text": "3:00"
+    },
+    {
+     "id": "d",
+     "text": "6:15"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 3 (a little past). The long hand points to 6, which is 30 minutes. It is 3:30.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 7,
+    "minute": 45,
+    "alt": "An analog clock showing 7:45"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "7:45"
+    },
+    {
+     "id": "b",
+     "text": "8:45"
+    },
+    {
+     "id": "c",
+     "text": "7:15"
+    },
+    {
+     "id": "d",
+     "text": "9:35"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 7 (a little past). The long hand points to 9, which is 45 minutes. It is 7:45.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 11,
+    "minute": 30,
+    "alt": "An analog clock showing 11:30"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "11:30"
+    },
+    {
+     "id": "b",
+     "text": "12:30"
+    },
+    {
+     "id": "c",
+     "text": "11:00"
+    },
+    {
+     "id": "d",
+     "text": "6:55"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 11 (a little past). The long hand points to 6, which is 30 minutes. It is 11:30.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 9,
+    "minute": 15,
+    "alt": "An analog clock showing 9:15"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "9:15"
+    },
+    {
+     "id": "b",
+     "text": "10:15"
+    },
+    {
+     "id": "c",
+     "text": "9:45"
+    },
+    {
+     "id": "d",
+     "text": "3:45"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 9 (a little past). The long hand points to 3, which is 15 minutes. It is 9:15.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 6,
+    "minute": 0,
+    "alt": "An analog clock showing 6:00"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "6:00"
+    },
+    {
+     "id": "b",
+     "text": "7:00"
+    },
+    {
+     "id": "c",
+     "text": "6:30"
+    },
+    {
+     "id": "d",
+     "text": "12:30"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 6. The long hand points to 12, which is 0 minutes. It is 6:00.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 10,
+    "minute": 30,
+    "alt": "An analog clock showing 10:30"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "10:30"
+    },
+    {
+     "id": "b",
+     "text": "11:30"
+    },
+    {
+     "id": "c",
+     "text": "10:00"
+    },
+    {
+     "id": "d",
+     "text": "6:50"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 10 (a little past). The long hand points to 6, which is 30 minutes. It is 10:30.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d1-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show?",
+   "media": {
+    "kind": "clock",
+    "hour": 9,
+    "minute": 45,
+    "alt": "An analog clock showing 9:45"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "9:45"
+    },
+    {
+     "id": "b",
+     "text": "10:45"
+    },
+    {
+     "id": "c",
+     "text": "9:15"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The short hand is at 9 (a little past). The long hand points to 9, which is 45 minutes. It is 9:45.",
+   "hint": "Each number on the clock is 5 minutes for the long hand.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 2,
+    "minute": 10,
+    "alt": "An analog clock showing 2:10"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "2:10"
+    },
+    {
+     "id": "b",
+     "text": "2:15"
+    },
+    {
+     "id": "c",
+     "text": "3:10"
+    },
+    {
+     "id": "d",
+     "text": "2:02"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 2. Count by fives: 2 × 5 = 10 minutes. It is 2:10.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 11,
+    "minute": 50,
+    "alt": "An analog clock showing 11:50"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "11:50"
+    },
+    {
+     "id": "b",
+     "text": "11:55"
+    },
+    {
+     "id": "c",
+     "text": "12:50"
+    },
+    {
+     "id": "d",
+     "text": "11:10"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 10. Count by fives: 10 × 5 = 50 minutes. It is 11:50.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 2,
+    "minute": 20,
+    "alt": "An analog clock showing 2:20"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "2:20"
+    },
+    {
+     "id": "b",
+     "text": "2:25"
+    },
+    {
+     "id": "c",
+     "text": "3:20"
+    },
+    {
+     "id": "d",
+     "text": "2:04"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 4. Count by fives: 4 × 5 = 20 minutes. It is 2:20.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 6,
+    "minute": 30,
+    "alt": "An analog clock showing 6:30"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "6:30"
+    },
+    {
+     "id": "b",
+     "text": "6:35"
+    },
+    {
+     "id": "c",
+     "text": "7:30"
+    },
+    {
+     "id": "d",
+     "text": "6:06"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 6. Count by fives: 6 × 5 = 30 minutes. It is 6:30.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 1,
+    "minute": 20,
+    "alt": "An analog clock showing 1:20"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "1:20"
+    },
+    {
+     "id": "b",
+     "text": "1:25"
+    },
+    {
+     "id": "c",
+     "text": "2:20"
+    },
+    {
+     "id": "d",
+     "text": "1:04"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 4. Count by fives: 4 × 5 = 20 minutes. It is 1:20.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 3,
+    "minute": 45,
+    "alt": "An analog clock showing 3:45"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "3:45"
+    },
+    {
+     "id": "b",
+     "text": "3:50"
+    },
+    {
+     "id": "c",
+     "text": "4:45"
+    },
+    {
+     "id": "d",
+     "text": "3:09"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 9. Count by fives: 9 × 5 = 45 minutes. It is 3:45.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 6,
+    "minute": 5,
+    "alt": "An analog clock showing 6:05"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "6:05"
+    },
+    {
+     "id": "b",
+     "text": "6:10"
+    },
+    {
+     "id": "c",
+     "text": "7:05"
+    },
+    {
+     "id": "d",
+     "text": "6:01"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 1. Count by fives: 1 × 5 = 5 minutes. It is 6:05.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 5,
+    "minute": 20,
+    "alt": "An analog clock showing 5:20"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "5:20"
+    },
+    {
+     "id": "b",
+     "text": "5:25"
+    },
+    {
+     "id": "c",
+     "text": "6:20"
+    },
+    {
+     "id": "d",
+     "text": "5:04"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 4. Count by fives: 4 × 5 = 20 minutes. It is 5:20.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 1,
+    "minute": 45,
+    "alt": "An analog clock showing 1:45"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "1:45"
+    },
+    {
+     "id": "b",
+     "text": "1:50"
+    },
+    {
+     "id": "c",
+     "text": "2:45"
+    },
+    {
+     "id": "d",
+     "text": "1:09"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 9. Count by fives: 9 × 5 = 45 minutes. It is 1:45.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d2-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What time does the clock show? (Count by fives!)",
+   "media": {
+    "kind": "clock",
+    "hour": 12,
+    "minute": 30,
+    "alt": "An analog clock showing 12:30"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "12:30"
+    },
+    {
+     "id": "b",
+     "text": "12:35"
+    },
+    {
+     "id": "c",
+     "text": "1:30"
+    },
+    {
+     "id": "d",
+     "text": "12:06"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The long hand points to 6. Count by fives: 6 × 5 = 30 minutes. It is 12:30.",
+   "hint": "Count 5, 10, 15… up to the long hand.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Would you usually eat breakfast at 7:00 a.m. or 7:00 p.m.?",
+   "options": [
+    {
+     "id": "a",
+     "text": "7:00 a.m."
+    },
+    {
+     "id": "b",
+     "text": "7:00 p.m."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "a.m. is the morning (midnight to noon) and p.m. is the afternoon and evening. You usually eat breakfast in the morning.",
+   "hint": "a.m. = morning. p.m. = afternoon and evening.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Would you usually eat dinner at 7:00 a.m. or 7:00 p.m.?",
+   "options": [
+    {
+     "id": "a",
+     "text": "7:00 p.m."
+    },
+    {
+     "id": "b",
+     "text": "7:00 a.m."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "a.m. is the morning (midnight to noon) and p.m. is the afternoon and evening. You usually eat dinner in the evening.",
+   "hint": "a.m. = morning. p.m. = afternoon and evening.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "word-problem",
+   "prompt": "A movie starts at 2:00. Sam arrives 45 minutes later. What time is that?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2:45"
+    },
+    {
+     "id": "b",
+     "text": "3:45"
+    },
+    {
+     "id": "c",
+     "text": "2:15"
+    },
+    {
+     "id": "d",
+     "text": "4:00"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "2:00 + 45 minutes = 2:45.",
+   "hint": "60 minutes make 1 hour.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "word-problem",
+   "prompt": "A movie starts at 9:30. Maya arrives 30 minutes later. What time is that?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10:00"
+    },
+    {
+     "id": "b",
+     "text": "11:00"
+    },
+    {
+     "id": "c",
+     "text": "9:40"
+    },
+    {
+     "id": "d",
+     "text": "11:30"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "9:30 + 30 minutes = 10:00.",
+   "hint": "60 minutes make 1 hour.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "word-problem",
+   "prompt": "A movie starts at 3:30. Omar arrives 30 minutes later. What time is that?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4:00"
+    },
+    {
+     "id": "b",
+     "text": "5:00"
+    },
+    {
+     "id": "c",
+     "text": "3:40"
+    },
+    {
+     "id": "d",
+     "text": "5:30"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3:30 + 30 minutes = 4:00.",
+   "hint": "60 minutes make 1 hour.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "word-problem",
+   "prompt": "A movie starts at 10:00. Sam arrives 45 minutes later. What time is that?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10:45"
+    },
+    {
+     "id": "b",
+     "text": "11:45"
+    },
+    {
+     "id": "c",
+     "text": "10:15"
+    },
+    {
+     "id": "d",
+     "text": "12:00"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "10:00 + 45 minutes = 10:45.",
+   "hint": "60 minutes make 1 hour.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Would you usually go to bed at 7:00 a.m. or 7:00 p.m.?",
+   "options": [
+    {
+     "id": "a",
+     "text": "7:00 p.m."
+    },
+    {
+     "id": "b",
+     "text": "7:00 a.m."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "a.m. is the morning (midnight to noon) and p.m. is the afternoon and evening. You usually go to bed in the evening.",
+   "hint": "a.m. = morning. p.m. = afternoon and evening.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Would you usually go to school at 7:00 a.m. or 7:00 p.m.?",
+   "options": [
+    {
+     "id": "a",
+     "text": "7:00 a.m."
+    },
+    {
+     "id": "b",
+     "text": "7:00 p.m."
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "a.m. is the morning (midnight to noon) and p.m. is the afternoon and evening. You usually go to school in the morning.",
+   "hint": "a.m. = morning. p.m. = afternoon and evening.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "word-problem",
+   "prompt": "A movie starts at 3:15. Ava arrives 30 minutes later. What time is that?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3:45"
+    },
+    {
+     "id": "b",
+     "text": "4:45"
+    },
+    {
+     "id": "c",
+     "text": "3:25"
+    },
+    {
+     "id": "d",
+     "text": "5:15"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "3:15 + 30 minutes = 3:45.",
+   "hint": "60 minutes make 1 hour.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-time-d3-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Tell time to the nearest five minutes and use a.m. and p.m.",
+   "skill": "g2.time",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "word-problem",
+   "prompt": "A movie starts at 10:30. Lily arrives 45 minutes later. What time is that?",
+   "options": [
+    {
+     "id": "a",
+     "text": "11:15"
+    },
+    {
+     "id": "b",
+     "text": "12:15"
+    },
+    {
+     "id": "c",
+     "text": "10:45"
+    },
+    {
+     "id": "d",
+     "text": "12:30"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "10:30 + 45 minutes = 11:15.",
+   "hint": "60 minutes make 1 hour.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.7"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 1 ten-cent coin and 1 one-cent coin?",
+   "answer": {
+    "kind": "number",
+    "value": 11
+   },
+   "explanation": "Count the tens first: 10 = 10. Then add 1 ones: 11¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 2 ten-cent coins and 6 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 26
+   },
+   "explanation": "Count the tens first: 10 + 10 = 20. Then add 6 ones: 26¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 1 ten-cent coin and 0 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 10
+   },
+   "explanation": "Count the tens first: 10 = 10. Then add 0 ones: 10¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 4 ten-cent coins and 0 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 40
+   },
+   "explanation": "Count the tens first: 10 + 10 + 10 + 10 = 40. Then add 0 ones: 40¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 3 ten-cent coins and 5 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 35
+   },
+   "explanation": "Count the tens first: 10 + 10 + 10 = 30. Then add 5 ones: 35¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 1 ten-cent coin and 6 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 16
+   },
+   "explanation": "Count the tens first: 10 = 10. Then add 6 ones: 16¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 1 ten-cent coin and 3 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 13
+   },
+   "explanation": "Count the tens first: 10 = 10. Then add 3 ones: 13¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 4 ten-cent coins and 3 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 43
+   },
+   "explanation": "Count the tens first: 10 + 10 + 10 + 10 = 40. Then add 3 ones: 43¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 2 ten-cent coins and 2 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 22
+   },
+   "explanation": "Count the tens first: 10 + 10 = 20. Then add 2 ones: 22¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d1-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 1,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "How many cents is 1 ten-cent coin and 4 one-cent coins?",
+   "answer": {
+    "kind": "number",
+    "value": 14
+   },
+   "explanation": "Count the tens first: 10 = 10. Then add 4 ones: 14¢.",
+   "hint": "Count by tens, then by ones.",
+   "estimatedSeconds": 50,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 2 quarters, 1 dime, 2 nickels?",
+   "answer": {
+    "kind": "number",
+    "value": 70
+   },
+   "explanation": "2 × 25¢ = 50¢; 1 × 10¢ = 10¢; 2 × 5¢ = 10¢. Total: 70¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 1 nickel, 3 quarters, 3 pennies?",
+   "answer": {
+    "kind": "number",
+    "value": 83
+   },
+   "explanation": "1 × 5¢ = 5¢; 3 × 25¢ = 75¢; 3 × 1¢ = 3¢. Total: 83¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 3 quarters, 3 nickels, 3 pennies?",
+   "answer": {
+    "kind": "number",
+    "value": 93
+   },
+   "explanation": "3 × 25¢ = 75¢; 3 × 5¢ = 15¢; 3 × 1¢ = 3¢. Total: 93¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 2 nickels, 2 quarters, 1 penny?",
+   "answer": {
+    "kind": "number",
+    "value": 61
+   },
+   "explanation": "2 × 5¢ = 10¢; 2 × 25¢ = 50¢; 1 × 1¢ = 1¢. Total: 61¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 1 nickel, 1 penny, 2 dimes?",
+   "answer": {
+    "kind": "number",
+    "value": 26
+   },
+   "explanation": "1 × 5¢ = 5¢; 1 × 1¢ = 1¢; 2 × 10¢ = 20¢. Total: 26¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 2 quarters, 3 pennies, 1 dime?",
+   "answer": {
+    "kind": "number",
+    "value": 63
+   },
+   "explanation": "2 × 25¢ = 50¢; 3 × 1¢ = 3¢; 1 × 10¢ = 10¢. Total: 63¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 2 nickels, 1 dime, 3 pennies?",
+   "answer": {
+    "kind": "number",
+    "value": 23
+   },
+   "explanation": "2 × 5¢ = 10¢; 1 × 10¢ = 10¢; 3 × 1¢ = 3¢. Total: 23¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 1 quarter, 3 pennies, 2 nickels?",
+   "answer": {
+    "kind": "number",
+    "value": 38
+   },
+   "explanation": "1 × 25¢ = 25¢; 3 × 1¢ = 3¢; 2 × 5¢ = 10¢. Total: 38¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 1 nickel, 2 pennies, 1 quarter?",
+   "answer": {
+    "kind": "number",
+    "value": 32
+   },
+   "explanation": "1 × 5¢ = 5¢; 2 × 1¢ = 2¢; 1 × 25¢ = 25¢. Total: 32¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d2-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 2,
+   "type": "numeric",
+   "style": "standard",
+   "prompt": "A quarter is 25¢, a dime is 10¢, a nickel is 5¢ and a penny is 1¢. How much money is 3 dimes, 3 pennies, 2 quarters?",
+   "answer": {
+    "kind": "number",
+    "value": 83
+   },
+   "explanation": "3 × 10¢ = 30¢; 3 × 1¢ = 3¢; 2 × 25¢ = 50¢. Total: 83¢.",
+   "hint": "Start with the coin worth the most, then count on.",
+   "estimatedSeconds": 70,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-01",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Mia pays for a 57¢ pencil with a 1-dollar coin (100¢). How much change should Mia get?",
+   "answer": {
+    "kind": "number",
+    "value": 43
+   },
+   "explanation": "100¢ − 57¢ = 43¢. You can count up from 57 to 100.",
+   "hint": "Count up from the price to 100.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-02",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Kai pays for a 17¢ pencil with a 1-dollar coin (100¢). How much change should Kai get?",
+   "answer": {
+    "kind": "number",
+    "value": 83
+   },
+   "explanation": "100¢ − 17¢ = 83¢. You can count up from 17 to 100.",
+   "hint": "Count up from the price to 100.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-03",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Mia pays for a 69¢ pencil with a 1-dollar coin (100¢). How much change should Mia get?",
+   "answer": {
+    "kind": "number",
+    "value": 31
+   },
+   "explanation": "100¢ − 69¢ = 31¢. You can count up from 69 to 100.",
+   "hint": "Count up from the price to 100.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-04",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Zara has 5 one-dollar bills, 8 five-dollar bills and 3 ten-dollar bills. How many dollars is that?",
+   "answer": {
+    "kind": "number",
+    "value": 75
+   },
+   "explanation": "3 × 10 = 30, 8 × 5 = 40, 5 × 1 = 5. Total: 75 dollars.",
+   "hint": "Count the biggest bills first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "dollars",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-05",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Leo pays for a 80¢ pencil with a 1-dollar coin (100¢). How much change should Leo get?",
+   "answer": {
+    "kind": "number",
+    "value": 20
+   },
+   "explanation": "100¢ − 80¢ = 20¢. You can count up from 80 to 100.",
+   "hint": "Count up from the price to 100.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-06",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Lily has 7 one-dollar bills, 2 five-dollar bills and 1 ten-dollar bills. How many dollars is that?",
+   "answer": {
+    "kind": "number",
+    "value": 27
+   },
+   "explanation": "1 × 10 = 10, 2 × 5 = 10, 7 × 1 = 7. Total: 27 dollars.",
+   "hint": "Count the biggest bills first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "dollars",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-07",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Lily pays for a 47¢ pencil with a 1-dollar coin (100¢). How much change should Lily get?",
+   "answer": {
+    "kind": "number",
+    "value": 53
+   },
+   "explanation": "100¢ − 47¢ = 53¢. You can count up from 47 to 100.",
+   "hint": "Count up from the price to 100.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "¢",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-08",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Kai has 5 one-dollar bills, 6 five-dollar bills and 3 ten-dollar bills. How many dollars is that?",
+   "answer": {
+    "kind": "number",
+    "value": 65
+   },
+   "explanation": "3 × 10 = 30, 6 × 5 = 30, 5 × 1 = 5. Total: 65 dollars.",
+   "hint": "Count the biggest bills first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "dollars",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-09",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Mia has 5 one-dollar bills, 9 five-dollar bills and 4 ten-dollar bills. How many dollars is that?",
+   "answer": {
+    "kind": "number",
+    "value": 90
+   },
+   "explanation": "4 × 10 = 40, 9 × 5 = 45, 5 × 1 = 5. Total: 90 dollars.",
+   "hint": "Count the biggest bills first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "dollars",
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "math-g2-money-d3-10",
+   "subject": "math",
+   "grade": 2,
+   "topic": "Measurement",
+   "objective": "Count coins and bills and work out change.",
+   "skill": "g2.money",
+   "difficulty": 3,
+   "type": "numeric",
+   "style": "word-problem",
+   "prompt": "Maya has 7 one-dollar bills, 4 five-dollar bills and 1 ten-dollar bills. How many dollars is that?",
+   "answer": {
+    "kind": "number",
+    "value": 37
+   },
+   "explanation": "1 × 10 = 10, 4 × 5 = 20, 7 × 1 = 7. Total: 37 dollars.",
+   "hint": "Count the biggest bills first.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "CCSS.MATH.2.MD.C.8"
+   ],
+   "unit": "dollars",
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}

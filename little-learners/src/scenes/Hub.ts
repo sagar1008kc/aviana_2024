@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { AGE_LABEL, DPR, FONT, cleanName, heroKey, persist, playerName, progressOf, save, vibrate, type Age } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
-import { backdrop, label, panel, roundButton, starPill, unit, voiceButton } from "../kit";
+import { backdrop, label, panel, roundButton, starPill, unit } from "../kit";
 import { EPISODES } from "../stories";
 import { playing, stopPlaying, track } from "../track";
 
@@ -142,13 +142,12 @@ export class Hub extends Phaser.Scene {
       setMusic(save.music);
       music.img.setTexture(save.music ? "g_music" : "g_mute");
     });
-    voiceButton(this, m + 170 * u, m + 30 * u, 60 * u);
     const pill = starPill(this, 0, m, u);
     pill.c.setX(W - m - pill.w);
     const logo = this.add.image(W / 2, m + 32 * u, "logo");
-    // Fit between the three buttons on the left and the star pill on the right; on narrow phones
+    // Fit between the two buttons on the left and the star pill on the right; on narrow phones
     // there isn't room, so the logo sits just under the buttons instead.
-    const room = W - 2 * (m + Math.max(pill.w, 200 * u) + 14 * u);
+    const room = W - 2 * (m + Math.max(pill.w, 130 * u) + 20 * u);
     if (room >= 150 * u) logo.setScale(Math.min(200 * u, room) / logo.width);
     else {
       logo.setScale(Math.min(180 * u, W - 2 * m) / logo.width);
