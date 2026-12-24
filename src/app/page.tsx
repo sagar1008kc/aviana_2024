@@ -30,12 +30,12 @@ const AGE_PATHS = [
   {
     age: "Ages 6–8", title: "Big Explorers", emoji: "🚀", bg: "bg-mint-100", btn: "btn-mint", cta: "Find my level", start: "/quest/?subject=math",
     text: "Reading, adding, telling time and first science, plus feelings and friendship skills.",
-    links: [{ label: "Math Levels 1–3", href: "/quest/?subject=math" }, { label: "English Levels 1–3", href: "/quest/?subject=ela" }, { label: "Superpowers", href: "/powers/" }, { label: "Little Learners", href: "/little-learners/" }],
+    links: [{ label: "Math Levels 1–3", href: "/quest/?subject=math" }, { label: "English Levels 1–3", href: "/quest/?subject=ela" }, { label: "Science Levels 1–3", href: "/quest/?subject=science" }, { label: "Superpowers", href: "/powers/" }, { label: "Little Learners", href: "/little-learners/" }],
   },
   {
     age: "Ages 9–12", title: "Champions", emoji: "🏆", bg: "bg-grape-100", btn: "btn-primary", cta: "Take a challenge", start: "/quest/",
     text: "Times tables to big numbers, fractions and decimals, science investigations, puzzles and life skills.",
-    links: [{ label: "Math Levels 3–5", href: "/quest/?subject=math" }, { label: "Science", href: "/quest/?subject=science" }, { label: "Learning Lab", href: "/learn/" }, { label: "Brain Gym", href: "/brain-gym/" }],
+    links: [{ label: "Math Levels 3–5", href: "/quest/?subject=math" }, { label: "Science Levels 3–4", href: "/quest/?subject=science" }, { label: "Learning Lab", href: "/learn/" }, { label: "Brain Gym", href: "/brain-gym/" }],
   },
 ];
 

@@ -108,8 +108,8 @@ test.describe("Explore mode and Learning Lab", () => {
   });
 });
 
-test("new levels open and play: Math 2 and 4, English 1–3, with a lesson for English", async ({ page }) => {
-  for (const [subject, grade] of [["math", 2], ["math", 4], ["ela", 1], ["ela", 2], ["ela", 3]] as const) {
+test("new levels open and play: Math 2 and 4, English 1–3, Science 1, 2 and 4, with lessons", async ({ page }) => {
+  for (const [subject, grade] of [["math", 2], ["math", 4], ["ela", 1], ["ela", 2], ["ela", 3], ["science", 1], ["science", 2], ["science", 4]] as const) {
     await page.goto(`/quest/play/?new=explore&subject=${subject}&grade=${grade}`);
     await expect(page.getByText("Untimed")).toBeVisible();
     await expect(page.getByRole("button", { name: /Question 1 of \d+/ })).toBeVisible();

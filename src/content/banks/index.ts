@@ -14,7 +14,10 @@ const loaders: Record<string, () => Promise<{ default: unknown }>> = {
   "ela-1": () => import("./ela-grade-1.json"),
   "ela-2": () => import("./ela-grade-2.json"),
   "ela-3": () => import("./ela-grade-3.json"),
+  "science-1": () => import("./science-grade-1.json"),
+  "science-2": () => import("./science-grade-2.json"),
   "science-3": () => import("./science-grade-3.json"),
+  "science-4": () => import("./science-grade-4.json"),
 };
 
 export const bankKey = (subject: string, grade: number) => `${subject}-${grade}`;

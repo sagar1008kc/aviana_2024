@@ -18,7 +18,10 @@ import { generateMathGrade2 } from "./generators/math-grade2";
 import { generateMathGrade3 } from "./generators/math-grade3";
 import { generateMathGrade4 } from "./generators/math-grade4";
 import { generateMathGrade5 } from "./generators/math-grade5";
+import { authoredScienceGrade1 } from "./authored/science-grade1";
+import { authoredScienceGrade2 } from "./authored/science-grade2";
 import { authoredScienceGrade3 } from "./authored/science-grade3";
+import { authoredScienceGrade4 } from "./authored/science-grade4";
 import { authoredElaGrade1 } from "./authored/ela-grade1";
 import { authoredElaGrade2 } from "./authored/ela-grade2";
 import { authoredElaGrade3 } from "./authored/ela-grade3";
@@ -35,7 +38,10 @@ const plans: { subject: SubjectId; grade: number; make: () => Question[]; method
   { subject: "ela", grade: 1, make: authoredElaGrade1, method: "hand-authored, structurally validated", notes: "Recommend literacy-educator review before wide release." },
   { subject: "ela", grade: 2, make: authoredElaGrade2, method: "hand-authored, structurally validated", notes: "Recommend literacy-educator review before wide release." },
   { subject: "ela", grade: 3, make: authoredElaGrade3, method: "hand-authored, structurally validated", notes: "Recommend literacy-educator review before wide release." },
+  { subject: "science", grade: 1, make: authoredScienceGrade1, method: "hand-authored, structurally validated", notes: "Recommend science-educator review before wide release." },
+  { subject: "science", grade: 2, make: authoredScienceGrade2, method: "hand-authored, structurally validated", notes: "Recommend science-educator review before wide release." },
   { subject: "science", grade: 3, make: authoredScienceGrade3, method: "hand-authored, structurally validated", notes: "Recommend science-educator review before wide release." },
+  { subject: "science", grade: 4, make: authoredScienceGrade4, method: "hand-authored, structurally validated", notes: "Recommend science-educator review before wide release." },
 ];
 
 let failed = false;

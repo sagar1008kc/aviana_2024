@@ -1,0 +1,1738 @@
+{
+ "subject": "science",
+ "grade": 1,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "hand-authored, structurally validated",
+  "notes": "Recommend science-educator review before wide release."
+ },
+ "questions": [
+  {
+   "id": "science-g1-living-d1-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which one is a living thing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a dog 🐶"
+    },
+    {
+     "id": "b",
+     "text": "a rock 🪨"
+    },
+    {
+     "id": "c",
+     "text": "a ball ⚽"
+    },
+    {
+     "id": "d",
+     "text": "a spoon 🥄"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A dog is alive: it eats, breathes, grows and can have babies. Rocks, balls and spoons cannot.",
+   "hint": "Which one eats and grows?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-living-d1-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "image",
+   "prompt": "True or false: A tree is a living thing.",
+   "media": {
+    "kind": "objects",
+    "emoji": "🌳",
+    "count": 1,
+    "alt": "A tree"
+   },
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Trees are alive. They need water, air and sunlight, and they grow.",
+   "hint": "Does a tree grow?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-living-d1-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What do ALL animals need to stay alive?",
+   "options": [
+    {
+     "id": "a",
+     "text": "food and water"
+    },
+    {
+     "id": "b",
+     "text": "toys and games"
+    },
+    {
+     "id": "c",
+     "text": "shoes and hats"
+    },
+    {
+     "id": "d",
+     "text": "books and pencils"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Every animal needs food, water and air to live.",
+   "hint": "What do you need every day to stay healthy?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-living-d2-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What do plants need to grow?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🌱",
+    "count": 1,
+    "alt": "A small plant"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "water, air and sunlight"
+    },
+    {
+     "id": "b",
+     "text": "candy and juice"
+    },
+    {
+     "id": "c",
+     "text": "darkness and ice"
+    },
+    {
+     "id": "d",
+     "text": "only sand"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Plants make their own food using sunlight, air and water from the soil.",
+   "hint": "Plants drink and love the sun.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-living-d2-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which one is NOT a living thing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a cloud"
+    },
+    {
+     "id": "b",
+     "text": "a bird"
+    },
+    {
+     "id": "c",
+     "text": "a flower"
+    },
+    {
+     "id": "d",
+     "text": "a fish"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A cloud doesn't eat, grow or have babies. Birds, flowers and fish are alive.",
+   "hint": "Which one can't grow or have babies?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-living-d2-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Why does a bird build a nest?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To keep its eggs and babies safe"
+    },
+    {
+     "id": "b",
+     "text": "To play hide and seek"
+    },
+    {
+     "id": "c",
+     "text": "To keep the rain off the tree"
+    },
+    {
+     "id": "d",
+     "text": "To store its toys"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Animals need shelter. A nest keeps eggs and baby birds safe and warm.",
+   "hint": "What does a bird put in its nest?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-living-d3-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which of these are signs that something is alive? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "It grows"
+    },
+    {
+     "id": "b",
+     "text": "It needs food or water"
+    },
+    {
+     "id": "c",
+     "text": "It is shiny"
+    },
+    {
+     "id": "d",
+     "text": "It can have babies (or seeds)"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "b",
+     "d"
+    ]
+   },
+   "explanation": "Living things grow, need food or water, and make new living things. Being shiny doesn't mean something is alive.",
+   "hint": "Think about what plants and animals both do.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-living-d3-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Tell living from non-living things and describe what plants and animals need.",
+   "skill": "g1s.living",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Mia forgot to water her plant for two weeks. What will most likely happen?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🪴",
+    "count": 1,
+    "alt": "A potted plant"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "The plant will droop and may die"
+    },
+    {
+     "id": "b",
+     "text": "The plant will grow faster"
+    },
+    {
+     "id": "c",
+     "text": "The plant will turn into a tree"
+    },
+    {
+     "id": "d",
+     "text": "Nothing will change"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Plants need water to live. Without it, they droop (wilt) and can die.",
+   "hint": "What happens to you if you don't drink?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.K-LS1-1",
+    "NGSS.K-ESS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d1-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which part of a plant takes in water from the soil?",
+   "options": [
+    {
+     "id": "a",
+     "text": "roots"
+    },
+    {
+     "id": "b",
+     "text": "flowers"
+    },
+    {
+     "id": "c",
+     "text": "leaves"
+    },
+    {
+     "id": "d",
+     "text": "fruit"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Roots grow under the ground and soak up water like a straw.",
+   "hint": "This part is hidden under the ground.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d1-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What does a fish use to swim?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🐟",
+    "count": 1,
+    "alt": "A fish"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "fins and tail"
+    },
+    {
+     "id": "b",
+     "text": "wings"
+    },
+    {
+     "id": "c",
+     "text": "legs"
+    },
+    {
+     "id": "d",
+     "text": "horns"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Fish move their fins and tail to swim through the water.",
+   "hint": "Look at the parts that stick out of the fish.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d1-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A baby dog is called a…",
+   "options": [
+    {
+     "id": "a",
+     "text": "puppy"
+    },
+    {
+     "id": "b",
+     "text": "kitten"
+    },
+    {
+     "id": "c",
+     "text": "calf"
+    },
+    {
+     "id": "d",
+     "text": "chick"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A baby dog is a puppy. A kitten is a baby cat, a calf a baby cow, a chick a baby bird.",
+   "hint": "Woof woof!",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d2-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which part of a plant makes food using sunlight?",
+   "options": [
+    {
+     "id": "a",
+     "text": "leaves"
+    },
+    {
+     "id": "b",
+     "text": "roots"
+    },
+    {
+     "id": "c",
+     "text": "stem"
+    },
+    {
+     "id": "d",
+     "text": "seeds"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Green leaves catch sunlight and use it to make food for the plant.",
+   "hint": "This part is usually green and flat.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d2-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What do a turtle's hard shell and a porcupine's sharp quills both do?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🐢",
+    "count": 1,
+    "alt": "A turtle"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "Protect the animal"
+    },
+    {
+     "id": "b",
+     "text": "Help it fly"
+    },
+    {
+     "id": "c",
+     "text": "Help it see"
+    },
+    {
+     "id": "d",
+     "text": "Keep it cool"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A shell and quills are body parts that help keep the animal safe from danger.",
+   "hint": "How do they help when a hungry animal comes near?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d2-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: Baby animals usually look a lot like their parents, but not exactly the same.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Babies look like their parents (a kitten looks like a cat) but each one is a little different.",
+   "hint": "Think of puppies in one family.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d3-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "A baby bird is hungry and chirps loudly. What does the parent bird do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Brings it food"
+    },
+    {
+     "id": "b",
+     "text": "Flies far away"
+    },
+    {
+     "id": "c",
+     "text": "Builds a new nest"
+    },
+    {
+     "id": "d",
+     "text": "Hides in the grass"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Parent animals help their babies survive, for example by feeding them when they cry or chirp.",
+   "hint": "How do parents help when babies are hungry?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-parts-parents-d3-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Life science",
+   "objective": "Describe how plant and animal parts help them survive, and how parents and young are alike.",
+   "skill": "g1s.parts-parents",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Some people invented helmets after looking at hard shells on animals. What do helmets do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Protect our heads"
+    },
+    {
+     "id": "b",
+     "text": "Help us swim"
+    },
+    {
+     "id": "c",
+     "text": "Help us hear better"
+    },
+    {
+     "id": "d",
+     "text": "Keep our feet warm"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "People copy ideas from plants and animals. A shell protects a turtle; a helmet protects our head.",
+   "hint": "What does a shell do for a turtle?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.1-LS1-1",
+    "NGSS.1-LS1-2",
+    "NGSS.1-LS3-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d1-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What do we need to be able to see things?",
+   "options": [
+    {
+     "id": "a",
+     "text": "light"
+    },
+    {
+     "id": "b",
+     "text": "sound"
+    },
+    {
+     "id": "c",
+     "text": "wind"
+    },
+    {
+     "id": "d",
+     "text": "water"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "We see when light bounces off things and into our eyes. In total darkness we can't see.",
+   "hint": "What do you turn on in a dark room?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d1-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which one gives off its own light?",
+   "options": [
+    {
+     "id": "a",
+     "text": "the sun ☀️"
+    },
+    {
+     "id": "b",
+     "text": "a mirror 🪞"
+    },
+    {
+     "id": "c",
+     "text": "a rock 🪨"
+    },
+    {
+     "id": "d",
+     "text": "a book 📖"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The sun makes its own light. A mirror only reflects light from somewhere else.",
+   "hint": "Which one shines even with all the lamps off?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d1-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What makes a sound when you pluck it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a guitar string"
+    },
+    {
+     "id": "b",
+     "text": "a pillow"
+    },
+    {
+     "id": "c",
+     "text": "a cotton ball"
+    },
+    {
+     "id": "d",
+     "text": "a sock"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A plucked string shakes back and forth (vibrates). Vibrations make sound.",
+   "hint": "Which one can play music?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d2-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Why do you have a shadow on a sunny day?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Your body blocks the sunlight"
+    },
+    {
+     "id": "b",
+     "text": "The sun is behind a cloud"
+    },
+    {
+     "id": "c",
+     "text": "Shadows are made of water"
+    },
+    {
+     "id": "d",
+     "text": "The ground is wet"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Light can't pass through your body, so it makes a dark shape (a shadow) behind you.",
+   "hint": "Something is blocking the light.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d2-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Light passes through which one so you can see through it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a clear window"
+    },
+    {
+     "id": "b",
+     "text": "a wooden door"
+    },
+    {
+     "id": "c",
+     "text": "a brick wall"
+    },
+    {
+     "id": "d",
+     "text": "a cardboard box"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Clear glass lets light pass through. Wood, brick and cardboard block light.",
+   "hint": "Which one can you see through?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d2-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: When you touch a ringing bell, you can feel it shaking.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Sound is made by vibrations. A ringing bell shakes very fast, and you can feel it.",
+   "hint": "Sound comes from things that vibrate.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d3-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Leo shines a flashlight at a mirror. What happens to the light?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It bounces off the mirror"
+    },
+    {
+     "id": "b",
+     "text": "It disappears inside the mirror"
+    },
+    {
+     "id": "c",
+     "text": "It turns into sound"
+    },
+    {
+     "id": "d",
+     "text": "It makes the mirror melt"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Mirrors reflect light: the light bounces off and goes in a new direction.",
+   "hint": "What do you see when you look in a mirror?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-light-sound-d3-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Physical science",
+   "objective": "Explain that light lets us see, objects block or let light through, and vibrations make sound.",
+   "skill": "g1s.light-sound",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Two friends make a phone from two cups and a string. Why can they hear each other?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The string vibrates and carries the sound"
+    },
+    {
+     "id": "b",
+     "text": "The cups have tiny speakers"
+    },
+    {
+     "id": "c",
+     "text": "The string is full of water"
+    },
+    {
+     "id": "d",
+     "text": "Light travels along the string"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Talking makes the cup vibrate, the string carries the vibrations, and the other cup turns them back into sound.",
+   "hint": "Sound is made of vibrations.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.1-PS4-1",
+    "NGSS.1-PS4-2",
+    "NGSS.1-PS4-3",
+    "NGSS.1-PS4-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d1-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "When can we usually see the sun in the sky?",
+   "options": [
+    {
+     "id": "a",
+     "text": "in the daytime"
+    },
+    {
+     "id": "b",
+     "text": "only at midnight"
+    },
+    {
+     "id": "c",
+     "text": "never"
+    },
+    {
+     "id": "d",
+     "text": "only when it rains"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "We see the sun during the day. At night our side of Earth faces away from the sun.",
+   "hint": "Is it light or dark outside when you see the sun?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d1-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What can we often see in the sky at night?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🌙",
+    "count": 1,
+    "alt": "A crescent moon"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "the moon and stars"
+    },
+    {
+     "id": "b",
+     "text": "rainbows"
+    },
+    {
+     "id": "c",
+     "text": "the noon sun"
+    },
+    {
+     "id": "d",
+     "text": "butterflies"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "At night we can often see the moon and many stars.",
+   "hint": "Look at the picture.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d1-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which season is usually the coldest?",
+   "options": [
+    {
+     "id": "a",
+     "text": "winter"
+    },
+    {
+     "id": "b",
+     "text": "summer"
+    },
+    {
+     "id": "c",
+     "text": "spring"
+    },
+    {
+     "id": "d",
+     "text": "autumn (fall)"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Winter is usually the coldest season. (In some warm places near the equator, it stays warm all year!)",
+   "hint": "When might it snow?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d2-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Where does the sun seem to be in the morning?",
+   "options": [
+    {
+     "id": "a",
+     "text": "low in the east"
+    },
+    {
+     "id": "b",
+     "text": "high overhead"
+    },
+    {
+     "id": "c",
+     "text": "low in the west"
+    },
+    {
+     "id": "d",
+     "text": "under the ground"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The sun seems to rise in the east in the morning, is high around noon, and sets in the west.",
+   "hint": "The sun rises in the east.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d2-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Why does it get dark at night?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Earth turns, and our side faces away from the sun"
+    },
+    {
+     "id": "b",
+     "text": "The sun turns off"
+    },
+    {
+     "id": "c",
+     "text": "Clouds cover the whole sky"
+    },
+    {
+     "id": "d",
+     "text": "The moon blocks the sun every night"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Earth spins like a top. When our side faces away from the sun, it is night.",
+   "hint": "Earth is spinning.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d2-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: Summer days have more hours of daylight than winter days.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "In summer the sun rises earlier and sets later, so there are more hours of daylight.",
+   "hint": "Is it still light at dinner time in summer?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d3-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "The moon looks a little different each night over a month. This is a…",
+   "options": [
+    {
+     "id": "a",
+     "text": "pattern we can predict"
+    },
+    {
+     "id": "b",
+     "text": "sign the moon is breaking"
+    },
+    {
+     "id": "c",
+     "text": "trick of the clouds"
+    },
+    {
+     "id": "d",
+     "text": "change that never repeats"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The moon's shape seems to change in a pattern that repeats about every month, so we can predict it.",
+   "hint": "Does the moon's shape repeat?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-sky-d3-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.",
+   "skill": "g1s.sky",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Zara measures her shadow in the morning and at noon. When is her shadow shortest?",
+   "options": [
+    {
+     "id": "a",
+     "text": "at noon, when the sun is high"
+    },
+    {
+     "id": "b",
+     "text": "in the morning, when the sun is low"
+    },
+    {
+     "id": "c",
+     "text": "It is always the same"
+    },
+    {
+     "id": "d",
+     "text": "Shadows only happen at night"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "When the sun is high in the sky at noon, shadows are short. Low sun makes long shadows.",
+   "hint": "Think about where the sun is.",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.1-ESS1-1",
+    "NGSS.1-ESS1-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d1-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What is the weather like in the picture?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🌧️",
+    "count": 3,
+    "alt": "Three rain clouds"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "rainy"
+    },
+    {
+     "id": "b",
+     "text": "sunny"
+    },
+    {
+     "id": "c",
+     "text": "snowy"
+    },
+    {
+     "id": "d",
+     "text": "windy"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "The clouds are dropping rain, so it is rainy.",
+   "hint": "What is falling from the clouds?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d1-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What should you wear on a cold, snowy day?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a warm coat and gloves"
+    },
+    {
+     "id": "b",
+     "text": "a swimsuit"
+    },
+    {
+     "id": "c",
+     "text": "sandals and shorts"
+    },
+    {
+     "id": "d",
+     "text": "a sun hat only"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Warm clothes like coats, hats and gloves keep your body warm in the snow.",
+   "hint": "How do you stay warm?",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d1-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What tool shows how hot or cold it is?",
+   "media": {
+    "kind": "scene",
+    "scene": "thermometer",
+    "alt": "A thermometer"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "a thermometer"
+    },
+    {
+     "id": "b",
+     "text": "a ruler"
+    },
+    {
+     "id": "c",
+     "text": "a spoon"
+    },
+    {
+     "id": "d",
+     "text": "a clock"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A thermometer measures temperature: how hot or cold something is.",
+   "hint": "Look at the picture.",
+   "estimatedSeconds": 60,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d2-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Why do weather forecasters tell us about big storms?",
+   "options": [
+    {
+     "id": "a",
+     "text": "So people can get ready and stay safe"
+    },
+    {
+     "id": "b",
+     "text": "So people can play outside"
+    },
+    {
+     "id": "c",
+     "text": "To make the storm stronger"
+    },
+    {
+     "id": "d",
+     "text": "To stop the storm"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Forecasts help people prepare for storms, like staying indoors and keeping safe.",
+   "hint": "How does knowing early help you?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d2-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What tool collects rain so we can measure how much fell?",
+   "media": {
+    "kind": "scene",
+    "scene": "rain-gauge",
+    "alt": "A rain gauge"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "a rain gauge"
+    },
+    {
+     "id": "b",
+     "text": "a magnet"
+    },
+    {
+     "id": "c",
+     "text": "a thermometer"
+    },
+    {
+     "id": "d",
+     "text": "a mirror"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A rain gauge catches rain so we can measure how much fell.",
+   "hint": "Look at the picture.",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d2-03",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: Sunlight warms the ground, water and air.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "The sun warms Earth's surface. That's why a sidewalk feels hot on a sunny day.",
+   "hint": "Have you touched a slide in the sun?",
+   "estimatedSeconds": 75,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d3-01",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Sam leaves an ice cube in the sun and another in the shade. Which melts first?",
+   "options": [
+    {
+     "id": "a",
+     "text": "the one in the sun"
+    },
+    {
+     "id": "b",
+     "text": "the one in the shade"
+    },
+    {
+     "id": "c",
+     "text": "Both at exactly the same time"
+    },
+    {
+     "id": "d",
+     "text": "Neither will melt"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Sunlight warms things, so the ice in the sun gets warmer and melts first.",
+   "hint": "Which spot is warmer?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g1-weather-d3-02",
+   "subject": "science",
+   "grade": 1,
+   "topic": "Earth & space science",
+   "objective": "Observe weather, use weather tools, and explain how sunlight warms Earth.",
+   "skill": "g1s.weather",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Kids want to keep the sandbox cool on hot days. What is the best idea?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Put up a shade cover over it"
+    },
+    {
+     "id": "b",
+     "text": "Paint the sand black"
+    },
+    {
+     "id": "c",
+     "text": "Move it closer to a sunny wall"
+    },
+    {
+     "id": "d",
+     "text": "Cover it with a dark plastic sheet"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A shade cover blocks sunlight, so the sand stays cooler. Dark colors soak up more heat.",
+   "hint": "What blocks the sun?",
+   "estimatedSeconds": 90,
+   "standards": [
+    "NGSS.K-ESS2-1",
+    "NGSS.K-ESS3-2",
+    "NGSS.K-PS3-1",
+    "NGSS.K-PS3-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}

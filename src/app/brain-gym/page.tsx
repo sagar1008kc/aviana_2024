@@ -233,9 +233,13 @@ function GymInner() {
   useEffect(() => { setDone(null); started.current = Date.now(); }, [play, runKey]);
 
   const finish: Finish = async (score, total) => {
-    setDone({ score, total });
-    if (!activity) return;
-    await addBrainGymResult({ id: `gym_${randomId(10)}`, activity: activity.id, date: localDateKey(), score, total, durationMs: Date.now() - started.current, createdAt: Date.now() });
+    if (!activity) { setDone({ score, total }); return; }
+    // Save first, then show the score, so leaving straight after the last answer never loses the workout.
+    try {
+      await addBrainGymResult({ id: `gym_${randomId(10)}`, activity: activity.id, date: localDateKey(), score, total, durationMs: Date.now() - started.current, createdAt: Date.now() });
+    } finally {
+      setDone({ score, total });
+    }
     track("brain_gym", { activity: activity.id, score, total, seconds: Math.round((Date.now() - started.current) / 1000) });
     reload();
   };
