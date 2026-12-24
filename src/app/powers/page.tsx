@@ -1,5 +1,6 @@
 "use client";
 
+import { CertificateShowcase } from "@/components/CertificateShowcase";
 import { useState } from "react";
 import Link from "next/link";
 import { MOOD_SUGGESTIONS, POWERS, REALMS, getPower, powersIn } from "@/content/powers";
@@ -132,6 +133,8 @@ export default function Academy() {
           </ul>
         </section>
       ))}
+
+      <CertificateShowcase kinds={["powers"]} />
 
       <section className="card-flat p-5 text-ink-soft" aria-labelledby="gu-h">
         <h2 id="gu-h" className="mb-2 text-xl font-bold text-ink">For grown-ups</h2>

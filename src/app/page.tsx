@@ -1,5 +1,6 @@
 "use client";
 
+import { CertificateShowcase } from "@/components/CertificateShowcase";
 import Link from "next/link";
 import { getSubject } from "@/content/catalog";
 import { listAttempts, listBrainGymResults, listCertificates, listDiaryEntries, listPowerProgress, getProfile, getMeta, setMeta } from "@/lib/db";
@@ -146,6 +147,8 @@ export default function Home() {
           ))}
         </ul>
       </a>
+
+      <CertificateShowcase />
 
       {/* Games and books from Avianaa */}
       <section aria-label="Games and books" className="grid gap-3 sm:gap-4 lg:grid-cols-2">
