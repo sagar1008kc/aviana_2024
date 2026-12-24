@@ -1,0 +1,1705 @@
+{
+ "subject": "science",
+ "grade": 2,
+ "version": "1.0.0",
+ "generatedAt": "2026-12-15",
+ "review": {
+  "method": "hand-authored, structurally validated",
+  "notes": "Recommend science-educator review before wide release."
+ },
+ "questions": [
+  {
+   "id": "science-g2-matter-d1-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which one is a liquid?",
+   "options": [
+    {
+     "id": "a",
+     "text": "milk"
+    },
+    {
+     "id": "b",
+     "text": "a brick"
+    },
+    {
+     "id": "c",
+     "text": "a pencil"
+    },
+    {
+     "id": "d",
+     "text": "a coin"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A liquid flows and takes the shape of its container, like milk in a glass.",
+   "hint": "Which one can you pour?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-matter-d1-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which one is a solid?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a wooden block"
+    },
+    {
+     "id": "b",
+     "text": "orange juice"
+    },
+    {
+     "id": "c",
+     "text": "water"
+    },
+    {
+     "id": "d",
+     "text": "steam"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A solid keeps its own shape. A wooden block stays a block wherever you put it.",
+   "hint": "Which one keeps its shape?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-matter-d1-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which word describes how a pillow feels?",
+   "options": [
+    {
+     "id": "a",
+     "text": "soft"
+    },
+    {
+     "id": "b",
+     "text": "sharp"
+    },
+    {
+     "id": "c",
+     "text": "heavy as a car"
+    },
+    {
+     "id": "d",
+     "text": "see-through"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "We describe materials by their properties, like soft, hard, rough, smooth, heavy or bendy.",
+   "hint": "How does it feel when you squeeze it?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-matter-d2-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "You put water in the freezer overnight. What happens?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🧊",
+    "count": 3,
+    "alt": "Ice cubes"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "It turns into ice"
+    },
+    {
+     "id": "b",
+     "text": "It turns into juice"
+    },
+    {
+     "id": "c",
+     "text": "It disappears"
+    },
+    {
+     "id": "d",
+     "text": "It turns into sand"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Cooling water enough makes it freeze into solid ice.",
+   "hint": "What do you find in the freezer tray?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-matter-d2-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which material is best for a raincoat?",
+   "options": [
+    {
+     "id": "a",
+     "text": "plastic, because water can't get through"
+    },
+    {
+     "id": "b",
+     "text": "paper, because it is light"
+    },
+    {
+     "id": "c",
+     "text": "cotton wool, because it is soft"
+    },
+    {
+     "id": "d",
+     "text": "glass, because it is clear"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A raincoat needs a waterproof material. Plastic keeps water out; paper and cotton soak it up.",
+   "hint": "Which one keeps you dry?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-matter-d2-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "scenario",
+   "prompt": "True or false: A chocolate bar left in a hot car can melt.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Heating can change a solid into a liquid. Chocolate melts when it gets warm.",
+   "hint": "What happens to chocolate in your warm hand?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-matter-d3-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which change CAN be undone?",
+   "options": [
+    {
+     "id": "a",
+     "text": "freezing water into ice"
+    },
+    {
+     "id": "b",
+     "text": "baking cake batter into a cake"
+    },
+    {
+     "id": "c",
+     "text": "burning paper into ash"
+    },
+    {
+     "id": "d",
+     "text": "cooking an egg"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Ice can melt back into water. A baked cake, ash or cooked egg can't go back to how they were.",
+   "hint": "Which one can go back to how it started?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-matter-d3-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Physical science",
+   "objective": "Describe and sort materials by their properties, and explain changes from heating and cooling.",
+   "skill": "g2s.matter",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "A tower is built from 10 small blocks. The blocks are taken apart and built into a car. What is true?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The same pieces can make a different object"
+    },
+    {
+     "id": "b",
+     "text": "The car has more blocks than the tower"
+    },
+    {
+     "id": "c",
+     "text": "The blocks changed into new material"
+    },
+    {
+     "id": "d",
+     "text": "The tower had different blocks"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Things made of small pieces can be taken apart and built into something new, using the same pieces.",
+   "hint": "Did any blocks get added or taken away?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-PS1-1",
+    "NGSS.2-PS1-2",
+    "NGSS.2-PS1-3",
+    "NGSS.2-PS1-4"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d1-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What do seeds need to start growing (sprout)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "water and warmth"
+    },
+    {
+     "id": "b",
+     "text": "darkness and ice"
+    },
+    {
+     "id": "c",
+     "text": "salt and sand"
+    },
+    {
+     "id": "d",
+     "text": "only wind"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Most seeds need water and warmth to sprout. Then the plant needs sunlight to grow.",
+   "hint": "What do you give seeds after you plant them?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d1-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "What do bees carry from flower to flower?",
+   "media": {
+    "kind": "objects",
+    "emoji": "🐝",
+    "count": 1,
+    "alt": "A bee"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "pollen"
+    },
+    {
+     "id": "b",
+     "text": "rocks"
+    },
+    {
+     "id": "c",
+     "text": "water"
+    },
+    {
+     "id": "d",
+     "text": "leaves"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Bees carry pollen between flowers. This helps plants make seeds and fruit.",
+   "hint": "It's a yellow powder inside flowers.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d1-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: Plants need light to grow well.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Plants use light to make their food. Without light, they grow weak and pale.",
+   "hint": "Why do plants grow toward windows?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d2-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Two bean plants get the same water. One is kept in a dark cupboard, one by a sunny window. After two weeks, which is healthier?",
+   "options": [
+    {
+     "id": "a",
+     "text": "the one by the window"
+    },
+    {
+     "id": "b",
+     "text": "the one in the cupboard"
+    },
+    {
+     "id": "c",
+     "text": "They will look exactly the same"
+    },
+    {
+     "id": "d",
+     "text": "Neither will grow at all"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Only the amount of light was different, and the plant with light grew better. That shows plants need light.",
+   "hint": "What was different between the two plants?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d2-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "How does a dandelion spread its seeds?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The wind blows its fluffy seeds"
+    },
+    {
+     "id": "b",
+     "text": "It rolls them down hills"
+    },
+    {
+     "id": "c",
+     "text": "It throws them with its leaves"
+    },
+    {
+     "id": "d",
+     "text": "It buries them with its roots"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Dandelion seeds have fluffy parachutes so the wind can carry them far away.",
+   "hint": "What happens when you blow on a dandelion?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d2-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "How do some animals help spread seeds?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Seeds stick to their fur or they eat fruit and drop the seeds"
+    },
+    {
+     "id": "b",
+     "text": "They plant seeds with shovels"
+    },
+    {
+     "id": "c",
+     "text": "They water the seeds every day"
+    },
+    {
+     "id": "d",
+     "text": "They keep seeds in nests forever"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Burrs stick to fur, and animals that eat fruit drop the seeds in new places.",
+   "hint": "Have you ever found sticky seeds on your socks?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d3-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Ava wants to test if plants need water. Which is a fair test?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Two same plants, same light; water only one"
+    },
+    {
+     "id": "b",
+     "text": "Water both plants, put one in the dark"
+    },
+    {
+     "id": "c",
+     "text": "Use a big plant and a tiny plant"
+    },
+    {
+     "id": "d",
+     "text": "Change the light, water and soil all at once"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "In a fair test you change only one thing (water) and keep everything else the same.",
+   "hint": "Change only the thing you're testing.",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-plants-d3-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Explain what plants need to grow and how animals help spread pollen and seeds.",
+   "skill": "g2s.plants",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Why do many flowers have bright colors and sweet smells?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To attract animals that move pollen"
+    },
+    {
+     "id": "b",
+     "text": "To scare animals away"
+    },
+    {
+     "id": "c",
+     "text": "To keep the plant warm"
+    },
+    {
+     "id": "d",
+     "text": "To soak up rain"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Bright petals and smells attract bees, butterflies and birds, which carry pollen so plants can make seeds.",
+   "hint": "Who visits flowers?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-LS2-1",
+    "NGSS.2-LS2-2"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d1-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which animal lives in the ocean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a whale 🐋"
+    },
+    {
+     "id": "b",
+     "text": "a camel 🐫"
+    },
+    {
+     "id": "c",
+     "text": "a squirrel 🐿️"
+    },
+    {
+     "id": "d",
+     "text": "a horse 🐴"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Whales live in the ocean. Camels live in deserts, squirrels in forests and parks.",
+   "hint": "Which one swims in salt water?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d1-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which plant grows well in a dry desert?",
+   "media": {
+    "kind": "scene",
+    "scene": "desert",
+    "alt": "A desert with sand and a cactus"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "a cactus"
+    },
+    {
+     "id": "b",
+     "text": "a water lily"
+    },
+    {
+     "id": "c",
+     "text": "seaweed"
+    },
+    {
+     "id": "d",
+     "text": "moss"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A cactus stores water in its thick stem, so it can live where it rarely rains.",
+   "hint": "Look at the picture.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d1-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is a habitat?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The place where a plant or animal lives"
+    },
+    {
+     "id": "b",
+     "text": "A kind of food"
+    },
+    {
+     "id": "c",
+     "text": "A type of weather"
+    },
+    {
+     "id": "d",
+     "text": "An animal's baby"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A habitat gives living things what they need: food, water, shelter and space.",
+   "hint": "Think of it as a home.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d2-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which animal is best suited to the snowy Arctic?",
+   "media": {
+    "kind": "scene",
+    "scene": "arctic",
+    "alt": "A snowy arctic landscape"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "a polar bear"
+    },
+    {
+     "id": "b",
+     "text": "a parrot"
+    },
+    {
+     "id": "c",
+     "text": "a lizard"
+    },
+    {
+     "id": "d",
+     "text": "a monkey"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Polar bears have thick fur and fat to stay warm in the freezing Arctic.",
+   "hint": "Which one has thick fur?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d2-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "image",
+   "prompt": "Which animals might you find living in a pond?",
+   "media": {
+    "kind": "scene",
+    "scene": "pond",
+    "alt": "A pond"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "frogs and ducks"
+    },
+    {
+     "id": "b",
+     "text": "lions and zebras"
+    },
+    {
+     "id": "c",
+     "text": "camels and scorpions"
+    },
+    {
+     "id": "d",
+     "text": "penguins and seals"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Ponds are home to frogs, ducks, fish, insects and water plants.",
+   "hint": "Which animals like fresh water?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d2-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: A rainforest has many more kinds of plants and animals than a sandy desert.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Rainforests are warm and wet, so they have a huge variety (diversity) of living things.",
+   "hint": "Which habitat has more water and plants?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d3-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "A fish from a warm coral reef is moved into a cold mountain lake. What will most likely happen?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It may not survive, because it is suited to warm water"
+    },
+    {
+     "id": "b",
+     "text": "It will grow fur"
+    },
+    {
+     "id": "c",
+     "text": "It will be happier in cold water"
+    },
+    {
+     "id": "d",
+     "text": "It will turn into a lake fish"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Living things are suited to their own habitats. A warm-water fish may not survive in cold water.",
+   "hint": "Is the fish suited to cold water?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-habitats-d3-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Life science",
+   "objective": "Compare the variety of living things in different habitats.",
+   "skill": "g2s.habitats",
+   "difficulty": 3,
+   "type": "multiple-select",
+   "style": "standard",
+   "prompt": "Which things does a forest give a squirrel? Choose all that are correct.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nuts and seeds to eat"
+    },
+    {
+     "id": "b",
+     "text": "Trees for shelter"
+    },
+    {
+     "id": "c",
+     "text": "Ocean waves to swim in"
+    },
+    {
+     "id": "d",
+     "text": "Water from streams and rain"
+    }
+   ],
+   "answer": {
+    "kind": "options",
+    "optionIds": [
+     "a",
+     "b",
+     "d"
+    ]
+   },
+   "explanation": "A forest gives a squirrel food (nuts), shelter (trees) and water. There are no ocean waves in a forest.",
+   "hint": "Think: food, water, shelter.",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-LS4-1"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d1-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Where is most of Earth's water?",
+   "options": [
+    {
+     "id": "a",
+     "text": "in the oceans"
+    },
+    {
+     "id": "b",
+     "text": "in rivers"
+    },
+    {
+     "id": "c",
+     "text": "in puddles"
+    },
+    {
+     "id": "d",
+     "text": "in clouds"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Most of Earth's water is salty ocean water. Rivers, lakes and ice hold much less.",
+   "hint": "Look at a globe: what color covers most of it?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d1-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is a very tall landform with a peak at the top?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a mountain"
+    },
+    {
+     "id": "b",
+     "text": "a valley"
+    },
+    {
+     "id": "c",
+     "text": "a plain"
+    },
+    {
+     "id": "d",
+     "text": "a lake"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A mountain is very high land with a peak. A valley is low land between hills.",
+   "hint": "People climb it to reach the top.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d1-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which water is frozen solid?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a glacier"
+    },
+    {
+     "id": "b",
+     "text": "a river"
+    },
+    {
+     "id": "c",
+     "text": "a waterfall"
+    },
+    {
+     "id": "d",
+     "text": "the sea"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A glacier is a huge, slow-moving body of ice.",
+   "hint": "It's ice!",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d2-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Wind and water slowly wear away rock and carry soil away. What is this called?",
+   "options": [
+    {
+     "id": "a",
+     "text": "erosion"
+    },
+    {
+     "id": "b",
+     "text": "melting"
+    },
+    {
+     "id": "c",
+     "text": "growing"
+    },
+    {
+     "id": "d",
+     "text": "freezing"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Erosion is when wind, water or ice move bits of rock and soil from one place to another.",
+   "hint": "It starts with \"e\".",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d2-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Which change to land happens FAST?",
+   "options": [
+    {
+     "id": "a",
+     "text": "a landslide"
+    },
+    {
+     "id": "b",
+     "text": "a canyon being carved by a river"
+    },
+    {
+     "id": "c",
+     "text": "a mountain wearing down"
+    },
+    {
+     "id": "d",
+     "text": "a beach slowly shrinking"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A landslide happens in minutes. Carving canyons and wearing down mountains take thousands of years.",
+   "hint": "Which one could happen in one day?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d2-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 2,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: Plant roots can help stop soil from washing away.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Roots hold soil together, so planting grass and trees helps prevent erosion.",
+   "hint": "Roots grip the soil.",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d3-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "A town's riverbank keeps washing away in storms. Which idea would help most?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Plant bushes and put rocks along the bank"
+    },
+    {
+     "id": "b",
+     "text": "Remove all plants near the river"
+    },
+    {
+     "id": "c",
+     "text": "Paint the riverbank"
+    },
+    {
+     "id": "d",
+     "text": "Build a slide into the river"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Plants and rocks protect the bank from fast water, slowing erosion.",
+   "hint": "What holds soil in place and blocks water?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-earth-d3-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Earth & space science",
+   "objective": "Describe landforms and water on Earth, and fast and slow changes like erosion.",
+   "skill": "g2s.earth",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A map uses blue for water and green for land. What is a map useful for?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Showing where land and water are"
+    },
+    {
+     "id": "b",
+     "text": "Telling the time"
+    },
+    {
+     "id": "c",
+     "text": "Measuring temperature"
+    },
+    {
+     "id": "d",
+     "text": "Weighing rocks"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Maps show the shapes and places of land and water so we can find our way.",
+   "hint": "What do you use a map for on a trip?",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.2-ESS1-1",
+    "NGSS.2-ESS2-1",
+    "NGSS.2-ESS2-2",
+    "NGSS.2-ESS2-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d1-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What is the FIRST step when solving a problem like an engineer?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ask: what is the problem?"
+    },
+    {
+     "id": "b",
+     "text": "Build the first idea"
+    },
+    {
+     "id": "c",
+     "text": "Give up"
+    },
+    {
+     "id": "d",
+     "text": "Pick your favourite color"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Engineers start by understanding the problem. Then they imagine, plan, build and test.",
+   "hint": "You need to know what to solve before you solve it.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d1-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 1,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "What do engineers do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Design things that solve problems"
+    },
+    {
+     "id": "b",
+     "text": "Only paint pictures"
+    },
+    {
+     "id": "c",
+     "text": "Only grow food"
+    },
+    {
+     "id": "d",
+     "text": "Only teach music"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Engineers design and build things that solve problems, like bridges, phones and wheelchairs.",
+   "hint": "They solve problems by building things.",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d1-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 1,
+   "type": "true-false",
+   "style": "standard",
+   "prompt": "True or false: If your first design doesn't work, you can change it and try again.",
+   "answer": {
+    "kind": "boolean",
+    "value": true
+   },
+   "explanation": "Engineers test, learn from what went wrong, and improve their designs.",
+   "hint": "Do mistakes help us learn?",
+   "estimatedSeconds": 65,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d2-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Noah's paper boat sinks. What should he do next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Find out why it sank and improve the design"
+    },
+    {
+     "id": "b",
+     "text": "Never build a boat again"
+    },
+    {
+     "id": "c",
+     "text": "Use the exact same design"
+    },
+    {
+     "id": "d",
+     "text": "Blame the water"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Testing shows what to fix. Maybe the boat needs to be waterproof or a better shape.",
+   "hint": "What would an engineer do after a test?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d2-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "Why do engineers draw a plan before building?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To think through the idea and share it with others"
+    },
+    {
+     "id": "b",
+     "text": "Because drawing is faster than building"
+    },
+    {
+     "id": "c",
+     "text": "So they never have to test"
+    },
+    {
+     "id": "d",
+     "text": "To make the build heavier"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A sketch helps you plan and explain your idea so others can help.",
+   "hint": "How does a drawing help a team?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d2-03",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 2,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "Two bridges made of straws both hold up a toy car. Bridge A holds 10 coins; Bridge B holds 4 coins. Which design is stronger?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bridge A"
+    },
+    {
+     "id": "b",
+     "text": "Bridge B"
+    },
+    {
+     "id": "c",
+     "text": "They are the same"
+    },
+    {
+     "id": "d",
+     "text": "Neither"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Comparing test results helps us choose the better design. Bridge A held more weight.",
+   "hint": "Which one held more coins?",
+   "estimatedSeconds": 80,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d3-01",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "scenario",
+   "prompt": "The class wants to keep an ice pop frozen for longer at lunch. Which plan is best to test?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wrap it in different materials and time how long each takes to melt"
+    },
+    {
+     "id": "b",
+     "text": "Leave it in the sun and watch"
+    },
+    {
+     "id": "c",
+     "text": "Eat it fast"
+    },
+    {
+     "id": "d",
+     "text": "Paint the ice pop"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "Testing several materials in the same way shows which one keeps the ice pop cold the longest.",
+   "hint": "Test different ideas and measure.",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  },
+  {
+   "id": "science-g2-engineering-d3-02",
+   "subject": "science",
+   "grade": 2,
+   "topic": "Engineering",
+   "objective": "Define a problem, plan and build a solution, and compare designs by testing.",
+   "skill": "g2s.engineering",
+   "difficulty": 3,
+   "type": "multiple-choice",
+   "style": "standard",
+   "prompt": "A tool for picking up litter must be light and reach the ground. Which design fits best?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A long, light pole with a grabber"
+    },
+    {
+     "id": "b",
+     "text": "A short, heavy metal box"
+    },
+    {
+     "id": "c",
+     "text": "A tiny spoon"
+    },
+    {
+     "id": "d",
+     "text": "A big wooden chair"
+    }
+   ],
+   "answer": {
+    "kind": "option",
+    "optionId": "a"
+   },
+   "explanation": "A good design matches what it must do: long to reach, light to carry, a grabber to pick up.",
+   "hint": "Check each design against what the tool needs.",
+   "estimatedSeconds": 95,
+   "standards": [
+    "NGSS.K-2-ETS1-1",
+    "NGSS.K-2-ETS1-2",
+    "NGSS.K-2-ETS1-3"
+   ],
+   "version": "1.0.0",
+   "status": "approved"
+  }
+ ]
+}

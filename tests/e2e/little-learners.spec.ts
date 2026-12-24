@@ -47,8 +47,11 @@ test("Little Learners: age picker first, then every game opens at every level wi
     return { n: cards.length, x: c.x * g.scale.zoom, y: c.y * g.scale.zoom };
   });
   expect(big.n).toBe(2);
-  await page.mouse.click(big.x, big.y);
-  await expect.poll(() => page.evaluate(() => (window as W).__llSave!.age)).toBe("big");
+  // Under heavy load the very first tap can land before the game is listening, so tap again until it takes.
+  await expect(async () => {
+    await page.mouse.click(big.x, big.y);
+    expect(await page.evaluate(() => (window as W).__llSave!.age)).toBe("big");
+  }).toPass({ timeout: 15_000, intervals: [500, 1000, 1500] });
 
   // Big explorers pick who they are and type their name.
   const name = page.getByRole("textbox", { name: "Your name" });

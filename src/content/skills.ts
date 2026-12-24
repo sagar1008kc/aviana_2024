@@ -71,12 +71,33 @@ export const SKILLS: Skill[] = [
   { id: "g3e.punctuation", subject: "ela", grade: 3, topic: "Language", name: "Dialogue, apostrophes & commas", objective: "Punctuate dialogue, possessives, contractions and titles correctly.", standards: ["CCSS.ELA-LITERACY.L.3.2"] },
   { id: "g3e.reading", subject: "ela", grade: 3, topic: "Reading", name: "Main idea, problem & lesson", objective: "Find the main idea, problem and solution, cause and effect, facts and opinions, and the lesson of a story.", standards: ["CCSS.ELA-LITERACY.RL.3.2", "CCSS.ELA-LITERACY.RL.3.3", "CCSS.ELA-LITERACY.RI.3.2", "CCSS.ELA-LITERACY.RI.3.3"] },
 
+  // ── Science · Grade 1 ───────────────────────────────────────────────
+  { id: "g1s.living", subject: "science", grade: 1, topic: "Life science", name: "Living things & their needs", objective: "Tell living from non-living things and describe what plants and animals need.", standards: ["NGSS.K-LS1-1", "NGSS.K-ESS3-1"] },
+  { id: "g1s.parts-parents", subject: "science", grade: 1, topic: "Life science", name: "Plant & animal parts", objective: "Describe how plant and animal parts help them survive, and how parents and young are alike.", standards: ["NGSS.1-LS1-1", "NGSS.1-LS1-2", "NGSS.1-LS3-1"] },
+  { id: "g1s.light-sound", subject: "science", grade: 1, topic: "Physical science", name: "Light & sound", objective: "Explain that light lets us see, objects block or let light through, and vibrations make sound.", standards: ["NGSS.1-PS4-1", "NGSS.1-PS4-2", "NGSS.1-PS4-3", "NGSS.1-PS4-4"] },
+  { id: "g1s.sky", subject: "science", grade: 1, topic: "Earth & space science", name: "Sun, moon & seasons", objective: "Describe patterns of the sun, moon and stars, day and night, and daylight in different seasons.", standards: ["NGSS.1-ESS1-1", "NGSS.1-ESS1-2"] },
+  { id: "g1s.weather", subject: "science", grade: 1, topic: "Earth & space science", name: "Weather & sunlight", objective: "Observe weather, use weather tools, and explain how sunlight warms Earth.", standards: ["NGSS.K-ESS2-1", "NGSS.K-ESS3-2", "NGSS.K-PS3-1", "NGSS.K-PS3-2"] },
+
+  // ── Science · Grade 2 ───────────────────────────────────────────────
+  { id: "g2s.matter", subject: "science", grade: 2, topic: "Physical science", name: "Solids, liquids & materials", objective: "Describe and sort materials by their properties, and explain changes from heating and cooling.", standards: ["NGSS.2-PS1-1", "NGSS.2-PS1-2", "NGSS.2-PS1-3", "NGSS.2-PS1-4"] },
+  { id: "g2s.plants", subject: "science", grade: 2, topic: "Life science", name: "Plants, seeds & pollinators", objective: "Explain what plants need to grow and how animals help spread pollen and seeds.", standards: ["NGSS.2-LS2-1", "NGSS.2-LS2-2"] },
+  { id: "g2s.habitats", subject: "science", grade: 2, topic: "Life science", name: "Habitats", objective: "Compare the variety of living things in different habitats.", standards: ["NGSS.2-LS4-1"] },
+  { id: "g2s.earth", subject: "science", grade: 2, topic: "Earth & space science", name: "Land, water & erosion", objective: "Describe landforms and water on Earth, and fast and slow changes like erosion.", standards: ["NGSS.2-ESS1-1", "NGSS.2-ESS2-1", "NGSS.2-ESS2-2", "NGSS.2-ESS2-3"] },
+  { id: "g2s.engineering", subject: "science", grade: 2, topic: "Engineering", name: "Design & test", objective: "Define a problem, plan and build a solution, and compare designs by testing.", standards: ["NGSS.K-2-ETS1-1", "NGSS.K-2-ETS1-2", "NGSS.K-2-ETS1-3"] },
+
   // ── Science · Grade 3 ───────────────────────────────────────────────
   { id: "g3s.life-cycles", subject: "science", grade: 3, topic: "Life science", name: "Life cycles & traits", objective: "Describe life cycles and how offspring inherit traits from parents.", standards: ["NGSS.3-LS1-1", "NGSS.3-LS3-1", "NGSS.3-LS3-2"] },
   { id: "g3s.environments", subject: "science", grade: 3, topic: "Life science", name: "Habitats & survival", objective: "Explain how living things survive, adapt and live in groups in their environments.", standards: ["NGSS.3-LS2-1", "NGSS.3-LS4-3", "NGSS.3-LS4-4"] },
   { id: "g3s.forces", subject: "science", grade: 3, topic: "Physical science", name: "Forces & magnets", objective: "Describe pushes, pulls, balanced forces and magnetic forces.", standards: ["NGSS.3-PS2-1", "NGSS.3-PS2-2", "NGSS.3-PS2-3"] },
   { id: "g3s.weather", subject: "science", grade: 3, topic: "Earth & space science", name: "Weather & climate", objective: "Use weather data and describe climates in different regions.", standards: ["NGSS.3-ESS2-1", "NGSS.3-ESS2-2", "NGSS.3-ESS3-1"] },
   { id: "g3s.investigation", subject: "science", grade: 3, topic: "Scientific reasoning", name: "Investigating like a scientist", objective: "Plan fair tests, make observations and use evidence.", standards: ["NGSS.3-5-ETS1-1", "NGSS.3-5-ETS1-3"] },
+
+  // ── Science · Grade 4 ───────────────────────────────────────────────
+  { id: "g4s.energy", subject: "science", grade: 4, topic: "Physical science", name: "Energy & circuits", objective: "Relate speed to energy, explain energy transfer in collisions, and build circuits.", standards: ["NGSS.4-PS3-1", "NGSS.4-PS3-2", "NGSS.4-PS3-3", "NGSS.4-PS3-4"] },
+  { id: "g4s.waves-light", subject: "science", grade: 4, topic: "Physical science", name: "Waves, light & information", objective: "Describe wave patterns, how light reflects so we can see, and how patterns carry information.", standards: ["NGSS.4-PS4-1", "NGSS.4-PS4-2", "NGSS.4-PS4-3"] },
+  { id: "g4s.organisms", subject: "science", grade: 4, topic: "Life science", name: "Body structures & senses", objective: "Explain how internal and external structures and the senses help living things survive.", standards: ["NGSS.4-LS1-1", "NGSS.4-LS1-2"] },
+  { id: "g4s.earth-changes", subject: "science", grade: 4, topic: "Earth & space science", name: "Earth's changing surface", objective: "Use rock layers and fossils as evidence, and explain weathering, erosion, earthquakes and volcanoes.", standards: ["NGSS.4-ESS1-1", "NGSS.4-ESS2-1", "NGSS.4-ESS2-2", "NGSS.4-ESS3-2"] },
+  { id: "g4s.resources", subject: "science", grade: 4, topic: "Earth & space science", name: "Energy resources & hazards", objective: "Compare renewable and non-renewable energy and ways to reduce the impact of natural hazards.", standards: ["NGSS.4-ESS3-1", "NGSS.4-ESS3-2"] },
 ];
 
 export function getSkill(id: string): Skill | undefined {
@@ -182,6 +203,26 @@ export const BLUEPRINTS: AssessmentBlueprint[] = [
     ],
   },
   {
+    id: "science-1@1.0.0", subject: "science", grade: 1, version: "1.0.0", standardsFramework: "NGSS (2013)",
+    topics: [
+      { skill: "g1s.living", count: 7 },
+      { skill: "g1s.parts-parents", count: 7 },
+      { skill: "g1s.light-sound", count: 7 },
+      { skill: "g1s.sky", count: 7 },
+      { skill: "g1s.weather", count: 7 },
+    ],
+  },
+  {
+    id: "science-2@1.0.0", subject: "science", grade: 2, version: "1.0.0", standardsFramework: "NGSS (2013)",
+    topics: [
+      { skill: "g2s.matter", count: 7 },
+      { skill: "g2s.plants", count: 7 },
+      { skill: "g2s.habitats", count: 7 },
+      { skill: "g2s.earth", count: 7 },
+      { skill: "g2s.engineering", count: 7 },
+    ],
+  },
+  {
     id: "science-3@1.0.0", subject: "science", grade: 3, version: "1.0.0", standardsFramework: "NGSS (2013)",
     topics: [
       { skill: "g3s.life-cycles", count: 7 },
@@ -189,6 +230,16 @@ export const BLUEPRINTS: AssessmentBlueprint[] = [
       { skill: "g3s.forces", count: 7 },
       { skill: "g3s.weather", count: 7 },
       { skill: "g3s.investigation", count: 7 },
+    ],
+  },
+  {
+    id: "science-4@1.0.0", subject: "science", grade: 4, version: "1.0.0", standardsFramework: "NGSS (2013)",
+    topics: [
+      { skill: "g4s.energy", count: 10 },
+      { skill: "g4s.waves-light", count: 10 },
+      { skill: "g4s.organisms", count: 10 },
+      { skill: "g4s.earth-changes", count: 10 },
+      { skill: "g4s.resources", count: 10 },
     ],
   },
 ];
