@@ -1,5 +1,6 @@
 "use client";
 
+import { CertificateShowcase } from "@/components/CertificateShowcase";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -97,6 +98,8 @@ export function QuestHome() {
           );
         })()}
       </section>
+
+      <CertificateShowcase kinds={["quest"]} />
 
       {picked && <LevelPicker subject={picked} attempts={attempts} open onClose={closePicker} />}
     </div>

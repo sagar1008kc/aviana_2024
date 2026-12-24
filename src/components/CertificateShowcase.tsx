@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { Certificate, type CertificateProps } from "@/components/Certificate";
+import { Icon } from "@/components/Icon";
+import { certificateSummary } from "@/content/certificates";
+
+/** Sample certificates made out to "Your Name", to show children what they can earn. */
+const CTAS = { quest: { label: "Take a level test", href: "/quest/" }, powers: { label: "Start earning badges", href: "/powers/" } };
+
+const DEMOS: Record<"quest" | "powers", CertificateProps> = {
+  quest: {
+    color: "grape",
+    heading: "Certificate of Achievement",
+    awardedLine: "This certificate is proudly awarded to",
+    name: "Your Name",
+    forLine: "for successfully completing",
+    title: "Mathematics · Level 1",
+    summary: certificateSummary("math", 1),
+    left: { label: "Assessment score", value: "Your score" },
+    right: { label: "Completion date", value: "Today!" },
+    seal: { ring: "AVIANAA", center: "LEVEL 1", sub: "MATH" },
+    footer: "Avianaa • a learning celebration, not an official record.",
+  },
+  powers: {
+    color: "berry",
+    heading: "Superpower Champion",
+    awardedLine: "This certificate is proudly given to",
+    name: "Your Name",
+    forLine: "for earning every badge in",
+    title: "Superpower Academy",
+    summary: "Learned to name feelings, stay calm, be kind, make friends and stand up for others. Practised staying safe, never giving up, making smart choices, saving and spending wisely, and leading with a big heart!",
+    left: { label: "Badges", value: "18 earned" },
+    right: { label: "Rank · Date", value: "Legend · Today!" },
+    seal: { ring: "SUPERPOWER", center: "CHAMPION" },
+    footer: "Avianaa Superpower Academy • a learning celebration, not an official record.",
+  },
+};
+
+/** A certificate in a gold picture frame with a "SAMPLE" ribbon. */
+export function FramedDemo({ kind, tilt = 0 }: { kind: "quest" | "powers"; tilt?: number }) {
+  const cert = DEMOS[kind];
+  return (
+    <figure className="relative" style={{ transform: `rotate(${tilt}deg)` }}>
+      <div className="rounded-[1.4rem] border-[3px] border-ink p-2 shadow-pop sm:p-3" style={{ background: "linear-gradient(135deg, #FFE38A, #FFC43D 30%, #D99A0B 55%, #FFE38A 80%, #FFC43D)" }}>
+        <div className="rounded-xl border-2 border-[#8A5C00] bg-white p-1">
+          <div aria-hidden="true" className="pointer-events-none select-none"><Certificate {...cert} /></div>
+        </div>
+      </div>
+      <span className="absolute -right-2 -top-3 rotate-6 rounded-full border-2 border-ink bg-coral-700 px-3 py-1 font-display text-sm font-bold text-white shadow-pop-sm">SAMPLE</span>
+      <figcaption className="sr-only">Sample {kind === "quest" ? "Level 1 Mathematics certificate" : "Superpower Champion certificate"} made out to &ldquo;Your Name&rdquo;.</figcaption>
+    </figure>
+  );
+}
+
+export function CertificateShowcase({ kinds = ["quest", "powers"], className = "" }: { kinds?: ("quest" | "powers")[]; className?: string }) {
+  const both = kinds.length > 1;
+  return (
+    <section aria-labelledby="certify-h" className={`card relative overflow-hidden bg-gradient-to-br from-sun-100 via-white to-grape-50 p-5 sm:p-8 ${className}`}>
+      <span aria-hidden="true" className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-sun-200/70" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-12 h-48 w-48 rounded-full bg-grape-100/70" />
+      <div className={`relative grid items-center gap-6 ${both ? "" : "lg:grid-cols-[1fr_1.4fr]"}`}>
+        <div className={both ? "text-center" : ""}>
+          <p className="font-display text-sm font-bold tracking-wide text-grape-700">🏅 YOUR NAME COULD BE HERE</p>
+          <h2 id="certify-h" className="mt-1 text-balance text-3xl font-bold sm:text-4xl">Certify today with Avianaa!</h2>
+          <p className={`mt-2 text-lg font-semibold text-ink-soft ${both ? "mx-auto max-w-2xl" : ""}`}>
+            {kinds.includes("quest") && "Pass a level test to earn a certificate with your name, your score and what you learned. "}
+            {kinds.includes("powers") && "Earn all 18 Superpower badges to become a Champion. "}
+            Print it, hang it up and show everyone!
+          </p>
+          <div className={`mt-4 flex flex-wrap gap-2 ${both ? "justify-center" : ""}`}>
+            {kinds.map((k, i) => (
+              <Link key={k} href={CTAS[k].href} className={`btn btn-sm ${i === 0 ? "btn-primary" : "btn-sun"}`}>{CTAS[k].label} <Icon name="arrowRight" size={18} /></Link>
+            ))}
+          </div>
+        </div>
+        <div className={`grid gap-8 px-1 ${both ? "md:grid-cols-2" : ""}`}>
+          {kinds.map((k, i) => <FramedDemo key={k} kind={k} tilt={both ? (i ? 1.2 : -1.2) : -1} />)}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -64,9 +64,10 @@ test("passing a level awards a printable certificate", async ({ page }) => {
   await page.getByRole("link", { name: "View certificate" }).click();
   await expect(page.getByText("Certificate of Achievement")).toBeVisible();
   await expect(page.getByText("Aviana", { exact: true })).toBeVisible();
-  await expect(page.getByText(/Level 1 Mathematics/i)).toBeVisible();
+  await expect(page.getByText(/Mathematics · Level 1/i)).toBeVisible();
+  await expect(page.getByText(/Counted, read and compared numbers/)).toBeVisible();
   await expect(page.getByText(/AVY-MTH-L01-[A-Z2-9]{6}/)).toBeVisible();
-  await expect(page.getByText(/Not an official school transcript/)).toBeVisible();
+  await expect(page.getByText(/a learning celebration, not an official record/)).toBeVisible();
 
   await page.goto("/progress/");
   await expect(page.getByRole("link", { name: /Level 1 · Math/ })).toBeVisible();
