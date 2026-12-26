@@ -10,7 +10,7 @@ and linked from the site header.
   `src/assets/girl-avatar.webp`. The name is shown on the home screen and the Meadow, and the voice cheers them on
   by name ("Level up, Aviana!").
 - Seven games: Magic Meadow, Bubble Letters, Apple Orchard, Memory Match, Spell It, Shape Patterns and Tick Tock Time,
-  plus **Brave Heart Theater** for Big explorers only.
+  plus **Brave Heart Theater** and **Clue Club** for Big explorers only.
 - **Brave Heart Theater** (Big, 6–10): ten short animated stories about feelings and good choices, starring the
   player's own explorer and the meadow animals on a little curtain stage, with spoken narration and captions
   (pause, replay, skip). Each story stops for a choice ("What should Aviana do?"): a poor choice is gently explained,
@@ -23,6 +23,23 @@ and linked from the site header.
     (waiting for green), and quick "which is the respectful / honest / growth-mindset choice?" questions.
   - The stories are plain data in `src/stories.ts`; `{N}` and `{he}`/`{his}`/`{him}`/`{self}` are filled with the player's
     name and explorer.
+- **Clue Club** (Big, 6–10; written for ages 8–10): "Explore ten mysteries. Zoom in, compare clues, and see what you can
+  figure out." Ten illustrated cases from easy to hard (kite photo, footprint, school play, lunch bags, book gap, puppet
+  shadow, greenhouse pipes, museum delivery, robot program, festival lantern).
+  - It is an HTML screen over the canvas (real buttons, keyboard and screen readers), opened from its card in the catalog.
+    Links: `/little-learners/#clue-club/case-1` … `case-10` and `#clue-club/casebook`. Direct links, refresh and browser
+    Back work; Back or "← Little Learners" returns to the games. While it is open the Phaser loop sleeps and its keyboard
+    is off.
+  - Loop: inspect freely (close-ups with captions, clues pinned in a notebook, a free hint), choose a candidate (change
+    your mind freely), and only **Check my answer** spends an attempt. A miss explains the specific mismatch; after two
+    misses "Show me the clues" walks through the comparison. Success shows the decisive evidence and waits for Next.
+  - Coins: 3 first try, 2 after a miss, 1 after "Show me the clues"; paid once per case (30 for a clean run). After case
+    10 the casebook shows ten stamps, the total and replay buttons. Coins are separate from the meadow stars.
+  - Files: `src/clue/cases.ts` (case data, pipe map, robot program and the checks; captions, drawings and answers all come
+    from it), `src/clue/art.ts` (SVG drawings), `src/clue/progress.ts` (saved record `avianaa-clue-club-v1`: current case,
+    misses, guided, award; coins are worked out from the awards), `src/clue/app.ts` and `clue.css` (the screen).
+  - Tests: `tests/unit/clue-club.test.ts` (one solution per case, pipe connectivity, robot end tile, scoring) and
+    `tests/e2e/clue-club.spec.ts`.
 - In the **Magic Meadow**, Big explorers also get helping quests: a friend shows a feeling (sad, worried, lonely,
   frustrated, scared…) with a bubble over its head and an arrow at the screen edge pointing the way. Tap the friend and choose
   a kind thing to say; calm a grumpy friend with dragon breathing; or plant flowers to cheer a friend up.
