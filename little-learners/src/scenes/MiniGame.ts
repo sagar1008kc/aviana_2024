@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, playerName, progressOf, save, vibrate } from "../config";
+import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, playerName, progressOf, recordWin, save, vibrate } from "../config";
 import { readAloud, setMusic, sfx, speak, unlockAudio } from "../audio";
 import { track } from "../track";
 import { PATHS, levelName } from "../paths";
@@ -290,9 +290,10 @@ export abstract class MiniGame extends Phaser.Scene {
     const key = this.scene.key;
     const p = { ...progressOf(key) };
     p.round++;
-    let levelUp = false;
+    let levelUp = false, award = false;
     if (p.round >= ROUNDS_PER_LEVEL) {
       p.round = 0;
+      award = recordWin(key, p.level + 1);
       if (p.level < MAX_LEVEL) p.level++;
       levelUp = true;
     }
@@ -313,7 +314,8 @@ export abstract class MiniGame extends Phaser.Scene {
       return 0;
     }
     const next = levelName(key, save.age, p.level);
-    speak(`${say} Level up${name ? `, ${name}` : ""}! Welcome to level ${p.level + 1}${next ? `: ${next}` : ""}! Here are three bonus stars.`);
+    speak(`${say} Level up${name ? `, ${name}` : ""}! Welcome to level ${p.level + 1}${next ? `: ${next}` : ""}! Here are three bonus stars.${award ? " And you earned a Little Learners award! Ask a grown-up to print it from the Awards button." : ""}`);
+    if (award) track("ll_award", { game: key, age: save.age });
     this.levelBanner(p.level + 1);
     return 2600;
   }

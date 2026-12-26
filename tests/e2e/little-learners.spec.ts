@@ -167,3 +167,24 @@ test("Little Learners: age picker first, then every game opens at every level wi
   }
   expect(errors).toEqual([]);
 });
+
+test("little learners awards: a sample first, then a printable award once earned", async ({ page }) => {
+  await page.goto("/certificates/little-learners/");
+  await expect(page.getByRole("heading", { name: "Certify today with Avianaa!" })).toBeVisible();
+  await expect(page.getByText("Awards to earn")).toBeVisible();
+  await page.evaluate(() => localStorage.setItem("avianaa-little-learners-v1", JSON.stringify({
+    stars: 20, quests: 0, music: false, age: "big", played: {}, progress: {}, player: { kind: "girl", name: "Aviana" },
+    wins: { "Orchard:big": { count: 2, top: 2, at: Date.parse("2026-12-24T12:00:00Z") }, "Clock:big": { count: 1, top: 1 } },
+  })));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "You earned 1 award!" })).toBeVisible();
+  const cert = page.locator(".certificate");
+  await expect(cert.getByText("Little Learners Award")).toBeVisible();
+  await expect(cert.getByText("Aviana", { exact: true })).toBeVisible();
+  await expect(cert.getByText(/Apple Orchard/)).toBeVisible();
+  await expect(cert.getByText(/a learning celebration, not an official record/)).toBeVisible();
+  await expect(page.getByText("1 of 2 levels finished")).toBeVisible();
+  // The name can be changed for printing.
+  await page.getByLabel(/Name on the award/).fill("Aviyan");
+  await expect(cert.getByText("Aviyan", { exact: true })).toBeVisible();
+});

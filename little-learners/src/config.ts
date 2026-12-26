@@ -65,6 +65,11 @@ export interface Save {
   progress: Record<string, { level: number; round: number; best?: number }>;
   /** Big explorers (6–10) choose who they play as and type their name. Kept only on this device. */
   player?: { kind: "boy" | "girl"; name: string };
+  /**
+   * Levels finished by playing (not by jumping ahead on the path), per game and age: how many, and the
+   * highest level number finished (1-based). The main site's Little Learners awards page reads this.
+   */
+  wins?: Record<string, { count: number; top: number; at?: number }>;
 }
 function loadSave(): Save {
   const base: Save = { stars: 0, quests: 0, music: true, age: "little", played: {}, progress: {} };
@@ -75,6 +80,7 @@ function loadSave(): Save {
       if (!s.progress || typeof s.progress !== "object") s.progress = {};
       if (!s.played || typeof s.played !== "object") s.played = {};
       if (s.age !== "little" && s.age !== "big") s.age = "little";
+      if (!s.wins || typeof s.wins !== "object") s.wins = {};
       if (s.player && (!["boy", "girl"].includes(s.player.kind) || typeof s.player.name !== "string")) s.player = undefined;
       return s;
     }
@@ -100,6 +106,24 @@ export const MAX_LEVEL = 9;
 
 export function progressOf(game: string, age: Age = save.age) {
   return save.progress[`${game}:${age}`] ?? { level: 0, round: 0 };
+}
+
+/** Levels a child must finish by playing to earn a game's printable award. */
+export const AWARD_LEVELS = 2;
+
+/** Record a level finished by playing. Returns true when this earns the game's award for the first time. */
+export function recordWin(game: string, finishedLevel: number, age: Age = save.age) {
+  const k = `${game}:${age}`;
+  const wins = (save.wins ??= {});
+  const w = wins[k] ?? { count: 0, top: 0 };
+  const earned = w.count + 1 === AWARD_LEVELS;
+  wins[k] = { count: w.count + 1, top: Math.max(w.top, finishedLevel), at: earned ? Date.now() : w.at };
+  return earned;
+}
+
+/** How many game awards this child has earned (for the current age). */
+export function awardCount(age: Age = save.age) {
+  return Object.entries(save.wins ?? {}).filter(([k, w]) => k.endsWith(`:${age}`) && w.count >= AWARD_LEVELS).length;
 }
 
 /** Ages shown to children and grown-ups. */
