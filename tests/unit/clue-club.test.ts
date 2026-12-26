@@ -1,191 +1,191 @@
 import { describe, expect, it } from "vitest";
-import {
-  BOOK_SHELF, CASES, PIPE_MAP, PLAY_SCRIPT, ROBOT, candidateCaption, clueCaption, flowFrom, guidedKeeps, mismatches,
-  pipeCrossings, potSource, runProgram, solve, tileName,
-} from "../../little-learners/src/clue/cases";
-import { ClueProgress, STORE_KEY, parse, type Store } from "../../little-learners/src/clue/progress";
+import { LEVELS, TIERS, describe as describeSuspect, isCorrect, parseRoute, solve, suspectFeatures } from "../../little-learners/src/clue/levels";
+import { ClueProgress, STORE_KEY, parse, starsFor, type Store } from "../../little-learners/src/clue/progress";
+import { H, W, buildScene, placeTags, spot } from "../../little-learners/src/clue/scene";
 
 const memStore = (init: Record<string, string> = {}): Store & { data: Record<string, string> } => {
   const data = { ...init };
   return { data, getItem: (k) => data[k] ?? null, setItem: (k, v) => void (data[k] = v) };
 };
 
-describe("Clue Club cases", () => {
-  it("has ten cases in the authored order with stable ids", () => {
-    expect(CASES.map((c) => c.id)).toEqual(["kite", "shoe", "play", "bags", "books", "puppet", "pipes", "museum", "robot", "lantern"]);
-    expect(CASES.map((c) => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(new Set(CASES.map((c) => c.id)).size).toBe(10);
+/** Words the picture description must use for each kind of giveaway, so screen-reader players can solve it too. */
+const SAYS: Record<string, RegExp> = {
+  crumbs: /crumbs/, chocolate: /smudge/, wetHair: /wet hair/, puddle: /puddle/, paintBlue: /blue paint/, soilPaws: /soil/, leafHead: /leaf/,
+  shinGuards: /shin guards/, hamsterHood: /hamster/, gapTooth: /gap/, pollen: /yellow dust/, mittenGreenLeft: /one green mitten/,
+  "hold:bookUpside": /upside down/, cast: /cast/, flourHands: /flour on both hands/, tall: /tall/, glitterPink: /pink glitter/,
+  ribbonShoe: /striped green ribbon/, goldDust: /gold dust/, wetShoes: /wet, dripping shoes/,
+};
+
+describe("Clue Club levels", () => {
+  it("has fifteen levels, five per tier, in order with unique ids", () => {
+    expect(LEVELS).toHaveLength(15);
+    expect(LEVELS.map((l) => l.n)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+    expect(new Set(LEVELS.map((l) => l.id)).size).toBe(15);
+    for (const t of TIERS) expect(LEVELS.filter((l) => l.tier === t.id), t.id).toHaveLength(5);
+    expect(LEVELS.slice(0, 5).every((l) => l.tier === "rookie")).toBe(true);
+    expect(LEVELS.slice(10).every((l) => l.tier === "master")).toBe(true);
   });
 
-  for (const c of CASES) {
-    describe(`case ${c.n}: ${c.title}`, () => {
-      it("the evidence picks exactly one candidate, and it is the authored answer", () => {
-        expect(solve(c)).toEqual([c.answer]);
+  for (const L of LEVELS) {
+    describe(`level ${L.n}: ${L.title}`, () => {
+      it("the picture's clues point to exactly one suspect, the authored answer", () => {
+        expect(solve(L)).toEqual([L.answer]);
+        expect(isCorrect(L, L.answer)).toBe(true);
+        for (const s of L.suspects.filter((s) => s.id !== L.answer)) expect(isCorrect(L, s.id), s.id).toBe(false);
       });
 
-      it("every wrong candidate has specific feedback and shares a plausible detail", () => {
-        for (const cand of c.candidates.filter((x) => x.id !== c.answer)) {
-          expect(cand.feedback.length, cand.id).toBeGreaterThan(20);
-          expect(cand.shares, cand.id).toBeTruthy();
-          expect(mismatches(c, cand.id).length, cand.id).toBeGreaterThan(0);
+      it("has 4 or 5 named suspects, and every innocent one gets a specific reason", () => {
+        expect(L.suspects.length).toBeGreaterThanOrEqual(4);
+        expect(L.suspects.length).toBeLessThanOrEqual(5);
+        expect(new Set(L.suspects.map((s) => s.id)).size).toBe(L.suspects.length);
+        for (const s of L.suspects) {
+          expect(s.look || s.pet, s.id).toBeTruthy();
+          if (s.id !== L.answer) expect(L.wrong[s.id]?.length ?? 0, s.id).toBeGreaterThan(25);
+        }
+        expect(Object.keys(L.wrong).sort()).toEqual(L.suspects.filter((s) => s.id !== L.answer).map((s) => s.id).sort());
+      });
+
+      it("the question names its keyword, and the hint and explanation are written", () => {
+        expect(L.question).toContain(L.keyword);
+        expect(L.question.endsWith("?")).toBe(true);
+        expect(L.hint.length).toBeGreaterThan(20);
+        expect(L.explain.length).toBeGreaterThan(40);
+        expect(L.scene.length).toBeGreaterThan(30);
+      });
+
+      it("every reveal spotlight points at something drawn in the picture", () => {
+        const b = buildScene(L);
+        expect(L.reveal.length).toBeGreaterThan(0);
+        expect(L.reveal.some((r) => r.at.startsWith(`${L.answer}.`))).toBe(true);
+        for (const r of L.reveal) {
+          const p = spot(b, r.at);
+          expect(p, r.at).toBeDefined();
+          expect(p![0]).toBeGreaterThanOrEqual(0);
+          expect(p![0]).toBeLessThanOrEqual(W);
+          expect(p![1]).toBeGreaterThanOrEqual(0);
+          expect(p![1]).toBeLessThanOrEqual(H);
         }
       });
 
-      it("has a hint, an explanation, a guided comparison that ends on the answer, and captions", () => {
-        expect(c.hint.length).toBeGreaterThan(15);
-        expect(c.explanation.length).toBeGreaterThan(30);
-        expect(guidedKeeps(c, c.guided.length)).toEqual([c.answer]);
-        for (const cl of c.clues) expect(clueCaption(c, cl.id).length).toBeGreaterThan(10);
-        for (const cand of c.candidates) for (const v of c.views) expect(candidateCaption(c, cand.id, v.id).length).toBeGreaterThan(3);
+      it("suspects stand apart, with number badges inside the picture", () => {
+        const b = buildScene(L);
+        const xs = L.suspects.map((s) => s.x).sort((a, c) => a - c);
+        for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(100);
+        for (const s of L.suspects) {
+          const { badge } = b.suspects[s.id];
+          expect(badge[0]).toBeGreaterThan(15);
+          expect(badge[0]).toBeLessThan(W - 15);
+          expect(badge[1]).toBeGreaterThan(15);
+        }
       });
 
-      it("captions describe what is visible and do not announce the answer", () => {
-        for (const cand of c.candidates) for (const v of c.views) expect(candidateCaption(c, cand.id, v.id).toLowerCase()).not.toMatch(/correct|answer|matches the|the right one/);
+      it("the spotlight labels never cover each other", () => {
+        const b = buildScene(L);
+        const tags = placeTags(L.reveal.map((r) => ({ p: spot(b, r.at)!, label: r.label })), 30);
+        for (let i = 0; i < tags.length; i++)
+          for (let j = i + 1; j < tags.length; j++) {
+            const [a, c] = [tags[i], tags[j]];
+            expect(a.x < c.x + c.w && c.x < a.x + a.w && a.y < c.y + c.h && c.y < a.y + a.h, `${a.label} / ${c.label}`).toBe(false);
+          }
+      });
+
+      it("the picture description gives away the same clue the picture does", () => {
+        const answer = L.suspects.find((s) => s.id === L.answer)!;
+        const text = describeSuspect(answer);
+        for (const f of L.rule.all.filter((f) => !f.startsWith("says:"))) {
+          expect(SAYS[f], `no wording check for ${f}`).toBeDefined();
+          expect(text, f).toMatch(SAYS[f]);
+        }
+        // Every suspect gets a different description.
+        expect(new Set(L.suspects.map(describeSuspect)).size).toBe(L.suspects.length);
       });
     });
   }
 
-  it("varies the position of the right answer", () => {
-    const positions = CASES.map((c) => c.candidates.findIndex((x) => x.id === c.answer));
-    expect(new Set(positions).size).toBeGreaterThanOrEqual(3);
-  });
-
-  it("cases 6, 8 and 10: each wrong candidate differs from the evidence in exactly one feature", () => {
-    for (const id of ["puppet", "museum", "lantern"]) {
-      const c = CASES.find((x) => x.id === id)!;
-      for (const cand of c.candidates.filter((x) => x.id !== c.answer)) expect(mismatches(c, cand.id), `${id}/${cand.id}`).toHaveLength(1);
+  it("Master levels need more than one clue: someone innocent matches part of the rule", () => {
+    for (const L of LEVELS.filter((l) => l.tier === "master" && l.rule.all.length + (l.rule.none?.length ?? 0) > 1)) {
+      const partial = L.suspects.filter((s) => s.id !== L.answer && L.rule.all.some((f) => suspectFeatures(s).includes(f)));
+      expect(partial.length, L.id).toBeGreaterThan(0);
     }
   });
 
-  it("case 1 and 4 use every combination of the two features", () => {
-    for (const id of ["bags"]) {
-      const c = CASES.find((x) => x.id === id)!;
-      const combos = new Set(c.candidates.map((x) => `${x.attrs.patch}/${x.attrs.pull}`));
-      expect(combos.size).toBe(4);
-    }
-    const kite = CASES.find((x) => x.id === "kite")!;
-    expect(kite.candidates.map((x) => `${x.attrs.bows}/${x.attrs.tail}`).sort()).toEqual(["1/split", "2/split", "2/straight"]);
+  it("red herrings: in most levels an innocent suspect looks suspicious at first glance", () => {
+    // e.g. Rookie 3 has red paint, Detective 9 has green mittens. Checked by hand: the wrong-answer text names the trap.
+    const traps = LEVELS.filter((L) => Object.values(L.wrong).some((t) => /but|close|trick|good guess/i.test(t)));
+    expect(traps.length).toBeGreaterThanOrEqual(12);
   });
 
-  it("case 3: only Jo's words are missing from the script, and only Jo put the script down", () => {
-    const c = CASES.find((x) => x.id === "play")!;
-    const lines = PLAY_SCRIPT.map((s) => s.line);
-    const notInScript = c.candidates.filter((x) => !lines.includes(String(x.attrs.line)));
-    expect(notInScript.map((x) => x.id)).toEqual(["jo"]);
-    for (const cand of c.candidates) expect(cand.attrs.inScript).toBe(lines.includes(String(cand.attrs.line)));
-    expect(String(c.candidates.find((x) => x.id === "jo")!.attrs.line)).toBe("Can you get the nurse for me? I want help.");
-  });
-
-  it("case 5: the gap is worked out from the shelf, independently of the answer key", () => {
-    const i = BOOK_SHELF.books.indexOf(null);
-    const l = BOOK_SHELF.books[i - 1]!, r = BOOK_SHELF.books[i + 1]!;
-    expect([l.symbol, l.n, r.symbol, r.n]).toEqual(["wave", 14, "wave", 16]);
-    const c = CASES.find((x) => x.id === "books")!;
-    const fits = c.candidates.filter((x) => x.attrs.symbol === l.symbol && Number(x.attrs.number) > l.n && Number(x.attrs.number) < r.n);
-    expect(fits.map((x) => x.id)).toEqual(["wave15"]);
-    expect(c.candidates.map((x) => x.label).sort()).toEqual(["Leaf 15", "Leaf 16", "Wave 15", "Wave 17"]);
-  });
-
-  it("case 7: pipe connectivity is checked from the map", () => {
-    // The star pipe and the circle pipe cross only at the declared bridge, so they never join.
-    const crossings = pipeCrossings(PIPE_MAP);
-    expect(crossings).toHaveLength(1);
-    expect(crossings[0].at).toEqual(PIPE_MAP.bridges[0].at);
-    expect(new Set([crossings[0].a, crossings[0].b])).toEqual(new Set([PIPE_MAP.bridges[0].over, PIPE_MAP.bridges[0].under]));
-    // Water from each tank.
-    expect(Object.fromEntries(PIPE_MAP.pots.map((p) => [p.id, potSource(PIPE_MAP, p.id)]))).toEqual({ tulip: "circle", daisy: "none", fern: "star", cactus: "triangle" });
-    // The left valve is closed and the right valve is open; the open route ends at the fern.
-    const valves = Object.fromEntries(PIPE_MAP.pipes.filter((p) => p.valve).map((p) => [p.valve!.name, p.valve!.open]));
-    expect(valves).toEqual({ "left valve": false, "right valve": true });
-    const route = flowFrom(PIPE_MAP, "star").route(PIPE_MAP.pots.find((p) => p.id === "fern")!.at);
-    expect(route[0]).toEqual([0, 0]);
-    expect(route[route.length - 1]).toEqual([5, 5]);
-    // If the left valve were open, the daisy would get star water too: the valve really decides.
-    const opened = { ...PIPE_MAP, pipes: PIPE_MAP.pipes.map((p) => (p.valve ? { ...p, valve: { ...p.valve, open: true } } : p)) };
-    expect(potSource(opened, "daisy")).toBe("star");
-  });
-
-  it("case 9: the robot ends on D2 and the last turn does not move it", () => {
-    const states = runProgram();
-    expect(tileName(ROBOT.start)).toBe("B3");
-    expect(ROBOT.start.dir).toBe("up");
-    expect(states.map((s) => `${tileName(s)} ${s.dir}`)).toEqual(["B3 up", "B2 up", "B2 right", "D2 right", "D2 up"]);
-    const c = CASES.find((x) => x.id === "robot")!;
-    expect(c.candidates.map((x) => x.attrs.tile).sort()).toEqual(["B2", "C2", "D2", "D3"]);
-    expect(c.target.tile).toBe("D2");
-  });
-
-  it("case 8: the arrival rule uses the time, and 11:40 is before noon while 12:20 is not", () => {
-    const c = CASES.find((x) => x.id === "museum")!;
-    for (const cand of c.candidates) {
-      const [h, m] = String(cand.attrs.time).split(":").map(Number);
-      expect(cand.attrs.beforeNoon, cand.id).toBe(h * 60 + m < 12 * 60);
-    }
-    expect(c.candidates.find((x) => x.id === c.answer)!.attrs.time).toBe("11:40");
+  it("reads level links and ignores anything else", () => {
+    expect(parseRoute("#clue-club/level-1")).toBe(1);
+    expect(parseRoute("#clue-club/level-15")).toBe(15);
+    expect(parseRoute("#clue-club/level-16")).toBeNull();
+    expect(parseRoute("#clue-club/level-0")).toBeNull();
+    expect(parseRoute("#clue-club")).toBeNull();
+    expect(parseRoute("#clue-club/case-3")).toBeNull();
   });
 });
 
-describe("Clue Club scoring and saving", () => {
-  it("a clean first-try run earns 30 coins", () => {
-    const p = new ClueProgress(memStore());
-    for (const c of CASES) expect(p.solve(c.id)).toBe(3);
-    expect(p.coins).toBe(30);
-    expect(p.solvedCount).toBe(10);
+describe("Clue Club progress", () => {
+  it("stars: 3 first try, 2 after one miss, 1 after two misses or Show me", () => {
+    expect(starsFor(0, false)).toBe(3);
+    expect(starsFor(1, false)).toBe(2);
+    expect(starsFor(2, false)).toBe(1);
+    expect(starsFor(0, true)).toBe(1);
   });
 
-  it("a miss then a right answer earns 2; a guided reveal earns 1; hints cost nothing", () => {
-    const p = new ClueProgress(memStore());
-    p.miss("kite");
-    expect(p.solve("kite")).toBe(2);
-    p.miss("shoe");
-    p.miss("shoe");
-    p.startGuided("shoe");
-    expect(p.solve("shoe")).toBe(1);
-    expect(p.coins).toBe(3);
+  it("starts fresh from missing, broken or old records", () => {
+    for (const raw of [null, "", "nope", "[]", "null", JSON.stringify({ v: 1, cases: {} }), JSON.stringify({ v: 2, levels: null })]) expect(parse(raw)).toEqual({ v: 2, levels: {} });
   });
 
-  it("never pays a case twice: double taps, replays and reloads", () => {
+  it("cleans up bad values and drops unknown levels", () => {
+    const p = parse(JSON.stringify({ v: 2, levels: { cookies: { misses: -3, shown: "yes", stars: 7 }, rain: { misses: 2.5, shown: true, stars: 2 }, ghost: { stars: 3 } } }));
+    expect(p.levels).toEqual({ cookies: { misses: 0, shown: false }, rain: { misses: 0, shown: true, stars: 2 } });
+  });
+
+  it("levels open one after another", () => {
+    const pr = new ClueProgress(memStore());
+    expect(pr.unlocked(1)).toBe(true);
+    expect(pr.unlocked(2)).toBe(false);
+    expect(pr.next).toBe(1);
+    pr.solve("cookies", { misses: 0, shown: false });
+    expect(pr.unlocked(2)).toBe(true);
+    expect(pr.unlocked(3)).toBe(false);
+    expect(pr.next).toBe(2);
+  });
+
+  it("first solve uses the saved misses, so leaving and coming back does not reset them", () => {
     const store = memStore();
-    const p = new ClueProgress(store);
-    expect(p.solve("kite")).toBe(3);
-    expect(p.solve("kite")).toBe(0); // double tap
-    p.miss("kite"); // replay mistakes change nothing
-    expect(p.rec("kite").misses).toBe(0);
-    const again = new ClueProgress(store); // reload
-    expect(again.solve("kite")).toBe(0);
-    expect(again.coins).toBe(3);
+    const a = new ClueProgress(store);
+    a.miss("cookies");
+    const b = new ClueProgress(store); // a refresh
+    expect(b.solve("cookies", { misses: 0, shown: false })).toEqual({ stars: 2, first: true, best: 2 });
+    expect(JSON.parse(store.data[STORE_KEY]).levels.cookies.stars).toBe(2);
   });
 
-  it("a refresh after a wrong guess keeps the attempt count", () => {
-    const store = memStore();
-    new ClueProgress(store).miss("bags");
-    const reloaded = new ClueProgress(store);
-    expect(reloaded.rec("bags").misses).toBe(1);
-    expect(reloaded.solve("bags")).toBe(2);
+  it("Show me gives 1 star; misses after solving change nothing", () => {
+    const pr = new ClueProgress(memStore());
+    pr.show("rain");
+    expect(pr.solve("rain", { misses: 0, shown: true }).stars).toBe(1);
+    pr.miss("rain");
+    expect(pr.rec("rain").misses).toBe(0);
   });
 
-  it("saves the current case and derives coins from the awards only", () => {
-    const store = memStore();
-    const p = new ClueProgress(store);
-    p.setCurrent(4);
-    p.solve("kite");
-    const saved = JSON.parse(store.data[STORE_KEY]);
-    expect(saved.v).toBe(1);
-    expect(saved.current).toBe(4);
-    expect(saved).not.toHaveProperty("coins");
+  it("replays can raise the best stars but never lower them, and never count twice", () => {
+    const pr = new ClueProgress(memStore());
+    pr.miss("cookies");
+    pr.miss("cookies");
+    expect(pr.solve("cookies", { misses: 2, shown: false })).toEqual({ stars: 1, first: true, best: 1 });
+    expect(pr.solve("cookies", { misses: 1, shown: false })).toEqual({ stars: 2, first: false, best: 2 });
+    expect(pr.solve("cookies", { misses: 3, shown: false })).toEqual({ stars: 1, first: false, best: 2 });
+    expect(pr.solve("cookies", { misses: 0, shown: false })).toEqual({ stars: 3, first: false, best: 3 });
+    expect(pr.totalStars).toBe(3);
+    expect(pr.solvedCount).toBe(1);
   });
 
-  it("handles missing, invalid and unavailable storage", () => {
-    expect(parse(null).cases).toEqual({});
-    expect(parse("not json").cases).toEqual({});
-    expect(parse(JSON.stringify({ v: 9 })).cases).toEqual({});
-    const odd = parse(JSON.stringify({ v: 1, current: 99, cases: { kite: { misses: -3, award: 7, guided: "yes" }, nope: { award: 3 } } }));
-    expect(odd.current).toBe(0);
-    expect(odd.cases).toEqual({ kite: { misses: 0, guided: false } });
-    const broken: Store = { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("full"); } };
-    const p = new ClueProgress(broken);
-    expect(p.solve("kite")).toBe(3);
-    expect(p.solve("kite")).toBe(0);
-    expect(p.coins).toBe(3);
+  it("keeps working when storage throws", () => {
+    const bad: Store = { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("full"); } };
+    const pr = new ClueProgress(bad);
+    expect(pr.solve("cookies", { misses: 0, shown: false }).stars).toBe(3);
+    expect(pr.totalStars).toBe(3);
   });
 });

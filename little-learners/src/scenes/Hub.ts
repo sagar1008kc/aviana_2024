@@ -6,7 +6,7 @@ import { EPISODES } from "../stories";
 import { playing, stopPlaying, track } from "../track";
 import { isClueOpen, isClueRoute, openClueClub } from "../clue/app";
 import { ClueProgress } from "../clue/progress";
-import { CASES } from "../clue/cases";
+import { LEVELS } from "../clue/levels";
 
 interface GameCard {
   key: string;
@@ -25,7 +25,7 @@ interface GameCard {
 const GAMES: GameCard[] = [
   { key: "Meadow", name: "Magic Meadow", sub: "Explore & discover", bigSub: "Explore & help friends", say: "Magic Meadow! Let's explore.", icon: "hero_b", color: 0xe8f5e9, edge: 0x66bb6a },
   { key: "Stories", name: "Brave Heart Theater", sub: "Feelings & good choices", say: "Brave Heart Theater! Let's watch a story.", icon: "ic_theater", color: 0xfce4ec, edge: 0xf06292, bigOnly: true },
-  { key: "Clue", name: "Clue Club", sub: "Mysteries", bigSub: "Zoom in & compare clues", say: "Clue Club! Explore ten mysteries. Zoom in, compare clues, and see what you can figure out.", icon: "ic_clue", color: 0xe3f2fd, edge: 0x1e88e5, bigOnly: true },
+  { key: "Clue", name: "Clue Club", sub: "Detective riddles", bigSub: "Spot the clue, catch the culprit", say: "Clue Club! Fifteen picture mysteries. Look closely, find the clue, and catch the culprit.", icon: "ic_clue", color: 0xe3f2fd, edge: 0x1e88e5, bigOnly: true },
   { key: "Bubbles", name: "Bubble Letters", sub: "Letters & numbers", bigSub: "Words, rhymes & numbers", say: "Bubble pop! Pop the right bubbles.", icon: "bubble", iconText: "Aa", color: 0xe1f5fe, edge: 0x4fc3f7 },
   { key: "Orchard", name: "Apple Orchard", sub: "Counting & adding", bigSub: "Math: + − × ÷", say: "Apple Orchard! Let's do apple math.", icon: "apple", color: 0xffebee, edge: 0xef5350 },
   { key: "Memory", name: "Memory Match", sub: "Find the pairs", bigSub: "Words, sums & pairs", say: "Memory Match! Find the pairs.", icon: "goat", color: 0xfff8e1, edge: 0xffca28 },
@@ -602,7 +602,7 @@ export class Hub extends Phaser.Scene {
     }
     if (gm.key === "Clue") {
       const solved = new ClueProgress().solvedCount;
-      c.add(label(this, -w / 2 + 14 * u, -h / 2 + 12 * u, `${solved}/${CASES.length}`, 18 * u, "#1565c0").setOrigin(0, 0));
+      c.add(label(this, -w / 2 + 14 * u, -h / 2 + 12 * u, `${solved}/${LEVELS.length}`, 18 * u, "#1565c0").setOrigin(0, 0));
     } else if (gm.key === "Stories") {
       const seen = EPISODES.filter((e) => (save.played[`ep:${e.id}`] ?? 0) > 0).length;
       c.add(label(this, -w / 2 + 14 * u, -h / 2 + 12 * u, `${seen}/${EPISODES.length}`, 18 * u, "#ad1457").setOrigin(0, 0));

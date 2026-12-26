@@ -1,21 +1,21 @@
 import { test, expect, type Page } from "@playwright/test";
 
-// Clue Club lives inside Little Learners at /little-learners/#clue-club/case-N.
+// Clue Club lives inside Little Learners: the level map at /little-learners/#clue-club, levels at #clue-club/level-N.
 const SAVE = { stars: 0, quests: 0, music: false, age: "big", played: {}, progress: {}, player: { kind: "girl", name: "Aviana" } };
-const ANSWERS = ["blue", "green", "jo", "bag4", "wave15", "p1", "fern", "cartD", "D2", "crate4"];
-const QUESTIONS = [
-  "Which kite belongs in this photo?",
-  "Which shoe made this print?",
-];
+const IDS = ["cookies", "rain", "handprint", "puppies", "window", "hamster", "cake", "sunflower", "mitten", "truth", "footprints", "library", "cupcakes", "present", "crown"];
+const ANSWERS = ["Sam", "Zoe", "Kai", "Snowy", "Theo", "Finn", "Luna", "Remi", "Hugo", "Tom", "Sol", "Rosa", "Dad", "Milo", "Vera"];
 
-type W = Window & { __game?: { scale: { zoom: number }; scene: { isActive(k: string): boolean; getScene(k: string): { children: { list: { type: string; name: string; x: number; y: number; input?: unknown; width: number }[] } } } } };
+type W = Window & { __game?: { scale: { zoom: number }; textures: { list: object }; scene: { isActive(k: string): boolean; getScene(k: string): { children: { list: { type: string; name: string; x: number; y: number; input?: unknown; width: number }[] } } } } };
+
+/** Saved stars for the first `n` levels (3 each), so later levels are open. */
+const solvedUpTo = (n: number) => ({ v: 2, levels: Object.fromEntries(IDS.slice(0, n).map((id) => [id, { misses: 0, shown: false, stars: 3 }])) });
 
 async function fresh(page: Page, clue?: unknown) {
   await page.goto("/little-learners/");
   await page.evaluate(([save, clue]) => {
     localStorage.clear();
     localStorage.setItem("avianaa-little-learners-v1", JSON.stringify(save));
-    if (clue) localStorage.setItem("avianaa-clue-club-v1", JSON.stringify(clue));
+    if (clue) localStorage.setItem("avianaa-clue-club-v2", JSON.stringify(clue));
   }, [SAVE, clue ?? null] as const);
 }
 
@@ -50,37 +50,27 @@ async function openFromCatalog(page: Page) {
   }).toPass({ timeout: 15_000 });
 }
 
-const coins = (page: Page) => page.locator(".cc-pouch");
+const chip = (page: Page, name: string) => page.locator(".cc-chip").filter({ hasText: name });
+const accuse = (page: Page) => page.locator('[data-act="accuse"]');
+const total = (page: Page) => page.locator(".cc-total");
 
-async function pick(page: Page, id: string) {
-  await page.locator(`[data-fk="fk-tray-${id}"]`).click();
-  await page.locator(`[data-fk="fk-choose-${id}"]`).click();
-  await expect(page.locator(`[data-fk="fk-choose-${id}"]`)).toHaveAttribute("aria-pressed", "true");
+async function guess(page: Page, name: string) {
+  await page.locator(".cc-chip").filter({ hasText: name }).first().click();
+  await expect(accuse(page)).toHaveText(`Accuse ${name}`);
+  await accuse(page).click();
 }
 
-async function dismissIntro(page: Page) {
-  const got = page.locator('[data-act="intro"]');
-  if (await got.count()) await got.click();
-}
-
-async function solve(page: Page, id: string) {
-  await dismissIntro(page);
-  await pick(page, id);
-  await page.locator('[data-fk="fk-check"]').click();
-  await expect(page.getByRole("heading", { name: /Solved/ })).toBeVisible();
-}
-
-test("Clue Club: in the Big catalog, opens from Little Learners and Back returns there", async ({ page }) => {
+test("Clue Club: in the Big catalog, opens on the level map, and Back returns to Little Learners", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await fresh(page);
   await openFromCatalog(page);
-  await expect(page).toHaveURL(/#clue-club\/case-1$/);
-  // The first screen is the mystery itself, with the case 1 cue.
-  await expect(page.getByRole("heading", { level: 1, name: QUESTIONS[0] })).toBeVisible();
-  await expect(page.getByText("Tap the torn photo.")).toBeVisible();
-  await expect(page.locator(".cc-scene svg").first()).toBeVisible();
-  await expect(coins(page)).toHaveText(/0/);
+  await expect(page).toHaveURL(/#clue-club$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Clue Club" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Level 1: The Cookie Jar\. Not solved yet/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Level 2: Rainy Doorway\. Locked/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(total(page)).toHaveText("★ 0/45");
+  for (const tier of ["Rookie", "Detective", "Master"]) await expect(page.getByRole("heading", { level: 2, name: new RegExp(tier) })).toBeVisible();
 
   // Browser Back closes Clue Club and shows the Little Learners games again.
   await page.goBack();
@@ -88,9 +78,9 @@ test("Clue Club: in the Big catalog, opens from Little Learners and Back returns
   await expect(page).toHaveURL(/\/little-learners\/$/);
   await expect.poll(() => page.evaluate(() => !!(window as W).__game!.scene.getScene("Hub").children.list.find((o) => o.name === "card:Clue"))).toBe(true);
 
-  // The ← Little Learners button does the same.
+  // So does the ← Little Learners button.
   await openFromCatalog(page);
-  await page.getByRole("button", { name: "Back to Little Learners games" }).click();
+  await page.getByRole("button", { name: "← Little Learners" }).click();
   await expect(page.locator("#clue-club")).toHaveCount(0);
   await expect(page).toHaveURL(/\/little-learners\/$/);
   expect(errors).toEqual([]);
@@ -114,213 +104,192 @@ test("Clue Club: little explorers (3–5) do not see it", async ({ page }) => {
   expect(await page.evaluate(() => !!(window as W).__game!.scene.getScene("Hub").children.list.find((o) => o.name === "card:Clue"))).toBe(false);
 });
 
-test("Clue Club: a clean run earns 30 coins, opens the casebook, and replays pay nothing", async ({ page }) => {
+test("Clue Club: a wrong guess is ruled out with a reason, tapping the culprit in the picture solves it, and the map remembers", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await fresh(page);
+  await page.goto("/little-learners/#clue-club");
+  await page.getByRole("button", { name: /Level 1: The Cookie Jar/ }).click();
+  await expect(page).toHaveURL(/#clue-club\/level-1$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Who ate the cookies?" })).toBeVisible();
+  await expect(page.locator(".cc-badge")).toHaveCount(4);
+  await expect(accuse(page)).toHaveAttribute("aria-disabled", "true");
+
+  // Wrong: Mia is ruled out with a specific reason, and can't be picked again.
+  await guess(page, "Mia");
+  await expect(page.locator(".cc-fb-wrong")).toContainText("Mia's shirt and face are clean");
+  await expect(chip(page, "Mia")).toHaveAttribute("aria-disabled", "true");
+  await expect(chip(page, "Mia")).toContainText("✗");
+  await chip(page, "Mia").click({ force: true });
+  await expect(accuse(page)).toHaveText("Pick a suspect first");
+
+  // The hint is free.
+  await page.getByRole("button", { name: "💡 Hint" }).click();
+  await expect(page.locator(".cc-hint")).toContainText("crumbly");
+
+  // Pick Sam by tapping him in the picture.
+  await page.getByRole("button", { name: /^Suspect 4, Sam/ }).click();
+  await accuse(page).click();
+  await expect(page.getByRole("heading", { name: /Case closed!/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Case closed!/ })).toContainText("2 of 3 stars");
+  await expect(page.locator(".cc-tag")).toHaveCount(3); // spotlights: crumbs, chocolate, empty jar
+  await expect(page.locator(".cc-explain")).toContainText("crumbs all down his sweater");
+  await expect(total(page)).toHaveText("★ 2");
+
+  // The result waits for the child: a quick second tap where Accuse was does nothing.
+  await page.waitForTimeout(900);
+  await page.getByRole("button", { name: "Next level ▶" }).click();
+  await expect(page).toHaveURL(/#clue-club\/level-2$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Who just came in from the rain?" })).toBeVisible();
+
+  // Back goes to the map, which shows the stars and the next level to play.
+  await page.goBack();
+  await expect(page).toHaveURL(/#clue-club$/);
+  await expect(page.getByRole("button", { name: /Level 1: The Cookie Jar\. 2 of 3 stars/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Level 2: Rainy Doorway\. Not solved yet/ })).toContainText("Play");
+  await expect(total(page)).toHaveText("★ 2/45");
+
+  // Replaying for 3 stars raises the best; it never lowers it.
+  await page.getByRole("button", { name: /Level 1: The Cookie Jar/ }).click();
+  await guess(page, "Sam");
+  await expect(page.getByRole("heading", { name: /Case closed!/ })).toContainText("3 of 3 stars");
+  await page.reload();
+  await expect(total(page)).toHaveText("★ 3");
+  expect(errors).toEqual([]);
+});
+
+test("Clue Club: after two misses, Show me reveals the answer for 1 star; double taps and refresh never pay twice", async ({ page }) => {
+  await fresh(page, solvedUpTo(6));
+  await page.goto("/little-learners/#clue-club/level-7");
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Who took a bite of the birthday cake?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show me the answer" })).toHaveCount(0);
+  await guess(page, "Max");
+  await expect(page.locator(".cc-fb-wrong")).toContainText("gap in the middle");
+  await guess(page, "Eli");
+  await page.getByRole("button", { name: "Show me the answer" }).click();
+  await expect(page.getByRole("heading", { name: /Case closed!/ })).toContainText("1 of 3 stars");
+  await expect(page.locator(".cc-tag").filter({ hasText: "Missing tooth" })).toBeVisible();
+  const before = await total(page).textContent();
+  // Mash the buttons where Accuse was: nothing extra happens.
+  await page.locator(".cc-result").click({ clickCount: 3 });
+  await page.reload();
+  await expect(total(page)).toHaveText(before!);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("avianaa-clue-club-v2")!).levels.cake);
+  expect(saved).toEqual({ misses: 2, shown: true, stars: 1 });
+});
+
+test("Clue Club: links: locked levels and old case links go to the map; refresh keeps the level", async ({ page }) => {
+  await fresh(page);
+  await page.goto("/little-learners/#clue-club/level-5");
+  await page.reload();
+  await expect(page).toHaveURL(/#clue-club$/);
+  await expect(page.locator(".cc-note")).toHaveText("Solve level 4 first to open level 5.");
+  await page.goto("/little-learners/#clue-club/case-3");
+  await page.reload();
+  await expect(page).toHaveURL(/#clue-club$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Clue Club" })).toBeVisible();
+
+  await fresh(page, solvedUpTo(14));
+  await page.goto("/little-learners/#clue-club/level-15");
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Who took the golden crown?" })).toBeVisible();
+  await expect(page.locator(".cc-badge")).toHaveCount(5);
+  // ← Levels from a direct link goes to the map, not out of Clue Club.
+  await page.getByRole("button", { name: "← Levels" }).click();
+  await expect(page).toHaveURL(/#clue-club$/);
+  await expect(page.getByRole("button", { name: /Level 15: The Golden Crown\. Not solved yet/ })).toBeVisible();
+});
+
+test("Clue Club: the magnifier follows taps and arrow keys, and Escape puts it away", async ({ page }, info) => {
+  await fresh(page);
+  await page.goto("/little-learners/#clue-club/level-1");
+  await page.reload();
+  await page.getByRole("button", { name: /Magnifier/ }).click();
+  await expect(page.getByRole("button", { name: /Magnifier on/ })).toHaveAttribute("aria-pressed", "true");
+  const stage = page.locator(".cc-stage");
+  const box = (await stage.boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.6);
+  const lens = page.locator(".cc-lens");
+  await expect(lens).toBeVisible();
+  const left = await lens.evaluate((el) => parseFloat(el.style.left));
+  expect(left).toBeGreaterThan(70);
+  expect(left).toBeLessThan(80);
+  // With the magnifier on, tapping the picture doesn't pick anyone.
+  await expect(accuse(page)).toHaveAttribute("aria-disabled", "true");
+  if (info.project.name !== "mobile") {
+    await stage.focus();
+    await page.keyboard.press("ArrowLeft");
+    expect(await lens.evaluate((el) => parseFloat(el.style.left))).toBeLessThan(left);
+    await page.keyboard.press("Escape");
+    await expect(lens).toHaveCount(0);
+  }
+});
+
+test("Clue Club: keyboard only: number keys pick, Enter accuses, focus lands on the result", async ({ page }, info) => {
+  test.skip(info.project.name === "mobile", "keyboard run on desktop");
+  await fresh(page, solvedUpTo(9));
+  await page.goto("/little-learners/#clue-club/level-10");
+  await page.reload();
+  await expect(page.locator(".cc-says li")).toHaveCount(4);
+  await expect(page.locator(".cc-says")).toContainText("I was reading my book the whole time.");
+  await page.keyboard.press("2");
+  await expect(chip(page, "Tom")).toBeFocused();
+  await expect(chip(page, "Tom")).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(accuse(page)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#cc-res-h")).toBeFocused();
+  await expect(page.locator(".cc-tag").filter({ hasText: "Upside-down book" })).toBeVisible();
+  // The picture description names the giveaway for screen-reader players.
+  await expect(page.locator(".cc-desc")).toContainText("holding a book, held upside down");
+});
+
+test("Clue Club: all fifteen cases, 45 stars, and the games screen does not pile up pictures meanwhile", async ({ page }) => {
   test.setTimeout(120_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await fresh(page);
-  await page.goto("/little-learners/#clue-club/case-1");
-  // The games screen underneath must not rebuild (and pile up pictures) while Clue Club is in front.
-  const textures = () => page.evaluate(() => Object.keys((window as unknown as { __game: { textures: { list: object } } }).__game.textures.list).length);
-  const texBefore = await textures();
-  for (let i = 0; i < 10; i++) {
-    await expect(page).toHaveURL(new RegExp(`#clue-club/case-${i + 1}$`));
-    await expect(page.locator(".cc-progress-label")).toHaveText(`Case ${i + 1} of 10`);
-    await solve(page, ANSWERS[i]);
-    await expect(page.locator(".cc-coins-earned")).toHaveText(/\+3 coins/);
-    await expect(coins(page)).toHaveText(new RegExp(`${(i + 1) * 3}`));
-    // Success waits for the child: nothing moves on until Next.
-    await page.waitForTimeout(850);
-    await expect(page.getByRole("heading", { name: /Solved/ })).toBeVisible();
-    await page.locator('[data-fk="fk-next"]').click();
+  await page.goto("/little-learners/#clue-club");
+  await page.reload();
+  const textures = () => page.evaluate(() => Object.keys((window as W).__game!.textures.list).length);
+  // Little Learners finishes loading its pictures underneath first (it waits there, paused).
+  await page.waitForFunction(() => !!(window as W).__game?.textures, undefined, { timeout: 30_000 });
+  let texBefore = -1;
+  await expect.poll(async () => { const n = await textures(); const same = n === texBefore; texBefore = n; return same; }, { intervals: [1000] }).toBe(true);
+  await page.getByRole("button", { name: /Level 1:/ }).click();
+  for (let i = 0; i < 15; i++) {
+    await expect(page).toHaveURL(new RegExp(`#clue-club/level-${i + 1}$`));
+    await guess(page, ANSWERS[i]);
+    await expect(page.getByRole("heading", { name: /Case closed!/ })).toContainText("3 of 3 stars");
+    await page.waitForTimeout(820);
+    await page.getByRole("button", { name: i < 14 ? "Next level ▶" : "See all levels" }).click();
   }
-  await expect(page).toHaveURL(/#clue-club\/casebook$/);
-  await expect(page.getByRole("heading", { name: "📒 Your casebook is complete!" })).toBeVisible();
+  await expect(page).toHaveURL(/#clue-club$/);
+  await expect(total(page)).toHaveText("★ 45/45");
+  await expect(page.locator(".cc-foot")).toContainText("Master Detective");
   expect(await textures()).toBe(texBefore);
-  await expect(page.locator(".cc-total")).toContainText("30 of 30 coins");
-  await expect(page.locator(".cc-stampcard.is-earned")).toHaveCount(10);
-  // Replay case 1: fun, no coins.
-  await page.locator('[data-fk="fk-replay-0"]').click();
-  await expect(page.getByText("replay for fun")).toBeVisible();
-  await solve(page, "blue");
-  await expect(page.locator(".cc-coins-note")).toContainText("already in your pouch");
-  await expect(coins(page)).toHaveText(/30/);
-  // Refresh keeps everything.
-  await page.reload();
-  await expect(coins(page)).toHaveText(/30/);
   expect(errors).toEqual([]);
-});
-
-test("Clue Club: inspecting is free; a miss keeps the clues; a miss survives refresh and then pays 2", async ({ page }) => {
-  await fresh(page);
-  await page.goto("/little-learners/#clue-club/case-1");
-  // Inspect the photo: pinned in the notebook, caption describes what is visible, question still on screen.
-  await page.locator('[data-fk="fk-hot-photo"]').click();
-  await expect(page.locator(".cc-caption")).toContainText("two bows");
-  await expect(page.locator(".cc-notes li")).toHaveCount(1);
-  await expect(page.getByText("Which kite belongs in this photo?").first()).toBeVisible();
-  // Hints are free.
-  await page.getByRole("button", { name: "💡 Hint" }).click();
-  await expect(page.locator(".cc-hint")).toBeVisible();
-  // Choose, change your mind, choose again: nothing is spent.
-  await pick(page, "yellow");
-  await pick(page, "red");
-  let saved = await page.evaluate(() => JSON.parse(localStorage.getItem("avianaa-clue-club-v1") ?? "{}"));
-  expect(saved.cases?.kite?.misses ?? 0).toBe(0);
-  await page.locator('[data-fk="fk-check"]').click();
-  const alert = page.getByRole("alert");
-  await expect(alert).toContainText("Not quite: Red kite");
-  await expect(alert).toContainText(/tail/);
-  // The scene and notebook stay.
-  await expect(page.locator(".cc-scene svg").first()).toBeVisible();
-  await expect(page.locator(".cc-notes li")).toHaveCount(1);
-  saved = await page.evaluate(() => JSON.parse(localStorage.getItem("avianaa-clue-club-v1")!));
-  expect(saved.cases.kite.misses).toBe(1);
-  await page.reload();
-  await expect(page.getByRole("heading", { level: 1, name: QUESTIONS[0] })).toBeVisible();
-  await solve(page, "blue");
-  await expect(page.locator(".cc-coins-earned")).toHaveText(/\+2 coins/);
-  await expect(coins(page)).toHaveText(/2/);
-});
-
-test("Clue Club: after two misses, Show me the clues guides to the answer for 1 coin", async ({ page }) => {
-  await fresh(page);
-  await page.goto("/little-learners/#clue-club/case-2");
-  await expect(page.getByRole("heading", { level: 1, name: QUESTIONS[1] })).toBeVisible();
-  await expect(page.getByRole("button", { name: "🧭 Show me the clues" })).toHaveCount(0);
-  for (const id of ["orange", "purple"]) {
-    await pick(page, id);
-    await page.locator('[data-fk="fk-check"]').click();
-    await expect(page.getByRole("alert")).toBeVisible();
-  }
-  await page.locator('[data-fk="fk-guide"]').click();
-  for (let i = 0; i < 6 && (await page.locator('[data-fk="fk-gnext"]').count()); i++) await page.locator('[data-fk="fk-gnext"]').click();
-  await expect(page.getByRole("heading", { name: "Only one is left" })).toBeVisible();
-  await page.locator('[data-fk="fk-choose-green"]').click();
-  await page.locator('[data-fk="fk-check"]').click();
-  await expect(page.locator(".cc-coins-earned")).toHaveText(/\+1 coin!/);
-  await expect(coins(page)).toHaveText(/1/);
-});
-
-test("Clue Club: double taps, refresh during the reward and Back never pay twice", async ({ page }) => {
-  await fresh(page);
-  await page.goto("/little-learners/#clue-club/case-1");
-  await pick(page, "blue");
-  await page.locator('[data-fk="fk-check"]').dblclick();
-  // The second tap lands where Next now is: it must not skip the success screen.
-  await expect(page.locator(".cc-coins-earned")).toHaveText(/\+3 coins/);
-  await expect(page).toHaveURL(/case-1$/);
-  await expect(coins(page)).toHaveText(/3/);
-  await page.reload(); // in the middle of the reward
-  await expect(coins(page)).toHaveText(/3/);
-  await solve(page, "blue");
-  await expect(page.locator(".cc-coins-note")).toBeVisible();
-  await page.goBack();
-  await page.goForward();
-  await expect(coins(page)).toHaveText(/3/);
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("avianaa-clue-club-v1")!));
-  expect(saved.cases.kite.award).toBe(3);
-});
-
-test("Clue Club: direct links and refresh open the right case; the casebook link works", async ({ page }) => {
-  await fresh(page, { v: 1, current: 3, cases: { kite: { misses: 0, guided: false, award: 3 } } });
-  await page.goto("/little-learners/#clue-club/case-4");
-  await expect(page.getByRole("heading", { level: 1, name: "Which bag matches Mina's claim ticket?" })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("heading", { level: 1, name: "Which bag matches Mina's claim ticket?" })).toBeVisible();
-  await page.goto("/little-learners/#clue-club/casebook");
-  await expect(page.getByRole("heading", { name: "📒 Your casebook" })).toBeVisible();
-  await expect(page.locator(".cc-total")).toContainText("3 of 30 coins");
-  await page.locator('[data-fk="fk-continue"]').click();
-  await expect(page).toHaveURL(/#clue-club\/case-4$/);
-  // From a direct link, ← Little Learners lands on the games.
-  await page.getByRole("button", { name: "Back to Little Learners games" }).click();
-  await expect(page.locator("#clue-club")).toHaveCount(0);
-  await expect(page).toHaveURL(/\/little-learners\/$/);
-  await expect.poll(() => page.evaluate(() => !!(window as W).__game?.scene.getScene("Hub").children.list.find((o) => o.name === "card:Clue"))).toBe(true);
-});
-
-test("Clue Club: keyboard only, including the pipe tracer and the robot practice marker", async ({ page }, info) => {
-  test.skip(info.project.name === "mobile", "keyboard run on desktop");
-  await fresh(page);
-  await page.goto("/little-learners/#clue-club/case-1");
-  const fk = () => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.fk ?? document.activeElement?.tagName);
-  const tabTo = async (key: string) => {
-    for (let i = 0; i < 60; i++) {
-      if ((await fk()) === key) return;
-      await page.keyboard.press("Tab");
-    }
-    throw new Error(`could not Tab to ${key}`);
-  };
-  await tabTo("fk-hot-photo");
-  // Focus is visible.
-  expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).not.toBe("none");
-  await page.keyboard.press("Enter");
-  expect(await fk()).toBe("fk-inspector");
-  await expect(page.locator(".cc-caption")).toContainText("split");
-  await page.keyboard.press("Escape");
-  await tabTo("fk-tray-blue");
-  await page.keyboard.press("Enter");
-  await tabTo("fk-choose-blue");
-  await page.keyboard.press("Space");
-  await tabTo("fk-check");
-  await page.keyboard.press("Enter");
-  expect(await fk()).toBe("fk-reveal");
-  await tabTo("fk-next");
-  await page.waitForTimeout(850);
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/case-2$/);
-
-  // Case 7: the tracer follows the pipes with the arrow keys; the closed valve blocks the left branch.
-  await page.goto("/little-learners/#clue-club/case-7");
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "How pipes work" })).toBeVisible();
-  await tabTo("fk-intro");
-  await page.keyboard.press("Enter");
-  await tabTo("fk-tray-trace");
-  await page.keyboard.press("Enter");
-  const note = page.locator(".cc-caption");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowRight");
-  await expect(note).toContainText("bridge");
-  await page.keyboard.press("ArrowDown");
-  await expect(note).toContainText("closed");
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("ArrowDown");
-  await expect(note).toContainText("reached the fern");
-  await expect(page.locator(".cc-desc")).toContainText("bridge");
-
-  // Case 9: the practice marker turns in place and moves forward; the description says where it faces.
-  await page.goto("/little-learners/#clue-club/case-9");
-  await page.reload();
-  await tabTo("fk-tray-program");
-  await page.keyboard.press("Enter");
-  await tabTo("fk-robot-forward");
-  await page.keyboard.press("Enter");
-  await expect(page.locator(".cc-inspector")).toContainText("B2, facing up");
-  await tabTo("fk-robot-right");
-  await page.keyboard.press("Enter");
-  await expect(page.locator(".cc-inspector")).toContainText("B2, facing right");
-  await expect(page.locator(".cc-desc")).toContainText("practice marker is on B2, facing right");
 });
 
 test("Clue Club: reduced motion, narrow phone layout and big touch targets", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: "reduce", hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
   await fresh(page);
-  await page.goto("/little-learners/#clue-club/case-1");
-  await expect(page.getByText("Tap the torn photo.")).toBeVisible();
-  expect(await page.locator(".cc-cue").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
-  // Nothing spills sideways on a small phone.
-  const over = await page.evaluate(() => { const r = document.getElementById("clue-club")!; return r.scrollWidth - r.clientWidth; });
-  expect(over).toBeLessThanOrEqual(0);
-  // Buttons are at least 44px.
-  const small = await page.$$eval("#clue-club button", (bs) => bs.filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height < 44; }).map((b) => b.textContent));
-  expect(small).toEqual([]);
-  // The robot reveal shows its finished path at once.
-  await page.goto("/little-learners/#clue-club/case-9");
-  await page.reload();
-  await solve(page, "D2");
-  await expect(page.locator(".cc-reveal")).toContainText("D2, facing up (turning does not move Pip)");
+  for (const hash of ["#clue-club", "#clue-club/level-1"]) {
+    await page.goto(`/little-learners/${hash}`);
+    await page.reload();
+    await expect(page.locator("#cc-h")).toBeVisible();
+    // Nothing spills sideways on a small phone.
+    const over = await page.evaluate(() => { const r = document.getElementById("clue-club")!; return r.scrollWidth - r.clientWidth; });
+    expect(over, hash).toBeLessThanOrEqual(0);
+    // Buttons are at least 44px tall (the people in the picture are tap areas too, and have chips below as well).
+    const small = await page.$$eval("#clue-club button:not(.cc-suspect)", (bs) => bs.filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height < 44; }).map((b) => b.textContent));
+    expect(small, hash).toEqual([]);
+  }
+  await guess(page, "Sam");
+  expect(await page.locator(".cc-ring").first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   await ctx.close();
 });

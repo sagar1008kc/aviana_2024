@@ -1,26 +1,24 @@
 /**
  * Clue Club progress: a small versioned record in localStorage, with an in-memory copy when storage is
- * missing, broken or full. Coins are never stored: they are the sum of the per-case awards, and an award
- * is written once and never changed, so replays, reloads, double taps and Back cannot pay twice.
+ * missing, broken or full. Stars are kept per level: replays can raise them but never lower them, and
+ * a level counts as solved only once, so double taps, reloads and Back can never pay twice.
  */
-import { CASES } from "./cases";
+import { LEVELS } from "./levels";
 
-export const STORE_KEY = "avianaa-clue-club-v1";
+export const STORE_KEY = "avianaa-clue-club-v2";
 
-export interface CaseRecord {
-  /** Wrong answers confirmed with "Check my answer" before the case was solved. */
+export interface LevelRecord {
+  /** Wrong guesses checked before the first solve. */
   misses: number;
-  /** The child opened "Show me the clues". */
-  guided: boolean;
-  /** Coins earned for this case: 3 first try, 2 after a miss, 1 after a guided reveal. Set once. */
-  award?: 1 | 2 | 3;
+  /** "Show me" was used before the first solve. */
+  shown: boolean;
+  /** Best stars so far: 3 first try, 2 after one miss, 1 after more misses or "Show me". */
+  stars?: 1 | 2 | 3;
 }
 
 export interface Progress {
-  v: 1;
-  /** Index of the case the child is on (0–9). */
-  current: number;
-  cases: Record<string, CaseRecord>;
+  v: 2;
+  levels: Record<string, LevelRecord>;
 }
 
 export interface Store {
@@ -28,22 +26,21 @@ export interface Store {
   setItem(k: string, v: string): void;
 }
 
-export const fresh = (): Progress => ({ v: 1, current: 0, cases: {} });
+export const fresh = (): Progress => ({ v: 2, levels: {} });
 
 /** Accepts only a well-formed record; anything else starts fresh. */
 export function parse(raw: string | null): Progress {
   if (!raw) return fresh();
   try {
     const p = JSON.parse(raw) as Partial<Progress>;
-    if (!p || p.v !== 1 || typeof p.cases !== "object" || p.cases === null) return fresh();
+    if (!p || p.v !== 2 || typeof p.levels !== "object" || p.levels === null) return fresh();
     const out = fresh();
-    out.current = Number.isInteger(p.current) && p.current! >= 0 && p.current! < CASES.length ? p.current! : 0;
-    for (const c of CASES) {
-      const r = (p.cases as Record<string, Partial<CaseRecord>>)[c.id];
+    for (const l of LEVELS) {
+      const r = (p.levels as Record<string, Partial<LevelRecord>>)[l.id];
       if (!r || typeof r !== "object") continue;
       const misses = Number.isInteger(r.misses) && r.misses! >= 0 ? Math.min(r.misses!, 99) : 0;
-      const award = r.award === 1 || r.award === 2 || r.award === 3 ? r.award : undefined;
-      out.cases[c.id] = { misses, guided: r.guided === true, ...(award ? { award } : {}) };
+      const stars = r.stars === 1 || r.stars === 2 || r.stars === 3 ? r.stars : undefined;
+      out.levels[l.id] = { misses, shown: r.shown === true, ...(stars ? { stars } : {}) };
     }
     return out;
   } catch {
@@ -82,6 +79,9 @@ export function defaultStore(): Store {
   }
 }
 
+/** Stars for a solve, from how it went. */
+export const starsFor = (misses: number, shown: boolean): 1 | 2 | 3 => (shown || misses >= 2 ? 1 : misses === 1 ? 2 : 3);
+
 export class ClueProgress {
   p: Progress;
   constructor(private store: Store = defaultStore()) {
@@ -102,55 +102,67 @@ export class ClueProgress {
     }
   }
 
-  rec(id: string): CaseRecord {
-    return this.p.cases[id] ?? { misses: 0, guided: false };
+  rec(id: string): LevelRecord {
+    return this.p.levels[id] ?? { misses: 0, shown: false };
   }
 
   solved(id: string) {
-    return this.rec(id).award !== undefined;
+    return this.rec(id).stars !== undefined;
   }
 
-  get coins() {
-    return Object.values(this.p.cases).reduce((a, r) => a + (r.award ?? 0), 0);
+  stars(id: string) {
+    return this.rec(id).stars ?? 0;
+  }
+
+  get totalStars() {
+    return LEVELS.reduce((a, l) => a + this.stars(l.id), 0);
   }
 
   get solvedCount() {
-    return CASES.filter((c) => this.solved(c.id)).length;
+    return LEVELS.filter((l) => this.solved(l.id)).length;
   }
 
-  get current() {
-    return this.p.current;
+  /** Level n (1-based) is open when it is the first one or the one before it is solved. */
+  unlocked(n: number) {
+    if (n <= 1) return true;
+    const prev = LEVELS[n - 2];
+    return !!prev && this.solved(prev.id);
   }
 
-  setCurrent(i: number) {
-    const n = Math.max(0, Math.min(CASES.length - 1, i));
-    if (n === this.p.current) return;
-    this.p.current = n;
-    this.save();
+  /** The first unsolved level, or the last level when everything is solved. */
+  get next(): number {
+    const i = LEVELS.findIndex((l) => !this.solved(l.id));
+    return i < 0 ? LEVELS.length : i + 1;
   }
 
-  /** A confirmed wrong answer. Counts only until the case is solved (replays are just for fun). */
+  /** A checked wrong guess. Counts only before the first solve. */
   miss(id: string) {
     const r = this.rec(id);
-    if (r.award !== undefined) return;
-    this.p.cases[id] = { ...r, misses: r.misses + 1 };
+    if (r.stars !== undefined) return;
+    this.p.levels[id] = { ...r, misses: r.misses + 1 };
     this.save();
   }
 
-  startGuided(id: string) {
+  show(id: string) {
     const r = this.rec(id);
-    if (r.award !== undefined || r.guided) return;
-    this.p.cases[id] = { ...r, guided: true };
+    if (r.stars !== undefined || r.shown) return;
+    this.p.levels[id] = { ...r, shown: true };
     this.save();
   }
 
-  /** A confirmed right answer. Returns the coins awarded now: 0 if this case already paid out. */
-  solve(id: string): number {
+  /**
+   * A checked right answer. `play` describes this attempt (misses and "Show me" this time), so a replay can
+   * raise the stars. Returns the stars for this attempt, whether it was the first solve, and the saved best.
+   */
+  solve(id: string, play: { misses: number; shown: boolean }): { stars: 1 | 2 | 3; first: boolean; best: 1 | 2 | 3 } {
     const r = this.rec(id);
-    if (r.award !== undefined) return 0;
-    const award: 1 | 2 | 3 = r.guided ? 1 : r.misses > 0 ? 2 : 3;
-    this.p.cases[id] = { ...r, award };
-    this.save();
-    return award;
+    const first = r.stars === undefined;
+    const stars = first ? starsFor(r.misses, r.shown) : starsFor(play.misses, play.shown);
+    const best = Math.max(stars, r.stars ?? 0) as 1 | 2 | 3;
+    if (best !== r.stars) {
+      this.p.levels[id] = { ...r, stars: best };
+      this.save();
+    }
+    return { stars, first, best };
   }
 }
