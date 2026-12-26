@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { DPR, heroKey, persist, player, playerName, save, vibrate } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
-import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
+import { addStars, backdrop, clearScene, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
 import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { track } from "../track";
 import { EPISODES, MOOD_EMOJI, SIZE_ITEMS, UNITS, fill, unitOf, type Beat, type Choice, type Episode, type Mood, type PickQ, type Prop, type SortItem } from "../stories";
@@ -100,7 +100,7 @@ export class Stories extends Phaser.Scene {
     this.tok++;
     this.tweens.killAll();
     this.time.removeAllEvents();
-    this.children.removeAll(true);
+    clearScene(this);
     this.actors = {};
     this.propObjs = [];
     this.curtains = [];
