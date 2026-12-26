@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { AGE_LABEL, DPR, FONT, awardCount, cleanName, heroKey, persist, playerName, progressOf, save, vibrate, type Age } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
-import { backdrop, label, panel, roundButton, starPill, unit } from "../kit";
+import { backdrop, clearScene, label, panel, roundButton, starPill, unit } from "../kit";
 import { EPISODES } from "../stories";
 import { playing, stopPlaying, track } from "../track";
 import { isClueOpen, isClueRoute, openClueClub } from "../clue/app";
@@ -121,7 +121,7 @@ export class Hub extends Phaser.Scene {
 
   private build() {
     this.tweens.killAll();
-    this.children.removeAll(true);
+    clearScene(this);
     const W = this.scale.width, H = this.scale.height;
     this.cameras.main.setSize(W, H);
     const u = (this.u = unit(this));

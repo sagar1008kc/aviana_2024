@@ -188,3 +188,49 @@ test("little learners awards: a sample first, then a printable award once earned
   await page.getByLabel(/Name on the award/).fill("Aviyan");
   await expect(cert.getByText("Aviyan", { exact: true })).toBeVisible();
 });
+
+test("Little Learners: redrawing after a resize does not leave the old screen behind in memory", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  type G = { textures: { list: object }; scene: { isActive(k: string): boolean; getScene(k: string): { children: { list: unknown[] } }; getScenes(a: boolean): { scene: { key: string } }[]; stop(k: string): void; start(k: string): void } };
+  type W = Window & { __game?: G };
+  await page.goto("/little-learners/");
+  await page.evaluate(() => localStorage.setItem("avianaa-little-learners-v1", JSON.stringify({
+    stars: 0, quests: 0, music: false, age: "big", played: {}, progress: {}, player: { kind: "girl", name: "Aviana" },
+  })));
+  await page.reload();
+  await page.waitForFunction(() => !!(window as W).__game?.scene.isActive("Hub"), undefined, { timeout: 30_000 });
+  const vp = page.viewportSize()!;
+  const counts = () => page.evaluate(() => {
+    const g = (window as W).__game!;
+    const key = g.scene.getScenes(true)[0].scene.key;
+    return { textures: Object.keys(g.textures.list).length, objects: g.scene.getScene(key).children.list.length };
+  });
+  // Resize back and forth; the screen redraws each time. Only textures alive before the loop may remain.
+  const wobble = async () => {
+    for (let i = 0; i < 20; i++) {
+      await page.setViewportSize({ width: vp.width + (i % 2 ? 0 : 40), height: vp.height - (i % 2 ? 0 : 30) });
+      await page.waitForTimeout(60);
+    }
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(300);
+  };
+  for (const key of ["Hub", "Orchard", "Stories"]) {
+    if (key !== "Hub") {
+      await page.evaluate((k) => {
+        const g = (window as W).__game!;
+        for (const s of g.scene.getScenes(true)) g.scene.stop(s.scene.key);
+        g.scene.start(k);
+      }, key);
+      await page.waitForFunction((k) => (window as W).__game!.scene.isActive(k), key);
+      await page.waitForTimeout(500);
+    }
+    await wobble(); // the first redraws can load a few shared pictures once
+    const before = await counts();
+    await wobble();
+    const after = await counts();
+    expect(after.textures, `${key} textures`).toBeLessThanOrEqual(before.textures + 2);
+    expect(after.objects, `${key} objects`).toBeLessThanOrEqual(before.objects + 5);
+  }
+  expect(errors).toEqual([]);
+});

@@ -3,7 +3,7 @@ import { DPR, MAX_LEVEL, ROUNDS_PER_LEVEL, persist, playerName, progressOf, reco
 import { readAloud, setMusic, sfx, speak, unlockAudio } from "../audio";
 import { track } from "../track";
 import { PATHS, levelName } from "../paths";
-import { addStars, backdrop, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
+import { addStars, backdrop, clearScene, confetti, goHome, label, panel, roundButton, sparkles, starPill, unit } from "../kit";
 
 export interface Area {
   x: number;
@@ -92,7 +92,7 @@ export abstract class MiniGame extends Phaser.Scene {
   private rebuild() {
     this.gen++;
     this.tweens.killAll();
-    this.children.removeAll(true);
+    clearScene(this);
     this.W = this.scale.width;
     this.H = this.scale.height;
     this.cameras.main.setSize(this.W, this.H);

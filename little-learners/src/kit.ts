@@ -12,6 +12,15 @@ export function unit(scene: Phaser.Scene) {
   return DPR * Phaser.Math.Clamp(Math.min(w, h) / DPR / 520, 0.72, 1.25);
 }
 
+/**
+ * Destroys everything on a scene's display list, before the scene draws itself again (after a resize, for example).
+ * Phaser's `children.removeAll(true)` only takes objects off the list: they stay alive, and every Text and TileSprite
+ * keeps its own texture, so each redraw used to leave the whole previous screen behind in memory.
+ */
+export function clearScene(scene: Phaser.Scene) {
+  for (const o of scene.children.list.slice()) o.destroy();
+}
+
 export function label(scene: Phaser.Scene, x: number, y: number, s: string, size: number, color = "#263238", extra: Phaser.Types.GameObjects.Text.TextStyle = {}) {
   return scene.add.text(x, y, s, { fontFamily: FONT, fontSize: `${Math.round(size)}px`, color, fontStyle: "600", ...extra });
 }
