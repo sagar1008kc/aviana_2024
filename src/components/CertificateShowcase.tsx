@@ -4,9 +4,14 @@ import { Icon } from "@/components/Icon";
 import { certificateSummary } from "@/content/certificates";
 
 /** Sample certificates made out to "Your Name", to show children what they can earn. */
-const CTAS = { quest: { label: "Take a level test", href: "/quest/" }, powers: { label: "Start earning badges", href: "/powers/" } };
+type Kind = "quest" | "powers" | "little";
+const CTAS: Record<Kind, { label: string; href: string }> = {
+  quest: { label: "Take a level test", href: "/quest/" },
+  powers: { label: "Start earning badges", href: "/powers/" },
+  little: { label: "Play Little Learners", href: "/little-learners/" },
+};
 
-const DEMOS: Record<"quest" | "powers", CertificateProps> = {
+const DEMOS: Record<Kind, CertificateProps> = {
   quest: {
     color: "grape",
     heading: "Certificate of Achievement",
@@ -33,10 +38,23 @@ const DEMOS: Record<"quest" | "powers", CertificateProps> = {
     seal: { ring: "SUPERPOWER", center: "CHAMPION" },
     footer: "Avianaa Superpower Academy • a learning celebration, not an official record.",
   },
+  little: {
+    color: "leaf",
+    heading: "Little Learners Award",
+    awardedLine: "This award is proudly given to",
+    name: "Your Name",
+    forLine: "for finishing Level 2 of",
+    title: "🍎 Apple Orchard",
+    summary: "Counted apples into the basket, said how many there are, and added a few more or took some away.",
+    left: { label: "Levels played", value: "2 levels" },
+    right: { label: "Award date", value: "Today!" },
+    seal: { ring: "LITTLE LEARNERS", center: "LEVEL 2", sub: "APPLES" },
+    footer: "Avianaa Little Learners • a learning celebration, not an official record.",
+  },
 };
 
 /** A certificate in a gold picture frame with a "SAMPLE" ribbon. */
-export function FramedDemo({ kind, tilt = 0 }: { kind: "quest" | "powers"; tilt?: number }) {
+export function FramedDemo({ kind, tilt = 0 }: { kind: Kind; tilt?: number }) {
   const cert = DEMOS[kind];
   return (
     <figure className="relative" style={{ transform: `rotate(${tilt}deg)` }}>
@@ -46,12 +64,12 @@ export function FramedDemo({ kind, tilt = 0 }: { kind: "quest" | "powers"; tilt?
         </div>
       </div>
       <span className="absolute -right-2 -top-3 rotate-6 rounded-full border-2 border-ink bg-coral-700 px-3 py-1 font-display text-sm font-bold text-white shadow-pop-sm">SAMPLE</span>
-      <figcaption className="sr-only">Sample {kind === "quest" ? "Level 1 Mathematics certificate" : "Superpower Champion certificate"} made out to &ldquo;Your Name&rdquo;.</figcaption>
+      <figcaption className="sr-only">Sample {kind === "quest" ? "Level 1 Mathematics certificate" : kind === "powers" ? "Superpower Champion certificate" : "Little Learners award"} made out to &ldquo;Your Name&rdquo;.</figcaption>
     </figure>
   );
 }
 
-export function CertificateShowcase({ kinds = ["quest", "powers"], className = "" }: { kinds?: ("quest" | "powers")[]; className?: string }) {
+export function CertificateShowcase({ kinds = ["quest", "powers"], className = "" }: { kinds?: Kind[]; className?: string }) {
   const both = kinds.length > 1;
   return (
     <section aria-labelledby="certify-h" className={`card relative overflow-hidden bg-gradient-to-br from-sun-100 via-white to-grape-50 p-5 sm:p-8 ${className}`}>
@@ -64,6 +82,7 @@ export function CertificateShowcase({ kinds = ["quest", "powers"], className = "
           <p className={`mt-2 text-lg font-semibold text-ink-soft ${both ? "mx-auto max-w-2xl" : ""}`}>
             {kinds.includes("quest") && "Pass a level test to earn a certificate with your name, your score and what you learned. "}
             {kinds.includes("powers") && "Earn all 18 Superpower badges to become a Champion. "}
+            {kinds.includes("little") && "Finish two levels of a Little Learners game to earn an award. "}
             Print it, hang it up and show everyone!
           </p>
           <div className={`mt-4 flex flex-wrap gap-2 ${both ? "justify-center" : ""}`}>

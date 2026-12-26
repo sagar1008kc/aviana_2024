@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { AGE_LABEL, DPR, FONT, cleanName, heroKey, persist, playerName, progressOf, save, vibrate, type Age } from "../config";
+import { AGE_LABEL, DPR, FONT, awardCount, cleanName, heroKey, persist, playerName, progressOf, save, vibrate, type Age } from "../config";
 import { setMusic, sfx, speak, unlockAudio } from "../audio";
 import { backdrop, label, panel, roundButton, starPill, unit } from "../kit";
 import { EPISODES } from "../stories";
@@ -476,6 +476,7 @@ export class Hub extends Phaser.Scene {
     g.fillStyle(0x000000, 0.1).fillRoundedRect(-bw / 2, -bh / 2 + 4 * u, bw, bh, bh / 2);
     g.fillStyle(save.age === "big" ? 0x1e88e5 : 0x22b573, 1).fillRoundedRect(-bw / 2, -bh / 2, bw, bh, bh / 2);
     chip.add([g, txt]).setSize(bw, bh).setInteractive({ useHandCursor: true });
+    const row: [Phaser.GameObjects.Container, number][] = [[chip, bw]];
     chip.on("pointerdown", () => {
       stage = "age";
       sfx.pop();
@@ -504,14 +505,35 @@ export class Hub extends Phaser.Scene {
         speak(ASK_PLAYER);
         this.build();
       });
-      // Age chip on the left, player chip on the right, centred together.
-      const both = bw + 12 * u + pw;
-      chip.setX(W / 2 - both / 2 + bw / 2);
-      pc.setX(W / 2 + both / 2 - pw / 2);
-      if (both > W - 2 * m) {
-        const k = (W - 2 * m) / both;
-        chip.setScale(k).setX(W / 2 - (both * k) / 2 + (bw * k) / 2);
-        pc.setScale(k).setX(W / 2 + (both * k) / 2 - (pw * k) / 2);
+      row.push([pc, pw]);
+    }
+    // Awards: opens the printable Little Learners certificates on the main site.
+    {
+      const n = awardCount();
+      const ac = this.add.container(0, sy).setDepth(6).setName("awards");
+      const at = label(this, 0, 0, n ? `🏅 Awards · ${n}` : "🏅 Awards", 20 * u, "#5d4037").setOrigin(0.5);
+      const aw = at.width + 36 * u;
+      const ag = this.add.graphics();
+      ag.fillStyle(0x000000, 0.1).fillRoundedRect(-aw / 2, -bh / 2 + 4 * u, aw, bh, bh / 2);
+      ag.fillStyle(0xffd54f, 1).fillRoundedRect(-aw / 2, -bh / 2, aw, bh, bh / 2);
+      ag.lineStyle(3 * u, 0xffa000, 1).strokeRoundedRect(-aw / 2, -bh / 2, aw, bh, bh / 2);
+      ac.add([ag, at]).setSize(aw, bh).setInteractive({ useHandCursor: true });
+      ac.on("pointerdown", () => {
+        sfx.pop();
+        track("ll_awards_open", { age: save.age, awards: n });
+        window.location.href = "/certificates/little-learners/";
+      });
+      row.push([ac, aw]);
+    }
+    // Lay the chips out in one centred row, shrinking them together if the screen is narrow.
+    {
+      const gap = 12 * u;
+      const total = row.reduce((a, [, w]) => a + w, 0) + gap * (row.length - 1);
+      const k = Math.min(1, (W - 2 * m) / total);
+      let x = W / 2 - (total * k) / 2;
+      for (const [c, w] of row) {
+        c.setScale(k).setX(x + (w * k) / 2);
+        x += (w + gap) * k;
       }
     }
 

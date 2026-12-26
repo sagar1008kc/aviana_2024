@@ -138,7 +138,7 @@ export default function Home() {
         <div className="relative min-w-0 flex-1">
           <p className="font-display text-sm font-bold tracking-wide text-ink">AGES 3–10 · PLAY & LEARN</p>
           <h2 className="mt-1 text-3xl font-bold text-ink">Little Learners</h2>
-          <p className="mt-1 font-semibold text-ink">Bubble letters, apple maths, clocks, spelling and the Magic Meadow, plus Brave Heart Theater stories about feelings and friends.</p>
+          <p className="mt-1 font-semibold text-ink">Bubble letters, apple maths, clocks, spelling and the Magic Meadow, plus Brave Heart Theater stories about feelings and friends. Finish two levels of a game to earn a printable award! 🏅</p>
           <span className="btn btn-sun btn-sm mt-3">Let&apos;s play <Icon name="arrowRight" size={18} /></span>
         </div>
         <ul className="relative grid grid-cols-4 gap-2 sm:w-80" aria-hidden="true">
