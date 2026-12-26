@@ -23,23 +23,32 @@ and linked from the site header.
     (waiting for green), and quick "which is the respectful / honest / growth-mindset choice?" questions.
   - The stories are plain data in `src/stories.ts`; `{N}` and `{he}`/`{his}`/`{him}`/`{self}` are filled with the player's
     name and explorer.
-- **Clue Club** (Big, 6–10; written for ages 8–10): "Explore ten mysteries. Zoom in, compare clues, and see what you can
-  figure out." Ten illustrated cases from easy to hard (kite photo, footprint, school play, lunch bags, book gap, puppet
-  shadow, greenhouse pipes, museum delivery, robot program, festival lantern).
-  - It is an HTML screen over the canvas (real buttons, keyboard and screen readers), opened from its card in the catalog.
-    Links: `/little-learners/#clue-club/case-1` … `case-10` and `#clue-club/casebook`. Direct links, refresh and browser
-    Back work; Back or "← Little Learners" returns to the games. While it is open the Phaser loop sleeps and its keyboard
-    is off.
-  - Loop: inspect freely (close-ups with captions, clues pinned in a notebook, a free hint), choose a candidate (change
-    your mind freely), and only **Check my answer** spends an attempt. A miss explains the specific mismatch; after two
-    misses "Show me the clues" walks through the comparison. Success shows the decisive evidence and waits for Next.
-  - Coins: 3 first try, 2 after a miss, 1 after "Show me the clues"; paid once per case (30 for a clean run). After case
-    10 the casebook shows ten stamps, the total and replay buttons. Coins are separate from the meadow stars.
-  - Files: `src/clue/cases.ts` (case data, pipe map, robot program and the checks; captions, drawings and answers all come
-    from it), `src/clue/art.ts` (SVG drawings), `src/clue/progress.ts` (saved record `avianaa-clue-club-v1`: current case,
-    misses, guided, award; coins are worked out from the awards), `src/clue/app.ts` and `clue.css` (the screen).
-  - Tests: `tests/unit/clue-club.test.ts` (one solution per case, pipe connectivity, robot end tile, scoring) and
-    `tests/e2e/clue-club.spec.ts`.
+- **Clue Club** (Big, 6–10; written for ages 8–12): visual detective riddles. Each level is one illustrated scene,
+  a bold question ("Who ate the cookies?", "Who is lying about the rain?") and 4–5 numbered suspects. One small detail
+  in the picture gives the culprit away; the others are innocent, often with a tempting red herring.
+  - 15 levels in three tiers that open one after another: **Rookie** (one big clue: crumbs, a puddle, blue paint,
+    muddy paws, shin guards), **Detective** (small details: a hamster peeking from a hood, a bite mark with a gap, pollen,
+    one lost mitten, an upside-down book) and **Master** (several clues that must all match, and stories that don't fit
+    the picture: crutch prints in the sand, a "rain-soaked" walker who is bone dry, tall + floury hands, glitter +
+    striped ribbon, gold dust + wet shoes + height). Kid-safe stories only; all art is original SVG drawn in code.
+  - Loop: look (🔍 magnifier, tap/drag or arrow keys), read the free 💡 hint if needed, pick a suspect (in the picture,
+    with number keys or the name chips) and press **Accuse**. A wrong guess rules that suspect out with a specific
+    reason. After two misses "Show me the answer" is offered. Solving dims the picture and spotlights each clue with a
+    label, explains it, and waits for **Next level**.
+  - Stars: 3 first try, 2 after one miss, 1 after two misses or "Show me". The first solve counts saved misses (leaving
+    and coming back does not reset them); replays can raise the best stars but never lower them. 45 stars in all.
+  - It is an HTML screen over the canvas (real buttons, keyboard and screen readers, with a "Describe the picture" list
+    that names every visible clue), opened from its card in the catalog. Links: `/little-learners/#clue-club` (level map)
+    and `#clue-club/level-1` … `level-15`; a locked level or an old `#clue-club/case-N` link opens the map. Direct links,
+    refresh and browser Back work: Back goes from a level to the map, and from the map back to the games. While it is open
+    the Phaser loop sleeps and its keyboard is off.
+  - Files: `src/clue/people.ts` (characters and dogs drawn from a description; every visible detail is a named feature),
+    `src/clue/rooms.ts` (rooms and clue props), `src/clue/levels.ts` (the 15 levels; `solve()` works the answer out from
+    the features, so a level can't ship with two culprits), `src/clue/scene.ts` (puts a level's picture together and
+    places the spotlight labels), `src/clue/progress.ts` (saved record `avianaa-clue-club-v2`: misses, "Show me", best
+    stars per level), `src/clue/app.ts` and `clue.css` (the screen).
+  - Tests: `tests/unit/clue-club.test.ts` (exactly one culprit per level, every spotlight points at something drawn,
+    labels never overlap, the description names the clue, stars and unlocking) and `tests/e2e/clue-club.spec.ts`.
 - In the **Magic Meadow**, Big explorers also get helping quests: a friend shows a feeling (sad, worried, lonely,
   frustrated, scared…) with a bubble over its head and an arrow at the screen edge pointing the way. Tap the friend and choose
   a kind thing to say; calm a grumpy friend with dragon breathing; or plant flowers to cheer a friend up.
