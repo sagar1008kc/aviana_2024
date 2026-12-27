@@ -1,0 +1,191 @@
+/* Brave Heart Theater films: a cinema-dark frame so the story stays the brightest thing on screen.
+   Controls are big (≥48px), labelled, and every state pairs colour with a mark (✅ / ✋). */
+
+.bh {
+  --plum: #4a148c;
+  --pink: #f06292;
+  --gold: #ffca28;
+  --green: #1b7f4b;
+  --red: #c62828;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 0%, #4a1460 0, #22092e 60%, #14061c 100%);
+  color: #fff;
+  font: 500 16px/1.35 "Fredoka Variable", ui-rounded, system-ui, sans-serif;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  gap: 8px;
+  touch-action: manipulation;
+}
+.bh *, .bh *::before, .bh *::after { box-sizing: border-box; }
+.bh h2, .bh p { margin: 0; }
+:where(.bh) button { font: inherit; color: inherit; cursor: pointer; }
+.bh :focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+.bh [hidden] { display: none !important; }
+
+.bh-top { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.bh-title { flex: 1; min-width: 0; font-size: clamp(17px, 2.6vw, 24px); font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bh-title small { font-size: 0.68em; font-weight: 500; color: #f8bbd0; margin-left: 6px; }
+.bh-part { font-size: 14px; color: #e1bee7; background: rgba(255, 255, 255, 0.1); border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
+
+.bh-btn {
+  min-width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 20px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 10px;
+}
+.bh-btn:active { transform: scale(0.95); }
+@media (hover: hover) { .bh-btn:hover { background: rgba(255, 255, 255, 0.2); } }
+.bh-close { background: #fff; color: var(--plum); border-color: #fff; font-size: 22px; }
+.bh-cc { font-size: 15px; letter-spacing: 0.04em; }
+.bh-cc[aria-pressed="true"] { background: var(--gold); color: #3e2700; border-color: var(--gold); }
+
+.bh-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.bh-video {
+  display: block;
+  width: min(100cqw, 100cqh * 16 / 9);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 0 0 0 4px rgba(255, 202, 40, 0.5), 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+.bh-fs .bh-video { border-radius: 0; box-shadow: none; }
+
+.bh-big {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: rgba(240, 98, 146, 0.92);
+  font-size: 40px;
+  padding-left: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Captions: big, high-contrast, near the bottom of the picture. */
+.bh-cap {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  width: min(92%, 900px);
+  text-align: center;
+  font-size: clamp(16px, 2.5vw, 26px);
+  line-height: 1.3;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(20, 6, 28, 0.82);
+  border-radius: 12px;
+  padding: 8px 14px;
+  pointer-events: none;
+}
+
+/* The choice, over the paused last picture of part one. */
+.bh-choice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(20, 6, 28, 0.55);
+  overflow-y: auto;
+}
+.bh-choice > * { width: min(100%, 640px); flex: none; }
+.bh-choice > :first-child { margin-top: auto; }
+.bh-choice > :last-child { margin-bottom: auto; }
+.bh-ask {
+  background: #fff8e1;
+  color: var(--plum);
+  border: 4px solid var(--gold);
+  border-radius: 20px;
+  padding: 12px 16px;
+  font-size: clamp(19px, 3vw, 28px);
+  text-align: center;
+  line-height: 1.25;
+}
+.bh-hint { text-align: center; color: #f3e5f5; font-size: 15px; }
+.bh-opts { display: grid; gap: 10px; }
+.bh-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  text-align: left;
+  background: #fff;
+  color: #263238;
+  border: 3px solid #ce93d8;
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: clamp(16px, 2.3vw, 20px);
+  font-weight: 600;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+}
+.bh-n {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #7b1fa2;
+  color: #fff;
+  font-size: 18px;
+}
+.bh-ot { flex: 1; }
+.bh-mark { flex: none; font-size: 24px; }
+.bh-opt.good { border-color: var(--green); background: #e8f5e9; }
+.bh-opt.wrong { border-color: #b0bec5; background: #eceff1; color: #546e7a; box-shadow: none; }
+.bh-why { min-height: 1.4em; text-align: center; font-size: clamp(16px, 2.3vw, 20px); font-weight: 600; }
+.bh-why.good { color: #b9f6ca; }
+.bh-why.wrong { color: #ffe082; }
+.bh-link { justify-self: center; width: auto !important; background: none; border: 0; color: #e1bee7; text-decoration: underline; min-height: 44px; padding: 0 12px; }
+
+.bh-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.bh-time { font-variant-numeric: tabular-nums; font-size: 14px; color: #e1bee7; min-width: 2.6em; text-align: center; }
+.bh-seek { flex: 1; min-width: 60px; height: 44px; accent-color: var(--pink); background: transparent; }
+
+@media (max-width: 520px) {
+  .bh-time { display: none; }
+  .bh-part { display: none; }
+  .bh-big { width: 76px; height: 76px; font-size: 32px; }
+}
+/* Phones held sideways: give the picture every pixel. */
+@media (max-height: 480px) {
+  .bh { gap: 4px; }
+  .bh-top { min-height: 44px; }
+  .bh-btn { height: 44px; min-width: 44px; }
+  .bh-hint { display: none; }
+  .bh-opt { min-height: 48px; padding: 4px 10px; }
+  .bh-ask { padding: 6px 12px; }
+  .bh-cap { font-size: 15px; bottom: 2%; padding: 4px 10px; width: min(80%, 700px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bh-btn:active { transform: none; }
+}

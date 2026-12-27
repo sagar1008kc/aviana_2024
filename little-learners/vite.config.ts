@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 // copies it into ./out with everything else (see the root "prebuild" script).
 export default defineConfig({
   base: "/little-learners/",
-  publicDir: false,
+  publicDir: "public", // story videos (public/stories, made by tools/film)
   server: { fs: { allow: [".."] } }, // the Avianaa logo is imported from ../public/brand
   build: {
     target: "es2020",

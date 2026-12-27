@@ -11,10 +11,33 @@ and linked from the site header.
   by name ("Level up, Aviana!").
 - Seven games: Magic Meadow, Bubble Letters, Apple Orchard, Memory Match, Spell It, Shape Patterns and Tick Tock Time,
   plus **Brave Heart Theater** and **Clue Club** for Big explorers only.
-- **Brave Heart Theater** (Big, 6–10): ten short animated stories about feelings and good choices, starring the
-  player's own explorer and the meadow animals on a little curtain stage, with spoken narration and captions
-  (pause, replay, skip). Each story stops for a choice ("What should Aviana do?"): a poor choice is gently explained,
-  a good one continues the story. Each ends with a lesson to remember and a practice game:
+- **Brave Heart Theater** (Big, 6–10): sixteen short stories about feelings and good choices, each one a **narrated
+  video** with real human-style voices: a narrator plus one voice per character (Sam, Gigi the Goat, Dot the Duck, Dad…).
+  The videos star made-up characters only: the hero is **Sagana** (she/her), never the child's own name.
+  - Each story has two parts. Part 1 stops at the choice ("What should Sagana do?"). The child picks an answer and hears
+    why it is or isn't a good choice; a poor choice is gently explained and they try again; the good choice plays part 2.
+    Then comes a lesson to remember and a practice game on the stage.
+  - The player (`src/film/player.ts`, `film.css`) is an HTML screen over the sleeping canvas: play/pause (tap the
+    picture, Space or K), back 5 s and ←/→, a scrubber, large captions (CC or C, on by default and remembered), full screen
+    (F; on iPhone the video's own full screen with its captions), ✕ or Esc back to the stories, and number keys for the
+    choice. The background music is silenced while a video plays. If a browser can't play the video, the story is acted
+    out live on the stage instead (the animated version below, which uses the player's own name).
+  - The videos are in `public/stories/` (about 1 MB a story: `<id>-1.mp4`, `<id>-2.mp4`, `.vtt` captions, a `.jpg`
+    poster and `<id>-why-<n>.mp3` for each choice). They are made offline from the story data by `tools/film`, with no
+    online service and nothing sent anywhere:
+    1. `npx vite-node little-learners/tools/film/print-script.ts > WORK/script.json`: the narration script
+       (`tools/film/script.ts` splits each line into narration and quotes and picks who is speaking).
+    2. `python little-learners/tools/film/narrate.py WORK/script.json WORK/audio --model kokoro-v1.0.onnx --voices voices-v1.0.bin`
+       records the voices with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), an open-source (Apache-2.0)
+       speech model that runs on the computer (`pip install kokoro-onnx soundfile`).
+    3. Build and serve the site, then `node little-learners/tools/film/render.cjs --url http://localhost:4173/little-learners/ --work WORK --out little-learners/public/stories`
+       (add `--only tower,swim` for some stories). It opens the Theater in film mode in headless Chromium, steps the game
+       one frame at a time in time with the voices (so the animation is smooth and matches the words), and ffmpeg makes
+       the MP4 (H.264, 960×540) and the choice sounds. Set `CHROME=/path/to/chrome` to use an installed Chrome.
+  - Tests: `tests/unit/brave-heart-film.test.ts` (made-up names only, every quote in the right voice, captions match the
+    words) and `tests/e2e/brave-heart-film.spec.ts` (files present, choice → part 2 → lesson, keyboard, small screens).
+  - The **animated version** (the fallback, and `startEpisode(i, true)` in tests): the player's own explorer and the
+    meadow animals on a little curtain stage, with spoken narration and captions (pause, replay, skip).
   - The Tumbling Tower (anger: Stop · Breathe · Think · Talk), The Rainy Picnic (staying flexible: big or little problem?),
     Wait for It! (self-control: first wait, then treat), Whole Body Listening (respect), The Big Race (being a good sport),
     Oops, I'm Sorry (honesty), Tricky Shoelaces (never give up: "I can't do it… yet!"), The New Friend (kindness),
