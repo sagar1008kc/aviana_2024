@@ -1,6 +1,7 @@
 "use client";
 
 import { CertificateShowcase } from "@/components/CertificateShowcase";
+import { DailyChallengeCard } from "@/components/DailyChallenge";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -41,6 +42,8 @@ export function QuestHome() {
           <Quizzy mood="cheer" size={170} className="hidden shrink-0 animate-float sm:block" title="Quizzy cheering you on" />
         </div>
       </section>
+
+      <DailyChallengeCard className="sm:max-w-md" />
 
       {resumable.length > 0 && (
         <section aria-labelledby="resume-h">
