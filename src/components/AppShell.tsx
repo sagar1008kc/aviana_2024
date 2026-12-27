@@ -7,32 +7,36 @@ import { loadAnalytics } from "@/lib/analytics";
 import { Logo } from "./Brand";
 import { Icon } from "./Icon";
 import { applyPreferences, readPreferences } from "@/lib/preferences";
-import { getProfile } from "@/lib/db";
-import { dailyChallengeTarget } from "@/lib/quest";
 
 interface NavItem { href: string; label: string; icon: string }
 
 /** Little Learners (ages 3–10): the Phaser games built from little-learners/ into /little-learners/. */
 const LITTLE_LEARNERS_HREF = "/little-learners/";
 
-/** Bottom bar on phones (Little Learners and More sit in the phone header). */
-const MOBILE: NavItem[] = [
+/**
+ * Navigation, the same plan on every screen:
+ * Little Learners is what children love most, so it comes first on large
+ * screens and is the big round button in the middle of the phone bar.
+ */
+const DESKTOP: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/quest/", label: "Quest", icon: "quest" },
   { href: "/powers/", label: "Powers", icon: "shield" },
   { href: "/games/", label: "Games", icon: "gamepad" },
   { href: "/books/", label: "Books", icon: "book" },
 ];
-/** Top bar on large screens (Little Learners and More follow these). */
-const DESKTOP = MOBILE;
-/** The More menu, the same on every screen size. */
+/** Phone bottom bar: two items, the Little Learners button, two items. */
+const MOBILE_LEFT: NavItem[] = [DESKTOP[0], DESKTOP[1]];
+const MOBILE_RIGHT: NavItem[] = [DESKTOP[3], DESKTOP[2]];
+/** The More menu. Phones also list Books here (their bar has room for five). */
 const MORE: NavItem[] = [
-  { href: "/learn/", label: "Learning Lab", icon: "learn" },
-  { href: "/tools/", label: "Tools", icon: "tools" },
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
-  { href: "/diary/", label: "My Diary", icon: "diary" },
+  { href: "/learn/", label: "Learning Lab", icon: "learn" },
   { href: "/progress/", label: "My Progress", icon: "progress" },
+  { href: "/diary/", label: "My Diary", icon: "diary" },
+  { href: "/tools/", label: "Tools", icon: "tools" },
 ];
+const MORE_PHONE: NavItem[] = [DESKTOP[4], ...MORE];
 
 /**
  * Paint-splash highlight for the active navigation item: a light-blue blob
@@ -56,33 +60,6 @@ function PaintBlob({ seed, className = "" }: { seed: number; className?: string 
       <path d={BLOBS[seed % BLOBS.length]} fill="currentColor" />
       <path d={BLOBS[seed % BLOBS.length]} fill="none" stroke="#3AA8F5" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="10 6 2 6" vectorEffect="non-scaling-stroke" />
     </svg>
-  );
-}
-
-/** Daily Challenge link target: 5 quick questions at the child's usual level. */
-function useDailyHref() {
-  const [href, setHref] = useState("/quest/");
-  useEffect(() => {
-    getProfile().then((p) => {
-      const t = dailyChallengeTarget(p.homeGrade);
-      if (t) setHref(`/quest/play/?new=daily&subject=${t.subject}&grade=${t.grade}`);
-    }, () => {});
-  }, []);
-  return href;
-}
-
-/** Floating Daily Challenge button, bottom-right on every screen size. The label shows only where it fits in the side margin, so it never covers cards. */
-function DailyChallengeFab() {
-  const href = useDailyHref();
-  return (
-    <Link href={href} aria-label="Daily Challenge"
-      className="no-print group fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-3 z-30 flex items-center gap-2 rounded-full border-2 border-ink bg-sun-500 p-1.5 shadow-pop transition hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none lg:bottom-6 lg:right-6 2xl:pr-5">
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-white/70">
-        <Icon name="star" size={28} className="animate-twinkle text-ink" />
-      </span>
-      <span className="hidden font-display text-lg font-semibold text-ink 2xl:inline" aria-hidden="true">Daily Challenge</span>
-      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full border-2 border-ink bg-coral-600 px-1.5 text-[11px] font-extrabold uppercase leading-4 text-white 2xl:hidden" aria-hidden="true">Daily</span>
-    </Link>
   );
 }
 
@@ -116,23 +93,23 @@ function LittleLearnersBadge({ size = 28 }: { size?: number }) {
  * name. It is a separate static page, so it is a plain link (full page load),
  * not a Next route.
  */
-const SHIMMER = "animate-shimmer bg-[linear-gradient(90deg,#2E7F28_0%,#2E7F28_35%,#0B8A6C_45%,#B57A00_50%,#0B8A6C_55%,#2E7F28_65%,#2E7F28_100%)] bg-[length:250%_100%] bg-clip-text text-transparent";
 
-function LittleLearnersNavItem({ variant }: { variant: "header" | "top" }) {
-  if (variant === "header") {
+function LittleLearnersNavItem({ variant }: { variant: "bar" | "top" }) {
+  if (variant === "bar") {
     return (
-      <a href={LITTLE_LEARNERS_HREF}
-        className="ml-auto flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-1 py-1 font-display text-base font-semibold min-[380px]:gap-2 min-[380px]:text-lg lg:hidden">
-        <LittleLearnersBadge size={28} />
-        <span className={SHIMMER}>Little Learners</span>
+      <a href={LITTLE_LEARNERS_HREF} className="group flex min-h-16 flex-col items-center justify-end gap-0.5 pb-1.5 text-[12px] font-extrabold leading-[1.1] text-leaf-700">
+        <span className="-mt-7 grid h-[60px] w-[60px] place-items-center rounded-full border-2 border-ink bg-gradient-to-br from-sun-200 to-sun-500 shadow-pop transition-transform group-active:translate-y-[2px] group-active:shadow-none">
+          <span className="transition-transform group-hover:animate-wiggle"><LittleLearnersBadge size={38} /></span>
+        </span>
+        <span className="whitespace-nowrap">Little Learners</span>
       </a>
     );
   }
   return (
     <a href={LITTLE_LEARNERS_HREF}
-      className="group relative isolate flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-2 py-2 font-display text-[17px] font-semibold transition-colors hover:bg-white xl:px-3">
-      <span className="transition-transform group-hover:animate-wiggle"><LittleLearnersBadge size={24} /></span>
-      <span className={SHIMMER}>Little Learners</span>
+      className="group relative isolate mx-1 flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border-2 border-ink bg-sun-200 py-1.5 pl-1.5 pr-3 font-display text-[17px] font-semibold text-ink shadow-pop-sm transition hover:-translate-y-0.5 hover:bg-sun-500 active:translate-y-[2px] active:shadow-none xl:pr-4">
+      <span className="transition-transform group-hover:animate-wiggle"><LittleLearnersBadge size={26} /></span>
+      Little Learners
     </a>
   );
 }
@@ -187,6 +164,28 @@ function MoreMenu({ items, pathname, id }: { items: NavItem[]; pathname: string;
   );
 }
 
+function NavLink({ item: n, seed, pathname }: { item: NavItem; seed: number; pathname: string }) {
+  const active = isActive(pathname, n.href);
+  return (
+    <Link href={n.href} aria-current={active ? "page" : undefined}
+      className={`relative isolate flex items-center gap-2 rounded-xl px-2 py-2 font-display text-[17px] font-semibold transition-colors xl:px-3 ${active ? "text-sky-700" : "text-ink-soft hover:bg-white"}`}>
+      {active && <PaintBlob seed={seed} />}
+      <Icon name={n.icon} size={20} />{n.label}
+    </Link>
+  );
+}
+
+function BarLink({ item: n, seed, pathname }: { item: NavItem; seed: number; pathname: string }) {
+  const active = isActive(pathname, n.href);
+  return (
+    <Link href={n.href} aria-current={active ? "page" : undefined}
+      className={`flex min-h-16 flex-col items-center justify-start gap-0.5 px-0 pt-2 text-[12px] font-extrabold leading-[1.1] ${active ? "text-sky-700" : "text-ink-mute"}`}>
+      <span className="relative isolate grid h-8 w-12 place-items-center">{active && <PaintBlob seed={seed} />}<Icon name={n.icon} size={22} /></span>
+      <span className="text-center">{n.label}</span>
+    </Link>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const focus = FOCUS_ROUTES.some((r) => pathname.startsWith(r));
@@ -205,41 +204,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 xl:gap-4">
           <Link href="/" aria-label="Avianaa home" className="flex min-h-11 shrink-0 items-center rounded-xl"><Logo /></Link>
           <nav aria-label="Main" className="ml-2 hidden flex-1 items-center gap-0.5 lg:flex">
-            {DESKTOP.map((n, i) => {
-              const active = isActive(pathname, n.href);
-              return (
-                <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
-                  className={`relative isolate flex items-center gap-2 rounded-xl px-2 py-2 font-display text-[17px] font-semibold transition-colors xl:px-3 ${active ? "text-sky-700" : "text-ink-soft hover:bg-white"}`}>
-                  {active && <PaintBlob seed={i} />}
-                  <Icon name={n.icon} size={20} />{n.label}
-                </Link>
-              );
-            })}
+            <NavLink item={DESKTOP[0]} seed={0} pathname={pathname} />
             <LittleLearnersNavItem variant="top" />
+            {DESKTOP.slice(1).map((n, i) => <NavLink key={n.href} item={n} seed={i + 1} pathname={pathname} />)}
             <MoreMenu items={MORE} pathname={pathname} id="more-top" />
           </nav>
-          <LittleLearnersNavItem variant="header" />
-          <div className="lg:hidden"><MoreMenu items={MORE} pathname={pathname} id="more-header" /></div>
+          <div className="ml-auto lg:hidden"><MoreMenu items={MORE_PHONE} pathname={pathname} id="more-header" /></div>
         </div>
       </header>
 
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-5 lg:pb-16">{children}</main>
-      <DailyChallengeFab />
 
       <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-sky-200 bg-white lg:hidden">
         <ul className="mx-auto grid max-w-2xl grid-cols-5">
-          {MOBILE.map((n, i) => {
-            const active = isActive(pathname, n.href);
-            return (
-              <li key={n.href}>
-                <Link href={n.href} aria-current={active ? "page" : undefined}
-                  className={`flex min-h-16 flex-col items-center justify-start pt-2 gap-0.5 px-0 text-[12px] font-extrabold leading-[1.1] ${active ? "text-sky-700" : "text-ink-mute"}`}>
-                  <span className="relative isolate grid h-8 w-12 place-items-center">{active && <PaintBlob seed={i} />}<Icon name={n.icon} size={22} /></span>
-                  <span className="text-center">{n.label}</span>
-                </Link>
-              </li>
-            );
-          })}
+          {MOBILE_LEFT.map((n, i) => <li key={n.href}><BarLink item={n} seed={i} pathname={pathname} /></li>)}
+          <li><LittleLearnersNavItem variant="bar" /></li>
+          {MOBILE_RIGHT.map((n, i) => <li key={n.href}><BarLink item={n} seed={i + 3} pathname={pathname} /></li>)}
         </ul>
       </nav>
 

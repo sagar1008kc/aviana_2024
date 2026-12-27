@@ -54,7 +54,7 @@ const DEMOS: Record<Kind, CertificateProps> = {
 };
 
 /** A certificate in a gold picture frame with a "SAMPLE" ribbon. */
-export function FramedDemo({ kind, tilt = 0 }: { kind: Kind; tilt?: number }) {
+export function FramedDemo({ kind, tilt = 0, ribbon = true }: { kind: Kind; tilt?: number; ribbon?: boolean }) {
   const cert = DEMOS[kind];
   return (
     <figure className="relative" style={{ transform: `rotate(${tilt}deg)` }}>
@@ -63,13 +63,43 @@ export function FramedDemo({ kind, tilt = 0 }: { kind: Kind; tilt?: number }) {
           <div aria-hidden="true" className="pointer-events-none select-none"><Certificate {...cert} /></div>
         </div>
       </div>
-      <span className="absolute -right-2 -top-3 rotate-6 rounded-full border-2 border-ink bg-coral-700 px-3 py-1 font-display text-sm font-bold text-white shadow-pop-sm">SAMPLE</span>
+      {ribbon && <span className="absolute -right-2 -top-3 rotate-6 rounded-full border-2 border-ink bg-coral-700 px-3 py-1 font-display text-sm font-bold text-white shadow-pop-sm">SAMPLE</span>}
       <figcaption className="sr-only">Sample {kind === "quest" ? "Level 1 Mathematics certificate" : kind === "powers" ? "Superpower Champion certificate" : "Little Learners award"} made out to &ldquo;Your Name&rdquo;.</figcaption>
     </figure>
   );
 }
 
-export function CertificateShowcase({ kinds = ["quest", "powers"], className = "" }: { kinds?: Kind[]; className?: string }) {
+/** Text on one side and three small sample certificates fanned out like cards: for the home page. */
+function CompactShowcase({ className }: { className: string }) {
+  const fan: Kind[] = ["quest", "little", "powers"];
+  return (
+    <section aria-labelledby="certify-h" className={`card relative overflow-hidden bg-gradient-to-br from-sun-100 via-white to-grape-50 p-5 sm:p-7 ${className}`}>
+      <span aria-hidden="true" className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-sun-200/70" />
+      <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <p className="font-display text-sm font-bold tracking-wide text-grape-700">🏅 YOUR NAME COULD BE HERE</p>
+          <h2 id="certify-h" className="mt-1 text-balance text-3xl font-bold">Certify today with Avianaa!</h2>
+          <p className="mt-2 font-semibold text-ink-soft">Finish Little Learners levels, pass a Quest level test or collect all 18 Superpower badges to earn a certificate with your name on it. Print it and show everyone!</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a href={CTAS.little.href} className="btn btn-sm btn-mint">{CTAS.little.label}</a>
+            <Link href={CTAS.quest.href} className="btn btn-sm btn-primary">{CTAS.quest.label}</Link>
+            <Link href={CTAS.powers.href} className="btn btn-sm btn-sun">{CTAS.powers.label}</Link>
+          </div>
+        </div>
+        <div className="flex justify-center px-1 pb-2 pt-4">
+          {fan.map((k, i) => (
+            <div key={k} className={`w-[40%] shrink-0 ${i ? "-ml-[10%]" : ""}`} style={{ zIndex: i === 1 ? 3 : 1, transform: `translateY(${i === 1 ? -6 : 8}px)` }}>
+              <FramedDemo kind={k} tilt={[-7, 0, 7][i]} ribbon={i === 1} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CertificateShowcase({ kinds = ["quest", "powers"], className = "", compact = false }: { kinds?: Kind[]; className?: string; compact?: boolean }) {
+  if (compact) return <CompactShowcase className={className} />;
   const both = kinds.length > 1;
   return (
     <section aria-labelledby="certify-h" className={`card relative overflow-hidden bg-gradient-to-br from-sun-100 via-white to-grape-50 p-5 sm:p-8 ${className}`}>

@@ -2,10 +2,10 @@ import { test, expect } from "@playwright/test";
 
 test("home links to games and books", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Mini Games/ }).click();
+  await page.getByRole("region", { name: "Pick an adventure" }).getByRole("link", { name: /Games/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Ready to play?" })).toBeVisible();
   await page.goto("/");
-  await page.getByRole("link", { name: /Aviana Creation Books/ }).click();
+  await page.getByRole("link", { name: "See all books" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Books for kids and families" })).toBeVisible();
 });
 

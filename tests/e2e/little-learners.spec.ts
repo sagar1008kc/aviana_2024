@@ -1,22 +1,27 @@
 import { test, expect } from "@playwright/test";
 
-test("Little Learners: next to the logo on phones, just before More on desktop; opens its games", async ({ page }, info) => {
+test("Little Learners: first in the top bar on desktop, the big middle button on phones; opens its games", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
 
   await page.goto("/");
-  // The header link (the home page also has Little Learners cards further down).
-  const link = page.getByRole("banner").getByRole("link", { name: "Little Learners" }).filter({ visible: true });
+  // The navigation link (the home page also has a big Little Learners card).
+  const link = page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: "Little Learners" });
   await expect(link).toHaveCount(1);
   if (info.project.name === "mobile") {
-    // In the header, on one line, level with the logo.
-    const logo = await page.getByRole("link", { name: "Avianaa home" }).boundingBox();
-    const box = await link.boundingBox();
-    expect(box!.height).toBeLessThanOrEqual(48);
-    expect(Math.abs((box!.y + box!.height / 2) - (logo!.y + logo!.height / 2))).toBeLessThan(4);
+    // The middle of the five bottom-bar items, raised above the others and big enough for small fingers.
+    const items = page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link");
+    await expect(items).toHaveCount(5);
+    await expect(items.nth(2)).toHaveText(/Little Learners/);
+    const box = (await link.locator("span").first().boundingBox())!; // the round button
+    const home = (await items.nth(0).boundingBox())!;
+    expect(box.y).toBeLessThan(home.y);
+    expect(box.width).toBeGreaterThanOrEqual(56);
   } else {
-    // The last link in the top bar; the More button follows it.
-    await expect(page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link").last()).toHaveText(/Little Learners/);
+    // Straight after Home in the top bar.
+    const links = page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link");
+    await expect(links.nth(0)).toHaveText(/Home/);
+    await expect(links.nth(1)).toHaveText(/Little Learners/);
   }
   await link.click();
 

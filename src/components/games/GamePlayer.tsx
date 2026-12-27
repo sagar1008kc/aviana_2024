@@ -8,6 +8,7 @@ import { Loading } from "@/components/ui";
 
 const loading = () => <Loading label="Loading game…" />;
 const COMPONENTS: Record<string, React.ComponentType> = {
+  chess: dynamic(() => import("./chess/Chess"), { loading, ssr: false }),
   "connect-four": dynamic(() => import("./ConnectFour"), { loading, ssr: false }),
   "picture-sudoku": dynamic(() => import("./PictureSudoku"), { loading, ssr: false }),
   "tic-tac-toe": dynamic(() => import("./TicTacToe"), { loading, ssr: false }),
@@ -35,7 +36,7 @@ export function GamePlayer({ slug }: { slug: string }) {
           <p className="text-ink-soft">{game.blurb}</p>
         </div>
       </header>
-      <section aria-label={`${game.title} game`} className="rounded-blob border-2 border-ink bg-white p-4 shadow-pop sm:p-6">
+      <section aria-label={`${game.title} game`} className={`rounded-blob border-2 border-ink bg-white shadow-pop ${game.wide ? "-mx-2 p-2 sm:mx-0 sm:p-4 lg:p-6" : "p-4 sm:p-6"}`}>
         <Game />
       </section>
       {next && (
