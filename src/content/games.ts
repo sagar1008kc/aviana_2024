@@ -8,9 +8,14 @@ export interface GameInfo {
   tag: string;
   /** Tile colour. */
   color: string;
+  /** Uses the whole page width (big boards). */
+  wide?: boolean;
+  /** Shown as a big banner at the top of the games page. */
+  featured?: boolean;
 }
 
 export const GAMES: GameInfo[] = [
+  { slug: "chess", title: "Chess", blurb: "Beat Robo the computer on a real wooden board. Easy, medium or hard: can you win?", image: "/images/games/chess.webp", tag: "Strategy", color: "bg-sun-100", wide: true, featured: true },
   { slug: "connect-four", title: "Connect Four", blurb: "Drop discs and get four in a row before the computer.", image: "/images/games/connect-four.webp", tag: "Strategy", color: "bg-ocean-100" },
   { slug: "picture-sudoku", title: "Picture Sudoku", blurb: "Fill the grid so every row, column and box has each picture once.", image: "/images/games/picture-sudoku.webp", tag: "Logic", color: "bg-mint-100" },
   { slug: "tic-tac-toe", title: "Tic-Tac-Toe", blurb: "Beat the computer: get three O's in a row.", image: "/images/games/tic-tac-toe.webp", tag: "Strategy", color: "bg-grape-100" },

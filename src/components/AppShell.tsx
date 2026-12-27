@@ -144,6 +144,8 @@ function isActive(pathname: string, href: string) {
 
 /** Routes that need full focus: no navigation chrome at all. */
 const FOCUS_ROUTES = ["/quest/play"];
+/** Full-width boards: the floating Daily button would sit on top of the board's corner squares. */
+const NO_FAB_ROUTES = ["/games/chess"];
 
 /** The More dropdown: in the top navigation on large screens, and in the phone header. */
 function MoreMenu({ items, pathname, id }: { items: NavItem[]; pathname: string; id: string }) {
@@ -224,7 +226,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-5 lg:pb-16">{children}</main>
-      <DailyChallengeFab />
+      {!NO_FAB_ROUTES.some((r) => pathname.startsWith(r)) && <DailyChallengeFab />}
 
       <nav aria-label="Main" className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t-2 border-sky-200 bg-white lg:hidden">
         <ul className="mx-auto grid max-w-2xl grid-cols-5">
