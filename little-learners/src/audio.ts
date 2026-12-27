@@ -281,7 +281,7 @@ export function setMusic(on: boolean) {
   musicOn = on;
   if (!c || !musicGain) return;
   musicGain.gain.cancelScheduledValues(c.currentTime);
-  musicGain.gain.setTargetAtTime(on ? MUSIC_LEVEL : 0, c.currentTime, 0.4);
+  musicGain.gain.setTargetAtTime(on && !held ? MUSIC_LEVEL : 0, c.currentTime, 0.4);
   if (on && musicTimer === null) {
     nextTime = c.currentTime + 0.1;
     musicTimer = window.setInterval(() => {
@@ -300,10 +300,20 @@ export function setMusic(on: boolean) {
   }
 }
 
+let held = false;
+/** Silence the background music while a story video plays (it comes back afterwards if it was on). */
+export function holdMusic(on: boolean) {
+  held = on;
+  const c = ac();
+  if (!c || !musicGain || !musicOn) return;
+  musicGain.gain.cancelScheduledValues(c.currentTime);
+  musicGain.gain.setTargetAtTime(on ? 0 : MUSIC_LEVEL, c.currentTime, 0.2);
+}
+
 /** Duck the music while the voice talks so words are clear. */
 function duck(on: boolean) {
   const c = ac();
-  if (!c || !musicGain || !musicOn) return;
+  if (!c || !musicGain || !musicOn || held) return;
   musicGain.gain.setTargetAtTime(on ? 0.25 : MUSIC_LEVEL, c.currentTime, 0.15);
 }
 

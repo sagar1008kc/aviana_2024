@@ -92,8 +92,9 @@ test("Little Learners: age picker first, then every game opens at every level wi
   // Now the game cards are shown: seven, plus Brave Heart Theater for big explorers.
   await expect.poll(() => page.evaluate(() => (window as W).__game!.scene.getScene("Hub").children.list.filter((o) => o.type === "Container" && o.input && o.width > 100).length)).toBeGreaterThanOrEqual(8);
 
-  // Brave Heart Theater: every story opens; one plays through its choice, lesson and practice to the reward.
-  type St = { mode: string; beat: number; startEpisode(i: number): void; skipBeat(good?: boolean): void; finishPractice(): void; startPractice(): void };
+  // Brave Heart Theater (the animated version; the videos have their own tests): every story opens;
+  // one plays through its choice, lesson and practice to the reward.
+  type St = { mode: string; beat: number; startEpisode(i: number, animated?: boolean): void; skipBeat(good?: boolean): void; finishPractice(): void; startPractice(): void };
   await page.evaluate(() => {
     const g = (window as W).__game!;
     for (const s of g.scene.getScenes(true)) g.scene.stop(s.scene.key);
@@ -103,7 +104,7 @@ test("Little Learners: age picker first, then every game opens at every level wi
   for (let i = 0; i < 10; i++) {
     await page.evaluate((i) => {
       const s = (window as W).__game!.scene.getScene("Stories") as unknown as St;
-      s.startEpisode(i);
+      s.startEpisode(i, true);
       s.skipBeat();
       s.skipBeat();
       s.skipBeat();
@@ -111,7 +112,7 @@ test("Little Learners: age picker first, then every game opens at every level wi
     await page.waitForTimeout(250);
   }
   const before = await page.evaluate(() => (window as unknown as { __llSave: { stars: number } }).__llSave.stars);
-  await page.evaluate(() => ((window as W).__game!.scene.getScene("Stories") as unknown as St).startEpisode(0));
+  await page.evaluate(() => ((window as W).__game!.scene.getScene("Stories") as unknown as St).startEpisode(0, true));
   // Skip through the story, answering the choice well; the good answer's reason is said before it goes on.
   await expect.poll(() => page.evaluate(() => {
     const s = (window as W).__game!.scene.getScene("Stories") as unknown as St;

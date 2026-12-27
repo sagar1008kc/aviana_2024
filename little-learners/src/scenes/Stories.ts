@@ -6,10 +6,11 @@ import { BreathCoach, emoji, optionList, wobble } from "../coach";
 import { track } from "../track";
 import { EPISODES, MOOD_EMOJI, SIZE_ITEMS, UNITS, fill, unitOf, type Beat, type Choice, type Episode, type Mood, type PickQ, type Prop, type SortItem } from "../stories";
 import { paintRoom } from "./rooms";
+import { FILM_HERO, isFilmOpen, openFilm } from "../film/player";
 
 type C = Phaser.GameObjects.Container;
 type Who = "hero" | "pal" | "pal2";
-type Mode = "menu" | "play" | "choice" | "end" | "practice" | "done";
+type Mode = "menu" | "film" | "play" | "choice" | "end" | "practice" | "done";
 
 interface State {
   mood: Record<Who, Mood | null>;
@@ -60,6 +61,12 @@ export class Stories extends Phaser.Scene {
   /** Which group of stories the menu shows (-1: the group with the next story to watch). */
   private unit = -1;
   private readNow = false;
+  /**
+   * Film mode, used only offline to record the story videos (tools/film): the stage fills the whole screen,
+   * nothing is spoken and nothing moves on by itself; the recorder starts each moment with filmBeat().
+   */
+  private film = false;
+  private filmOpen?: () => void;
 
   constructor() {
     super("Stories");
@@ -82,6 +89,7 @@ export class Stories extends Phaser.Scene {
     this.scale.on("resize", onResize);
     this.input.keyboard?.on("keydown-ESC", () => (this.mode === "menu" ? goHome(this) : this.toMenu()));
     this.events.once("shutdown", () => {
+      if (isFilmOpen()) window.__film?.close(true);
       this.scale.off("resize", onResize);
       this.tok++;
       try {
@@ -91,7 +99,7 @@ export class Stories extends Phaser.Scene {
       }
     });
     const name = playerName();
-    speak(`Welcome to Brave Heart Theater${name ? `, ${name}` : ""}! Pick a story to watch. You'll help make good choices.`);
+    speak(`Welcome to Brave Heart Theater${name ? `, ${name}` : ""}! Pick a story video to watch. You'll help ${FILM_HERO.name} make good choices.`);
   }
 
   // ---------------- screen ----------------
@@ -114,8 +122,8 @@ export class Stories extends Phaser.Scene {
     backdrop(this, this.u);
     this.fx = sparkles(this).setDepth(60);
     this.conf = confetti(this);
-    this.header();
-    if (this.mode === "menu") return this.menu();
+    if (!this.film) this.header();
+    if (this.mode === "menu" || this.mode === "film") return this.menu();
     this.theater();
     switch (this.mode) {
       case "play":
@@ -179,7 +187,10 @@ export class Stories extends Phaser.Scene {
     const gap = 10 * u;
     const perRow = availW / 4 - gap > 150 * u ? 4 : 2;
     const tw = Math.min(250 * u, (availW - gap * (perRow - 1)) / perRow), th = 52 * u;
-    let y = top + 12 * u;
+    let y = top + 4 * u;
+    const note = label(this, W / 2, y, `🎬 Story videos starring ${FILM_HERO.name} · you choose what she does`, 17 * u, "#6a1b9a").setOrigin(0.5, 0).setDepth(5);
+    if (note.width > availW) note.setScale(availW / note.width);
+    y += note.displayHeight + 10 * u;
     UNITS.forEach((un, k) => {
       const r = Math.floor(k / perRow), col = k % perRow;
       const x = W / 2 + (col - (perRow - 1) / 2) * (tw + gap);
@@ -269,28 +280,93 @@ export class Stories extends Phaser.Scene {
     this.build();
   }
 
-  /** Open a story (also used by tests). */
-  startEpisode(i: number) {
+  /** Film mode (tools/film only): show story i on a full-screen stage, closed curtains and title first. */
+  filmStart(i: number) {
+    this.film = true;
+    this.tok++;
+    this.ep = Phaser.Math.Clamp(i, 0, EPISODES.length - 1);
+    this.beat = -1;
+    this.paused = false;
+    this.mode = "play";
+    this.build();
+  }
+
+  /** Film mode: open the curtains, or show moment i of the story (it animates from the moment before). */
+  filmBeat(i: number) {
+    if (!this.film) return;
+    if (i < 0) return this.filmOpen?.();
+    this.runBeat(i);
+  }
+
+  /** Film mode: the camera leans in on whoever is talking or feeling something, and pulls back for the wide moments. */
+  private filmCamera(cur: State, b: Beat) {
+    const cam = this.cameras.main;
+    cam.setBounds(0, 0, this.W, this.H);
+    const who = /(?:talk|hop|shake|angry|breathe|nod|cry):(hero|pal2|pal)\b/.exec(b.act ?? "")?.[1] as Who | undefined;
+    const wide = !who || /\b(fall|bump|race|rain|sun|hearts|sparkle|kick)\b/.test(b.act ?? "") || !!b.props || !!b.choice;
+    const zoom = wide ? 1 : 1.12;
+    const fx = who ? Phaser.Math.Clamp(cur.x[who], 0.15, 0.85) : 0.5;
+    const x = wide ? this.W / 2 : this.X(fx), y = wide ? this.H / 2 : this.st.ground - this.st.actorH * 0.6;
+    cam.pan(x, y, 1100, "Sine.easeInOut", true);
+    cam.zoomTo(zoom, 1100, "Sine.easeInOut", true);
+  }
+
+  /** Open a story: its narrated video, or with `animated` the story acted out on the stage (also used by tests). */
+  startEpisode(i: number, animated = false) {
     unlockAudio();
     this.ep = Phaser.Math.Clamp(i, 0, EPISODES.length - 1);
     this.beat = -1;
     this.wrongs = 0;
     this.paused = false;
     this.mode = "play";
-    track("ll_story_start", { story: this.episode.id });
+    track("ll_story_start", { story: this.episode.id, film: !animated });
+    if (!animated) return this.playFilm();
     this.build();
+  }
+
+  /** The story as a video, over the paused canvas; it hands back for the lesson and practice game. */
+  private playFilm() {
+    this.mode = "film";
+    this.tok++;
+    try {
+      speechSynthesis.cancel();
+    } catch {
+      /* none */
+    }
+    this.build();
+    this.scene.pause();
+    this.game.loop.sleep(); // the canvas is hidden under the video: stop drawing it
+    const back = (mode: Mode) => {
+      this.game.loop.wake();
+      this.scene.resume();
+      this.mode = mode;
+      this.build();
+    };
+    openFilm({
+      ep: this.episode,
+      onDone: (wrongs) => {
+        this.wrongs = wrongs;
+        back("end");
+      },
+      onClose: () => {
+        this.unit = unitOf(this.episode.id);
+        back("menu");
+        sfx.whoosh();
+      },
+      onFail: () => back("play"),
+    });
   }
 
   // ---------------- the stage ----------------
 
   private theater() {
-    const u = this.u, m = 14 * u, W = this.W, H = this.H;
-    const top = m + 60 * u + 12 * u;
-    const capH = Phaser.Math.Clamp(H * 0.17, 96 * u, 150 * u);
+    const u = this.u, m = this.film ? 0 : 14 * u, W = this.W, H = this.H;
+    const top = this.film ? 0 : m + 60 * u + 12 * u;
+    const capH = this.film ? -26 * u : Phaser.Math.Clamp(H * 0.17, 96 * u, 150 * u);
     const w = W - 2 * m;
     const availH = H - top - capH - 26 * u;
     const portrait = H > W * 1.2;
-    const h = Math.min(availH, w * (portrait ? 0.95 : 0.78));
+    const h = this.film ? H : Math.min(availH, w * (portrait ? 0.95 : 0.78));
     // Stage and captions sit together in the middle of the space under the top bar.
     const y = top + Math.max(0, (availH - h) / 2);
     const valance = Math.min(34 * u, h * 0.08);
@@ -327,6 +403,12 @@ export class Stories extends Phaser.Scene {
       (o as Phaser.GameObjects.Graphics).setDepth(9).setMask(this.stageMask);
     }
 
+    if (this.film) {
+      this.captionText = undefined;
+      this.nextBtn = undefined;
+      this.pauseBtn = undefined;
+      return;
+    }
     // Caption bar under the stage, with replay, pause and next.
     const cy = y + h + 12 * u + capH / 2;
     const cap = this.add.container(W / 2, cy).setDepth(20);
@@ -372,7 +454,7 @@ export class Stories extends Phaser.Scene {
 
   private drawDots() {
     const d = this.dots;
-    if (!d) return;
+    if (!d || this.film) return;
     d.removeAll(true);
     const n = this.episode.beats.length, u = this.u;
     const sp = Math.min(18 * u, (this.st.w * 0.6) / n);
@@ -547,6 +629,7 @@ export class Stories extends Phaser.Scene {
     const text = this.t(b.say);
     this.setCaption(text);
     this.transition(prev, cur, b, tok);
+    if (this.film) return this.filmCamera(cur, b);
     if (this.paused) return;
     // Only the 🔊 button reads aloud.
     const force = this.readNow;
@@ -593,13 +676,20 @@ export class Stories extends Phaser.Scene {
     const name = playerName();
     const text = `Brave Heart Theater presents: ${this.episode.title}! Starring ${name || "you"}, and ${this.episode.palName}.`;
     this.setCaption(text);
-    const open = () => {
-      if (tok !== this.tok) return;
+    const curtainsOpen = () => {
       sfx.whoosh();
       this.tweens.add({ targets: card, alpha: 0, scale: 0.8, duration: 300 });
       this.curtains.slice(0, 2).forEach((c, side) => this.tweens.add({ targets: c, x: c.x + (side ? 1 : -1) * st.w * 0.5, duration: 1000, ease: "Cubic.inOut" }));
+    };
+    const open = () => {
+      if (tok !== this.tok) return;
+      curtainsOpen();
       this.time.delayedCall(1000, () => tok === this.tok && this.runBeat(0));
     };
+    if (this.film) {
+      this.filmOpen = curtainsOpen;
+      return;
+    }
     if (this.paused) return;
     speak(text, true, open);
   }
