@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { loadAnalytics } from "@/lib/analytics";
-import { Logo } from "./Brand";
+import { Logo, Wordmark } from "./Brand";
 import { Icon } from "./Icon";
 import { applyPreferences, readPreferences } from "@/lib/preferences";
 
@@ -202,7 +202,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
       <header className="no-print sticky top-0 z-30 border-b-2 border-sky-200 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 xl:gap-4">
-          <Link href="/" aria-label="Avianaa home" className="flex min-h-11 shrink-0 items-center rounded-xl"><Logo /></Link>
+          <Link href="/" aria-label="Avianaa home" className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl">
+            <Logo />
+            {/* The name after the logo: on phones and tablets, and on wide screens where the top menu leaves room. */}
+            <span aria-hidden="true" className="text-ink lg:hidden xl:block"><Wordmark className="h-8 w-auto sm:h-9" /></span>
+          </Link>
           <nav aria-label="Main" className="ml-2 hidden flex-1 items-center gap-0.5 lg:flex">
             <NavLink item={DESKTOP[0]} seed={0} pathname={pathname} />
             <LittleLearnersNavItem variant="top" />
