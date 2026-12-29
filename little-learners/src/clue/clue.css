@@ -348,3 +348,40 @@
   .cc-btn, .cc-tile { transition: none; }
 }
 .cc-cards[data-n="4"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+
+/* Phones: picture and all answer cards on one screen, cards two by two. */
+@media (max-width: 520px) {
+  .cc-q { font-size: clamp(20px, 6vw, 26px); padding: 6px 14px; border-radius: 14px; }
+  .cc-level { gap: 8px; }
+  .cc-below, .cc-pick { gap: 6px; }
+  .cc-pick-label { font-size: 15px; }
+  .cc-tool { min-height: 44px; padding: 6px 4px; font-size: 14px; }
+  .cc-cards, .cc-cards[data-n="4"] { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cc-cards[data-n="5"] > .cc-card:last-child { grid-column: 1 / -1; }
+  .cc-card { flex-direction: column; gap: 4px; }
+  .cc-card-main {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 4px;
+    align-items: center;
+    align-content: start;
+    min-height: 0;
+    height: 100%;
+    padding: 6px 8px;
+    border-radius: 14px;
+    border-width: 2px;
+  }
+  .cc-card-pic { width: 40px; height: 40px; }
+  .cc-card-n { top: -6px; left: -6px; width: 22px; height: 22px; border-width: 2px; font-size: 12px; }
+  .cc-card-text { display: contents; }
+  .cc-card-name { font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+  .cc-card-quote {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .cc-note-btn { width: 100%; min-height: 44px; font-size: 14px; }
+  .cc-accuse { min-height: 52px; font-size: 18px; }
+}

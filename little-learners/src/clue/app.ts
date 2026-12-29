@@ -487,7 +487,7 @@ class ClueClub {
       ${s.lens ? `<p class="cc-tip">Tap or drag on the picture to look closer${matchMedia?.("(hover: hover)").matches ? ", or use the arrow keys" : ""}. Turn the magnifier off to pick a suspect in the picture.</p>` : ""}
       ${s.hint ? `<p class="cc-hint" role="note"><b>Hint:</b> ${esc(L.hint)}</p>` : ""}
       <div class="cc-pick" role="group" aria-labelledby="cc-pick-l">
-        <p class="cc-pick-label" id="cc-pick-l" tabindex="-1">Who is it? Pick a suspect${statements ? ". Tap “Note” to mark what's true" : ""}:</p>
+        <p class="cc-pick-label" id="cc-pick-l" tabindex="-1">Who is it? Pick a suspect${statements ? '<span class="cc-long">. Tap “Note” to mark what\'s true</span>' : ""}:</p>
         <ol class="cc-cards" data-n="${L.suspects.length}">${cards}</ol>
       </div>
       <button class="cc-btn cc-accuse" data-act="accuse" data-k="accuse" ${picked ? "" : 'aria-disabled="true"'}>${picked ? `Accuse ${esc(picked.name)}` : "Pick a suspect first"}</button>
