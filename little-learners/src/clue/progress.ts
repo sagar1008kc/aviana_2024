@@ -14,6 +14,8 @@ export interface LevelRecord {
   shown: boolean;
   /** Best stars so far: 3 first try, 2 after one miss, 1 after more misses or "Show me". */
   stars?: 1 | 2 | 3;
+  /** The "Prove it!" question was answered right the first time (a magnifier seal on the map). */
+  proved?: boolean;
 }
 
 export interface Progress {
@@ -40,7 +42,7 @@ export function parse(raw: string | null): Progress {
       if (!r || typeof r !== "object") continue;
       const misses = Number.isInteger(r.misses) && r.misses! >= 0 ? Math.min(r.misses!, 99) : 0;
       const stars = r.stars === 1 || r.stars === 2 || r.stars === 3 ? r.stars : undefined;
-      out.levels[l.id] = { misses, shown: r.shown === true, ...(stars ? { stars } : {}) };
+      out.levels[l.id] = { misses, shown: r.shown === true, ...(stars ? { stars } : {}), ...(stars && r.proved === true ? { proved: true } : {}) };
     }
     return out;
   } catch {
@@ -116,6 +118,23 @@ export class ClueProgress {
 
   get totalStars() {
     return LEVELS.reduce((a, l) => a + this.stars(l.id), 0);
+  }
+
+  proved(id: string) {
+    return this.rec(id).proved === true;
+  }
+
+  get provedCount() {
+    return LEVELS.filter((l) => this.proved(l.id)).length;
+  }
+
+  /** The "Prove it!" answer: a right answer on the first try earns the seal (once solved, and never taken away). */
+  prove(id: string, firstTry: boolean) {
+    const r = this.rec(id);
+    if (!firstTry || r.stars === undefined || r.proved) return false;
+    this.p.levels[id] = { ...r, proved: true };
+    this.save();
+    return true;
   }
 
   get solvedCount() {

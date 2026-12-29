@@ -188,7 +188,9 @@ export type Prop =
   | { kind: "wetSign"; x: number; y: number }
   | { kind: "wetPrints"; x1: number; x2: number; y: number }
   | { kind: "doorDrips"; x: number; y: number }
-  | { kind: "table"; x: number; y: number; w: number };
+  | { kind: "table"; x: number; y: number; w: number }
+  | { kind: "brokenVase"; x: number; y: number }
+  | { kind: "trophyStand"; x: number; y: number };
 
 export function propSvg(p: Prop): PropDraw {
   switch (p.kind) {
@@ -315,6 +317,23 @@ export function propSvg(p: Prop): PropDraw {
     case "table": {
       const { x, y, w } = p;
       return { svg: `<rect x="${x}" y="${y}" width="${w}" height="12" rx="3" fill="#a1887f" ${o}/><path d="M${x + 14},${y + 12} V${y + 80} M${x + w - 14},${y + 12} V${y + 80}" stroke="${INK}" stroke-width="5"/>`, anchors: {} };
+    }
+    case "brokenVase": {
+      // A little side table, an empty spot on it, and the vase in pieces on the floor with its flowers.
+      const { x, y } = p;
+      const shard = (dx: number, dy: number, r: number) => `<path d="M${x + dx},${y + dy} l14,-4 l6,10 l-12,6 z" transform="rotate(${r} ${x + dx} ${y + dy})" fill="#4fc3f7" ${thin}/>`;
+      return {
+        svg: `<g><rect x="${x - 70}" y="${y - 110}" width="80" height="10" rx="3" fill="#a1887f" ${o}/><path d="M${x - 60},${y - 100} V${y - 4} M${x},${y - 100} V${y - 4}" stroke="${INK}" stroke-width="5"/><ellipse cx="${x - 30}" cy="${y - 112}" rx="16" ry="3" fill="#00000018"/>${shard(20, -4, 0)}${shard(52, 2, 40)}${shard(84, -6, -30)}${shard(36, 6, 120)}<path d="M${x + 60},${y - 2} q10,-26 30,-30 M${x + 66},${y} q-6,-24 -24,-30" stroke="#388e3c" stroke-width="3.5" fill="none"/><circle cx="${x + 90}" cy="${y - 32}" r="8" fill="#f06292" ${thin}/><circle cx="${x + 42}" cy="${y - 30}" r="7" fill="#ffd54f" ${thin}/><ellipse cx="${x + 60}" cy="${y + 4}" rx="44" ry="6" fill="#90caf9" opacity=".6"/></g>`,
+        anchors: { vase: [x + 50, y - 4], table: [x - 30, y - 112] },
+      };
+    }
+    case "trophyStand": {
+      // A high wall shelf with a trophy-shaped gap in the dust and a WET PAINT label: the shelf was painted green this morning.
+      const { x, y } = p;
+      return {
+        svg: `<g><rect x="${x - 70}" y="${y}" width="140" height="14" rx="3" fill="#43a047" ${o}/><path d="M${x - 56},${y + 14} l12,22 M${x + 56},${y + 14} l-12,22" stroke="${INK}" stroke-width="4"/><path d="M${x - 16},${y - 2} h32 l-4,-10 h-24z M${x - 14},${y - 12} q-2,-30 14,-34 q16,4 14,34z" fill="none" stroke="#9e9e9e" stroke-width="2.4" stroke-dasharray="5 4"/><rect x="${x - 46}" y="${y + 40}" width="92" height="22" rx="4" fill="#fff" ${thin}/><text x="${x}" y="${y + 56}" font-size="11" font-weight="700" text-anchor="middle" fill="#2e7d32" font-family="Fredoka Variable, system-ui, sans-serif">WET PAINT!</text><rect x="${x - 50}" y="${y - 70}" width="100" height="18" rx="4" fill="#fff8e1" ${thin}/><text x="${x}" y="${y - 57}" font-size="10" font-weight="700" text-anchor="middle" fill="#5d4037" font-family="Fredoka Variable, system-ui, sans-serif">SCHOOL CUP</text></g>`,
+        anchors: { stand: [x, y - 20], paint: [x + 40, y + 7] },
+      };
     }
   }
 }

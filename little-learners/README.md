@@ -10,7 +10,7 @@ and linked from the site header.
   `src/assets/girl-avatar.webp`. The name is shown on the home screen and the Meadow, and the voice cheers them on
   by name ("Level up, Aviana!").
 - Seven games: Magic Meadow, Bubble Letters, Apple Orchard, Memory Match, Spell It, Shape Patterns and Tick Tock Time,
-  plus **Brave Heart Theater** and **Clue Club** for Big explorers only.
+  plus **Brave Heart Theater** and **Clue Club** (20 voiced detective cases) for Big explorers only.
 - **Brave Heart Theater** (Big, 6–10): sixteen short stories about feelings and good choices, each one a **narrated
   video** with real human-style voices: a narrator plus one voice per character (Sam, Gigi the Goat, Dot the Duck, Dad…).
   The videos star made-up characters only: the hero is **Sagana** (she/her), never the child's own name.
@@ -46,32 +46,51 @@ and linked from the site header.
     (waiting for green), and quick "which is the respectful / honest / growth-mindset choice?" questions.
   - The stories are plain data in `src/stories.ts`; `{N}` and `{he}`/`{his}`/`{him}`/`{self}` are filled with the player's
     name and explorer.
-- **Clue Club** (Big, 6–10; written for ages 8–12): visual detective riddles. Each level is one illustrated scene,
-  a bold question ("Who ate the cookies?", "Who is lying about the rain?") and 4–5 numbered suspects. One small detail
-  in the picture gives the culprit away; the others are innocent, often with a tempting red herring.
-  - 15 levels in three tiers that open one after another: **Rookie** (one big clue: crumbs, a puddle, blue paint,
-    muddy paws, shin guards), **Detective** (small details: a hamster peeking from a hood, a bite mark with a gap, pollen,
-    one lost mitten, an upside-down book) and **Master** (several clues that must all match, and stories that don't fit
-    the picture: crutch prints in the sand, a "rain-soaked" walker who is bone dry, tall + floury hands, glitter +
-    striped ribbon, gold dust + wet shoes + height). Kid-safe stories only; all art is original SVG drawn in code.
-  - Loop: look (🔍 magnifier, tap/drag or arrow keys), read the free 💡 hint if needed, pick a suspect (in the picture,
-    with number keys or the name chips) and press **Accuse**. A wrong guess rules that suspect out with a specific
-    reason. After two misses "Show me the answer" is offered. Solving dims the picture and spotlights each clue with a
-    label, explains it, and waits for **Next level**.
-  - Stars: 3 first try, 2 after one miss, 1 after two misses or "Show me". The first solve counts saved misses (leaving
-    and coming back does not reset them); replays can raise the best stars but never lower them. 45 stars in all.
-  - It is an HTML screen over the canvas (real buttons, keyboard and screen readers, with a "Describe the picture" list
-    that names every visible clue), opened from its card in the catalog. Links: `/little-learners/#clue-club` (level map)
-    and `#clue-club/level-1` … `level-15`; a locked level or an old `#clue-club/case-N` link opens the map. Direct links,
-    refresh and browser Back work: Back goes from a level to the map, and from the map back to the games. While it is open
-    the Phaser loop sleeps and its keyboard is off.
+- **Clue Club** (Big, 6–10; written for ages 8–12): voiced detective cases. Each case is one illustrated scene, a bold
+  question ("Who ate the cookies?", "Who broke the vase?") and 4–5 numbered suspects. One small detail in the picture (or,
+  in the top tier, a logic rule) gives the culprit away; the others are innocent, often with a tempting red herring.
+  - **20 cases in four tiers** that open one after another: **Rookie** (one big clue: crumbs, a puddle, blue paint,
+    muddy paws, shin guards), **Detective** (small details: a hamster in a hood, a bite mark with a gap, pollen, one lost
+    mitten, an upside-down book), **Master** (several clues that must all match, and stories that don't fit the picture)
+    and **Mastermind** (logic: "Only ONE of them is telling the truth", "X is lying", stories checked against the picture,
+    and in the last two cases the picture and the statements are both needed). Kid-safe stories only; all art is original
+    SVG drawn in code, and every name is made up.
+  - **The case film**: each case opens with a start card, "▶ Play the case" (13–33 seconds) or "Skip, I'll just look".
+    The film plays over the picture: Chief Hart (the host) sets the scene, each suspect gives their alibi in their own
+    human-style voice, and the camera glides to whoever is talking (or to the clue in the room), with large captions under
+    the picture. Pause (button, tap the picture, Space or K), Skip, and "Replay the case" any time. Once a child plays a
+    film, later films start by themselves and the hints, wrong-guess reasons and the reveal are spoken too; if they skip,
+    everything stays as text. The background music is silenced while a voice speaks. Reduced motion: no camera moves.
+  - **Answer cards** under the picture: a small face, the suspect's number and name, and their own words. On statement
+    cases a "Note" button marks each statement ✓ True / ✗ False, like a detective's notebook.
+  - Loop: watch, look (🔍 magnifier), read the free 💡 hint if needed, pick a suspect (card, picture or number key) and
+    press **Accuse**. A wrong guess rules that suspect out with a specific reason. After two misses "Show me the answer" is
+    offered. A right accusation: the culprit owns up, then **Prove it!** asks which of three clues proves it (keys 1–3).
+    The reveal dims the picture and spotlights each clue with a label, explains it, and on statement cases shows which
+    statements were true.
+  - Stars: 3 first try, 2 after one miss, 1 after two misses or "Show me" (60 in all). The first solve counts saved misses
+    (leaving and coming back does not reset them); replays can raise the best stars but never lower them. Proving it on the
+    first try earns a 🔎 seal on the level map.
+  - It is an HTML screen over the canvas (real buttons, keyboard and screen readers, with "Describe the picture and read
+    the case": every visible clue and the whole case script as text), opened from its card in the catalog. Links:
+    `/little-learners/#clue-club` (level map) and `#clue-club/level-1` … `level-20`; a locked level or an old
+    `#clue-club/case-N` link opens the map. Direct links, refresh and browser Back work. While it is open the Phaser loop
+    sleeps and its keyboard is off. A direct link can't play sound before a tap, so the start card waits for one.
   - Files: `src/clue/people.ts` (characters and dogs drawn from a description; every visible detail is a named feature),
-    `src/clue/rooms.ts` (rooms and clue props), `src/clue/levels.ts` (the 15 levels; `solve()` works the answer out from
-    the features, so a level can't ship with two culprits), `src/clue/scene.ts` (puts a level's picture together and
-    places the spotlight labels), `src/clue/progress.ts` (saved record `avianaa-clue-club-v2`: misses, "Show me", best
-    stars per level), `src/clue/app.ts` and `clue.css` (the screen).
-  - Tests: `tests/unit/clue-club.test.ts` (exactly one culprit per level, every spotlight points at something drawn,
-    labels never overlap, the description names the clue, stars and unlocking) and `tests/e2e/clue-club.spec.ts`.
+    `src/clue/rooms.ts` (rooms and clue props), `src/clue/levels.ts` (the 20 levels; `solve()` works the answer out from
+    the features, the story checks and the logic rule, so a level can't ship with two culprits), `src/clue/story.ts` (the
+    case films, culprit replies and "Prove it!" clues), `src/clue/voice.ts` (plays the clips), `src/clue/scene.ts`,
+    `src/clue/progress.ts` (saved record `avianaa-clue-club-v2`: misses, "Show me", best stars, proof seal per level),
+    `src/clue/app.ts` and `clue.css` (the screen).
+  - **Voices** are recorded offline with Kokoro (the same open-source model as the Theater; nothing is sent anywhere) into
+    `public/clue/<level>/` (about 9 MB of small MP3s), with `src/clue/voice-lengths.json` for caption timing:
+    1. `npx vite-node little-learners/tools/clue/print-script.ts > WORK/clue.json` (casting is in `tools/clue/cast.ts`).
+    2. `python little-learners/tools/clue/narrate.py WORK/clue.json little-learners/public/clue --model kokoro-v1.0.onnx --voices voices-v1.0.bin`
+       (add `--only cookies,rain` to redo some cases).
+  - Tests: `tests/unit/clue-club.test.ts` (exactly one culprit per level, the logic solver, every film line spoken by a
+    real suspect with the camera on something drawn, statements word for word, every clip recorded, spotlights, stars,
+    proof seal and unlocking) and `tests/e2e/clue-club.spec.ts` (the film, cards, Prove it!, all 20 cases, keyboard,
+    small phones).
 - In the **Magic Meadow**, Big explorers also get helping quests: a friend shows a feeling (sad, worried, lonely,
   frustrated, scared…) with a bubble over its head and an arrow at the screen edge pointing the way. Tap the friend and choose
   a kind thing to say; calm a grumpy friend with dragon breathing; or plant flowers to cheer a friend up.
