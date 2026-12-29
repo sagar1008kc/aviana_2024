@@ -18,14 +18,18 @@ import { LessonInteractiveView } from "@/components/Interactives";
 import { QuestionView } from "@/components/QuestionView";
 import { MasteryChip } from "@/components/MasteryChip";
 import { Icon } from "@/components/Icon";
+import { ReadButton, useReadAloud } from "@/components/academy";
 import { ErrorNote, Loading, SubjectIcon, useAsync } from "@/components/ui";
 
-function Step({ n, title, children, tone = "bg-white" }: { n: number; title: string; children: React.ReactNode; tone?: string }) {
+function Step({ n, title, children, tone = "bg-white", speak }: { n: number; title: string; children: React.ReactNode; tone?: string; speak?: { text: string; read: ReturnType<typeof useReadAloud> } }) {
   return (
     <section className={`card-flat p-5 sm:p-6 ${tone}`} aria-labelledby={`step-${n}`}>
-      <h2 id={`step-${n}`} className="mb-3 flex items-center gap-3 text-2xl font-bold">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun-500 font-display text-lg">{n}</span>{title}
-      </h2>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 id={`step-${n}`} className="flex items-center gap-3 text-2xl font-bold">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun-500 font-display text-lg">{n}</span>{title}
+        </h2>
+        {speak && <ReadButton text={`${title}. ${speak.text}`} read={speak.read} />}
+      </div>
       {children}
     </section>
   );
@@ -61,6 +65,7 @@ function Lesson() {
   const id = useSearchParams().get("id") ?? "";
   const skill = getSkill(id);
   const lesson = getLesson(id);
+  const read = useReadAloud();
   const { data, loading, error } = useAsync(async () => {
     if (!skill) return null;
     const [bank, ev] = await Promise.all([loadBank(skill.subject, skill.grade), loadEvidence()]);
@@ -96,19 +101,19 @@ function Lesson() {
         </div>
       </header>
 
-      <Step n={1} title="What it means"><p className="text-lg">{lesson.whatItMeans}</p></Step>
-      <Step n={2} title="Why it matters"><p className="text-lg">{lesson.whyItMatters}</p></Step>
-      <Step n={3} title="The simple idea">
+      <Step n={1} title="What it means" speak={{ text: lesson.whatItMeans, read }}><p className="text-lg">{lesson.whatItMeans}</p></Step>
+      <Step n={2} title="Why it matters" speak={{ text: lesson.whyItMatters, read }}><p className="text-lg">{lesson.whyItMatters}</p></Step>
+      <Step n={3} title="The simple idea" speak={{ text: lesson.explanation.join(" "), read }}>
         <ul className="space-y-2 text-lg">{lesson.explanation.map((e) => <li key={e} className="flex gap-2"><Icon name="sparkle" className="mt-1 shrink-0 text-grape-500" size={20} />{e}</li>)}</ul>
       </Step>
-      <Step n={4} title="See an example" tone="bg-sky-50">
+      <Step n={4} title="See an example" tone="bg-sky-50" speak={{ text: [lesson.illustratedExample.caption, ...lesson.illustratedExample.steps].join(" "), read }}>
         <p className="mb-3 font-display text-xl font-semibold">{lesson.illustratedExample.caption}</p>
         <div className="grid items-center gap-4 sm:grid-cols-2">
           <div>{v.kind === "media" ? <MediaView media={v.media} /> : v.kind === "pizza" ? <FractionCircle parts={v.parts} shaded={v.shaded} pizza /> : null}</div>
           <ol className="space-y-2">{lesson.illustratedExample.steps.map((s, i) => <li key={s} className="flex gap-2 text-lg"><span className="font-display font-bold text-sky-700">{i + 1}.</span>{s}</li>)}</ol>
         </div>
       </Step>
-      <Step n={5} title="In everyday life"><p className="text-lg">{lesson.everydayExample}</p></Step>
+      <Step n={5} title="In everyday life" speak={{ text: lesson.everydayExample, read }}><p className="text-lg">{lesson.everydayExample}</p></Step>
       <Step n={6} title="Try it yourself" tone="bg-mint-50"><LessonInteractiveView spec={lesson.interactive} /></Step>
       <Step n={7} title="Quick practice"><QuickPractice questions={data.warm} order={data.order} /></Step>
       <Step n={8} title="Mini quiz">

@@ -5,6 +5,7 @@ import type { Question } from "@/content/types";
 import type { Response } from "@/lib/types";
 import { MediaView } from "./MediaView";
 import { Icon } from "./Icon";
+import { ReadButton, useReadAloud } from "./academy";
 
 interface Props {
   question: Question;
@@ -32,11 +33,17 @@ const STYLE_LABEL: Partial<Record<Question["style"], string>> = {
 
 export function QuestionView({ question: q, response, onChange, optionOrder, itemOrder, locked, reveal, number }: Props) {
   const promptId = useId();
+  const read = useReadAloud();
+  // Read the passage, the question and the choices, for children still learning to read.
+  const shown = (optionOrder ?? (q.options ?? []).map((o) => o.id)).map((id) => q.options?.find((o) => o.id === id)?.text).filter(Boolean);
+  const choices = q.type === "true-false" ? "True, or false?" : shown.length ? `The choices are: ${shown.join(", ")}.` : "";
+  const spoken = [q.passage, q.prompt, choices].filter(Boolean).join(" ");
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         {number !== undefined && <span className="chip bg-grape-100 text-grape-700">Question {number}</span>}
         {STYLE_LABEL[q.style] && <span className="chip">{STYLE_LABEL[q.style]}</span>}
+        <span className="ml-auto"><ReadButton text={spoken} read={read} /></span>
       </div>
       {q.passage && (
         <div className="rounded-2xl border-l-8 border-sky-500 bg-sky-50 p-4 text-lg leading-relaxed">

@@ -14,6 +14,7 @@ import {
 import { hint as hintSync, think, type Level } from "@/lib/chess/ai";
 import { Confetti, useCelebrate } from "../kit";
 import { PieceSvg } from "./Pieces";
+import { track } from "@/lib/analytics";
 
 const STORE = "avianaa-chess-v1";
 const LEVELS: { id: Level; name: string; robo: string; about: string }[] = [
@@ -203,6 +204,7 @@ export default function Chess() {
     counted.current = moves.join();
     const key: keyof Tally = res.winner === null ? "d" : res.winner === you ? "w" : "l";
     setSaved((s) => ({ ...s, stats: { ...s.stats, [s.level]: { ...s.stats[s.level], [key]: s.stats[s.level][key] + 1 } } }));
+    track("chess_result", { level, you, result: key === "w" ? "won" : key === "l" ? "lost" : "draw", moves: moves.length });
     if (soundOn) sound(key === "w" ? "win" : key === "l" ? "lose" : "move");
     setCoach(endLine(res, you, robo.robo));
     // eslint-disable-next-line react-hooks/exhaustive-deps

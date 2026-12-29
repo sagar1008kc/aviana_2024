@@ -97,13 +97,22 @@ export default function Academy() {
         <Link href="/powers/certificate/" className="btn btn-ghost btn-sm">{isChampion(progress) ? "🏆 My Champion certificate" : "Champion certificate"}</Link>
       </section>
 
+      {/* Jump straight to a world: the page is long on phones. */}
+      <nav aria-label="Worlds" className="flex flex-wrap gap-2">
+        {REALMS.map((realm) => (
+          <a key={realm.id} href={`#realm-${realm.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink/15 bg-white px-3 text-sm font-extrabold hover:border-ink">
+            <span className={`grid h-6 w-6 place-items-center rounded-full text-white ${REALM_DOT[realm.color]}`}><Icon name={realm.icon} size={14} /></span>{realm.name}
+          </a>
+        ))}
+      </nav>
+
       {/* Realms */}
       {REALMS.map((realm) => (
         <section key={realm.id} aria-labelledby={`realm-${realm.id}`} className={`rounded-blob p-4 sm:p-5 ${REALM_BG[realm.color]}`}>
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <span className={`grid h-11 w-11 place-items-center rounded-2xl border-2 border-ink text-white ${REALM_DOT[realm.color]}`}><Icon name={realm.icon} /></span>
             <div className="flex-1">
-              <h2 id={`realm-${realm.id}`} className="text-2xl font-bold">{realm.name}</h2>
+              <h2 id={`realm-${realm.id}`} className="scroll-mt-24 text-2xl font-bold">{realm.name}</h2>
               <p className="text-sm font-bold text-ink-soft">{realm.tagline}</p>
             </div>
           </div>

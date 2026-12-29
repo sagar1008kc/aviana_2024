@@ -68,7 +68,6 @@ export function QuestHome() {
         <p className="mb-4 text-ink-soft">Tap a subject to pick your level.</p>
         {(() => {
           const ready = SUBJECTS.filter((s) => LEVELS.some((l) => hasBank(s.id, l.grade)));
-          const soon = SUBJECTS.filter((s) => !ready.includes(s));
           const bright: Record<string, string> = { grape: "bg-grape-100", coral: "bg-coral-100", mint: "bg-mint-100", sky: "bg-sky-100" };
           return (
             <>
@@ -87,16 +86,6 @@ export function QuestHome() {
                   );
                 })}
               </div>
-              <p className="eyebrow mb-2 mt-6">Coming soon</p>
-              <ul className="flex flex-wrap gap-2">
-                {soon.map((s) => (
-                  <li key={s.id}>
-                    <button type="button" aria-haspopup="dialog" onClick={() => openPicker(s.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-paper-line bg-white/80 px-3 text-sm font-bold text-ink-soft hover:border-ink">
-                      <SubjectIcon subject={s} size={16} /> {s.shortName}
-                    </button>
-                  </li>
-                ))}
-              </ul>
             </>
           );
         })()}

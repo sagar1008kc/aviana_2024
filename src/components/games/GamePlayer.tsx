@@ -2,6 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useEffect } from "react";
+import { timer, track } from "@/lib/analytics";
 import { GAMES, getGame } from "@/content/games";
 import { Icon } from "@/components/Icon";
 import { Loading } from "@/components/ui";
@@ -24,6 +26,15 @@ export function GamePlayer({ slug }: { slug: string }) {
   const Game = COMPONENTS[slug];
   const i = GAMES.findIndex((g) => g.slug === slug);
   const next = i >= 0 ? GAMES[(i + 1) % GAMES.length] : null;
+
+  // Anonymous counts: which game was opened and for how long (game id and time only).
+  useEffect(() => {
+    track("game_open", { game: slug });
+    const stop = timer("game_time", { game: slug });
+    const hide = () => { if (document.visibilityState === "hidden") stop(); };
+    document.addEventListener("visibilitychange", hide);
+    return () => { document.removeEventListener("visibilitychange", hide); stop(); };
+  }, [slug]);
 
   return (
     <div className="space-y-5">
