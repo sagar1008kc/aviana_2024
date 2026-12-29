@@ -30,7 +30,6 @@ const MOBILE_LEFT: NavItem[] = [DESKTOP[0], DESKTOP[1]];
 const MOBILE_RIGHT: NavItem[] = [DESKTOP[3], DESKTOP[2]];
 /** The More menu. Phones also list Books here (their bar has room for five). */
 const MORE: NavItem[] = [
-  { href: "/watch/", label: "Watch & Learn", icon: "play" },
   { href: "/brain-gym/", label: "Brain Gym", icon: "brain" },
   { href: "/learn/", label: "Learning Lab", icon: "learn" },
   { href: "/progress/", label: "My Progress", icon: "progress" },

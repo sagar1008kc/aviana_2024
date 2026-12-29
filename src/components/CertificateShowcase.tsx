@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Certificate, type CertificateProps } from "@/components/Certificate";
 import { Icon } from "@/components/Icon";
 import { certificateSummary } from "@/content/certificates";
+import { POWERS } from "@/content/powers";
+
+const POWERS_COUNT = POWERS.length;
 
 /** Sample certificates made out to "Your Name", to show children what they can earn. */
 type Kind = "quest" | "powers" | "little";
@@ -79,7 +82,7 @@ function CompactShowcase({ className }: { className: string }) {
         <div>
           <p className="font-display text-sm font-bold tracking-wide text-grape-700">🏅 YOUR NAME COULD BE HERE</p>
           <h2 id="certify-h" className="mt-1 text-balance text-3xl font-bold">Certify today with Avianaa!</h2>
-          <p className="mt-2 font-semibold text-ink-soft">Finish Little Learners levels, pass a Quest level test or collect all 18 Superpower badges to earn a certificate with your name on it. Print it and show everyone!</p>
+          <p className="mt-2 font-semibold text-ink-soft">Finish Little Learners levels, pass a Quest level test or collect all {POWERS_COUNT} Superpower badges to earn a certificate with your name on it. Print it and show everyone!</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <a href={CTAS.little.href} className="btn btn-sm btn-mint">{CTAS.little.label}</a>
             <Link href={CTAS.quest.href} className="btn btn-sm btn-primary">{CTAS.quest.label}</Link>
@@ -111,7 +114,7 @@ export function CertificateShowcase({ kinds = ["quest", "powers"], className = "
           <h2 id="certify-h" className="mt-1 text-balance text-3xl font-bold sm:text-4xl">Certify today with Avianaa!</h2>
           <p className={`mt-2 text-lg font-semibold text-ink-soft ${both ? "mx-auto max-w-2xl" : ""}`}>
             {kinds.includes("quest") && "Pass a level test to earn a certificate with your name, your score and what you learned. "}
-            {kinds.includes("powers") && "Earn all 18 Superpower badges to become a Champion. "}
+            {kinds.includes("powers") && `Earn all ${POWERS_COUNT} Superpower badges to become a Champion. `}
             {kinds.includes("little") && "Finish two levels of a Little Learners game to earn an award. "}
             Print it, hang it up and show everyone!
           </p>

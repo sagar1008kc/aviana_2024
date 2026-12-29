@@ -5,17 +5,18 @@ import { localDateKey } from "./dates";
  * Superpower Academy progress. One record per power, stored locally.
  *
  * Badge tiers (explainable, no AI):
- *  - Bronze: played the Scene (made the right choices) and finished Training.
- *  - Silver: passed the Boss Challenge (≥ 3 of 4 right on the first try).
+ *  - Bronze: watched the power's cartoon video to the end.
+ *  - Silver: passed the Quick Check (≥ 3 of 4 right on the first try).
  *  - Gold:   did the real-life Mission (a grown-up confirms) AND passed a
  *            Power-Up review on a LATER day — spaced practice makes skills stick.
  */
 export interface PowerProgress {
   id: string;
+  /** Watched the video. (Older saves set all three when the comic, cards and training were done.) */
   sceneDone: boolean;
   cardsDone: boolean;
   activityDone: boolean;
-  /** Small activity data the child chose to keep (goal ladder steps, kindness stars…). */
+  /** Kept from older saves; no longer written. */
   activityData?: Record<string, unknown>;
   bossBest: number;
   bossPassedAt?: number;
@@ -49,7 +50,7 @@ export function tierOf(p: PowerProgress | undefined): Tier {
   return "silver";
 }
 
-/** The Power-Up review opens on a later calendar day than the Boss Challenge win. */
+/** The Power-Up review opens on a later calendar day than the Quick Check win. */
 export function reviewAvailable(p: PowerProgress | undefined, now = Date.now()): boolean {
   if (!p || tierOf(p) !== "silver" || p.reviewPassedAt !== undefined || p.bossPassedAt === undefined) return false;
   return localDateKey(new Date(now)) > localDateKey(new Date(p.bossPassedAt));
@@ -57,8 +58,8 @@ export function reviewAvailable(p: PowerProgress | undefined, now = Date.now()):
 
 export function whatsNext(p: PowerProgress | undefined, now = Date.now()): string {
   const t = tierOf(p);
-  if (t === "none") return "Play the scene and finish training to earn bronze.";
-  if (t === "bronze") return `Win the Boss Challenge (${BOSS_PASS} of 4 right first try) for silver.`;
+  if (t === "none") return "Watch the video to earn bronze.";
+  if (t === "bronze") return `Ace the Quick Check (${BOSS_PASS} of 4 right first try) for silver.`;
   if (t === "gold") return "Gold! You mastered this power.";
   const parts: string[] = [];
   if (p?.missionDoneAt === undefined) parts.push("do the real-life mission");
@@ -90,14 +91,14 @@ export function nextUp(all: PowerProgress[], now = Date.now()): { power: Power; 
   if (due) return { power: due, reason: "Power-Up review ready! Win it for gold." };
   for (const want of ["none", "bronze"] as Tier[]) {
     const pw = POWERS.find((x) => tierOf(map.get(x.id)) === want);
-    if (pw) return { power: pw, reason: want === "none" ? "Your next power to unlock." : "Beat the Boss Challenge for silver." };
+    if (pw) return { power: pw, reason: want === "none" ? "Your next video to watch." : "Ace the Quick Check for silver." };
   }
   const goldLeft = POWERS.find((x) => tierOf(map.get(x.id)) !== "gold");
   if (goldLeft) return { power: goldLeft, reason: "Go for gold with a real-life mission." };
   return { power: POWERS[0], reason: "Every badge is gold. Replay any power for fun!" };
 }
 
-/** Score a boss attempt: count of questions answered right on the first try. */
+/** Score a Quick Check attempt: count of questions answered right on the first try. */
 export function bossScore(firstTry: boolean[]): { score: number; stars: 0 | 1 | 2 | 3; passed: boolean } {
   const score = firstTry.filter(Boolean).length;
   const stars = (score >= 4 ? 3 : score === 3 ? 2 : score >= 2 ? 1 : 0) as 0 | 1 | 2 | 3;

@@ -12,7 +12,7 @@ export const PICKS: Pick[] = [
   { title: "Beat Robo at Chess", line: "Can you checkmate the computer on Easy?", href: "/games/chess/", emoji: "♟️" },
   { title: "Solve a Clue Club case", line: "Spot the clue and catch the culprit.", href: "/little-learners/", emoji: "🔍", external: true },
   { title: "Watch a Brave Heart story", line: "You choose what happens next.", href: "/little-learners/", emoji: "🎭", external: true },
-  { title: "Watch a life skill cartoon", line: "Sam, Sagana and Quizzy learn something new.", href: "/watch/", emoji: "🎬" },
+  { title: "Watch a life skill cartoon", line: "Sam, Sagana and Quizzy learn something new.", href: "/powers/", emoji: "🎬" },
   { title: "Brain Gym workout", line: "Three quick puzzles to wake up your brain.", href: "/brain-gym/", emoji: "🧠" },
   { title: "Write a story", line: "Spin a hero, a place and a problem.", href: "/tools/story-spinner/", emoji: "📝" },
   { title: "Connect Four", line: "Get four in a row before the computer.", href: "/games/connect-four/", emoji: "🔴" },

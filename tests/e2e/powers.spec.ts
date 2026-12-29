@@ -14,41 +14,50 @@ async function answerRight(page: Page, powerId: string, firstWrong = false) {
   await page.getByRole("button", { name: /^(Next|Finish)/ }).click();
 }
 
-test("play a whole power: scene → cards → training → bronze → boss → silver → mission", async ({ page }) => {
+/** Jump the power's video to its last seconds, as if the child watched it all. */
+async function watchToEnd(page: Page) {
+  const video = page.locator("video");
+  await expect(video).toBeVisible();
+  await video.evaluate(async (v: HTMLVideoElement) => {
+    v.muted = true;
+    if (!v.duration) await new Promise((r) => v.addEventListener("loadedmetadata", r, { once: true }));
+    v.currentTime = v.duration - 0.3;
+    await v.play().catch(() => undefined);
+  });
+}
+
+test("a whole power: watch the video → bronze → quick check → silver → mission", async ({ page }) => {
   await page.goto("/powers/");
   await expect(page.getByRole("heading", { name: "Be Brave, Kind & Strong" })).toBeVisible();
-  await expect(page.getByText("0 of 18 badges earned")).toBeVisible();
+  await expect(page.getByText("0 of 22 badges earned")).toBeVisible();
 
   await page.goto("/powers/play/?id=needs-ninja");
   await expect(page.getByRole("heading", { name: "Needs or Wants?" })).toBeVisible();
 
-  // Scene: interactive choices with character feedback (a wrong pick first, then the right one).
-  await page.getByRole("button", { name: /You decide/ }).click();
-  await answerRight(page, "needs-ninja", true);
-  await answerRight(page, "needs-ninja");
+  // The video, with captions on and a poster, and a real file behind it.
+  const video = page.locator("video");
+  await expect(video).toHaveAttribute("poster", "/videos/needs-ninja.jpg");
+  await expect(video.locator("track")).toHaveAttribute("src", "/videos/needs-ninja.vtt");
+  const duration = await video.evaluate(async (v: HTMLVideoElement) => {
+    if (!v.duration) await new Promise((r) => v.addEventListener("loadedmetadata", r, { once: true }));
+    return v.duration;
+  });
+  expect(duration).toBeGreaterThan(40);
+  await expect(page.getByText(/Watch to the end to unlock/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Quick check", exact: true })).toBeDisabled();
 
-  // Power cards.
-  for (let i = 1; i <= 3; i++) await page.getByRole("button", { name: new RegExp(`Card ${i}`) }).click();
-  await expect(page.getByText("POWER TIP 3")).toBeVisible();
-  await page.getByRole("button", { name: /Got all 3 cards/ }).click();
-
-  // Training: sort needs and wants.
-  const groups = (getPower("needs-ninja")!.activity as { groups: { label: string; items: string[] }[] }).groups;
-  for (let n = 0; n < 9; n++) {
-    const card = (await page.locator("p.font-display.text-2xl").first().textContent())!.trim();
-    const label = groups.find((g) => g.items.includes(card))!.label;
-    await page.getByRole("button", { name: label, exact: true }).click();
-  }
+  await watchToEnd(page);
   await expect(page.getByRole("dialog")).toContainText("Bronze badge unlocked!");
   await page.getByRole("button", { name: "Awesome!" }).click();
 
-  // Boss challenge → silver.
-  await page.getByRole("button", { name: /On to the Boss Challenge/ }).click();
-  await page.getByRole("button", { name: /Face the boss/ }).click();
-  for (let r = 0; r < 4; r++) await answerRight(page, "needs-ninja");
+  // Quick check → silver (a wrong pick first shows why, then the right one).
+  await page.getByRole("button", { name: /Quick check: 4 questions/ }).click();
+  await page.getByRole("button", { name: "I'm ready!" }).click();
+  await answerRight(page, "needs-ninja", true);
+  for (let r = 0; r < 3; r++) await answerRight(page, "needs-ninja");
   await expect(page.getByRole("dialog")).toContainText("Silver badge!");
   await page.getByRole("button", { name: "Awesome!" }).click();
-  await expect(page.getByRole("heading", { name: "You beat the boss!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Super learner!" })).toBeVisible();
 
   // Mission: grown-up confirms; review is locked until tomorrow (spaced practice).
   await page.getByRole("button", { name: /Go to my mission/ }).click();
@@ -57,21 +66,34 @@ test("play a whole power: scene → cards → training → bronze → boss → s
   await page.getByRole("button", { name: "Yes, I saw it!" }).click();
   await expect(page.getByText(/Mission complete/)).toBeVisible();
   await expect(page.getByText(/Come back tomorrow for your Power-Up review/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Next video: Save, Spend, Share|Next video:/ })).toBeVisible();
 
   // Progress persists across a reload and shows on the hub.
   await page.reload();
   await expect(page.getByRole("img", { name: "Needs Ninja badge: Silver" }).first()).toBeVisible();
   await page.goto("/powers/");
-  await expect(page.getByText("1 of 18 badges earned · 1 at silver or gold")).toBeVisible();
+  await expect(page.getByText("1 of 22 badges earned · 1 at silver or gold")).toBeVisible();
   await page.goto("/powers/review/?id=needs-ninja");
   await expect(page.getByText(/opens tomorrow/)).toBeVisible();
 });
 
+test("every power card shows its video picture, and the files exist", async ({ page, request }) => {
+  await page.goto("/powers/");
+  const posters = page.locator('img[src^="/videos/"]');
+  await expect(posters).toHaveCount(22);
+  for (const id of ["clean-hands", "calm-turtle", "safety-star"]) {
+    for (const ext of ["mp4", "vtt", "jpg"]) expect((await request.get(`/videos/${id}.${ext}`)).ok(), `${id}.${ext}`).toBe(true);
+  }
+  await page.getByRole("link", { name: /Clean Hands, Happy Hands/ }).click();
+  await expect(page.getByRole("heading", { name: "Clean Hands, Happy Hands" })).toBeVisible();
+  await expect(page.locator("video")).toHaveAttribute("poster", "/videos/clean-hands.jpg");
+});
+
 test("sensitive powers ask for a grown-up first and never ask kids to save personal details", async ({ page }) => {
   await page.goto("/powers/play/?id=safety-star");
-  await expect(page.getByText(/best to do with a grown-up/)).toBeVisible();
+  await expect(page.getByText(/best to watch with a grown-up/)).toBeVisible();
   await page.getByRole("button", { name: "Yes, a grown-up is here" }).click();
-  await expect(page.getByRole("button", { name: /You decide/ })).toBeVisible();
+  await expect(page.locator("video")).toBeVisible();
 });
 
 test("mood picker suggests a power", async ({ page }) => {

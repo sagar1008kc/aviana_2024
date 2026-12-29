@@ -130,7 +130,6 @@ test("navigation reaches every main section", async ({ page }, info) => {
     ["Games", "Ready to play?", false],
     ["Books", "Books for kids and families", info.project.name === "mobile"],
     ["Tools", "Handy tools", true],
-    ["Watch & Learn", "Life skill cartoons", true],
     ["Brain Gym", "Warm up your brain", true],
     ["My Diary", "Daily life & learning journal", true],
     ["My Progress", "Look how you're growing", true],

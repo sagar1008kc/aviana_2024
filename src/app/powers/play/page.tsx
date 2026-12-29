@@ -3,22 +3,19 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { castOf, getPower, getRealm, type CharacterId, type Power } from "@/content/powers";
-import { track } from "@/lib/analytics";
+import { formatSeconds, getPower, getRealm, POWERS, videoOf, type Power } from "@/content/powers";
+import { timer, track } from "@/lib/analytics";
 import { getPowerProgress, putPowerProgress } from "@/lib/db";
 import { bossScore, emptyProgress, reviewAvailable, tierOf, whatsNext, type PowerProgress, type Tier } from "@/lib/powers";
-import { PowerActivityView } from "@/components/PowerActivities";
 import { BadgeCelebration, ChoiceRunner } from "@/components/PowerChallenge";
-import { Avatar, BadgeRosette, ReadButton, TierStars, useReadAloud } from "@/components/academy";
+import { BadgeRosette, ReadButton, TierStars, useReadAloud } from "@/components/academy";
 import { Quizzy } from "@/components/Brand";
 import { Icon } from "@/components/Icon";
 import { ErrorNote, Loading } from "@/components/ui";
 
 const STEPS = [
-  { id: "scene", label: "Scene", icon: "play" },
-  { id: "cards", label: "Power cards", icon: "sparkle" },
-  { id: "train", label: "Train", icon: "brain" },
-  { id: "boss", label: "Boss", icon: "trophy" },
+  { id: "watch", label: "Watch", icon: "play" },
+  { id: "check", label: "Quick check", icon: "trophy" },
   { id: "mission", label: "Mission", icon: "target" },
 ] as const;
 type StepId = (typeof STEPS)[number]["id"];
@@ -29,7 +26,7 @@ function Journey() {
   const id = useSearchParams().get("id") ?? "";
   const power = getPower(id);
   const [prog, setProg] = useState<PowerProgress | null>(null);
-  const [step, setStep] = useState<StepId>("scene");
+  const [step, setStep] = useState<StepId>("watch");
   const [grownUpOk, setGrownUpOk] = useState(false);
   const [celebrate, setCelebrate] = useState<Exclude<Tier, "none"> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +42,7 @@ function Journey() {
     getPowerProgress(power.id).then((p) => {
       const pr = p ?? emptyProgress(power.id);
       setProg(pr);
-      setStep(!pr.sceneDone ? "scene" : !pr.cardsDone ? "cards" : !pr.activityDone ? "train" : pr.bossPassedAt === undefined ? "boss" : "mission");
+      setStep(!(pr.sceneDone && pr.activityDone) ? "watch" : pr.bossPassedAt === undefined ? "check" : "mission");
     }, (e) => setError(String(e)));
   }, [power]);
 
@@ -65,15 +62,15 @@ function Journey() {
 
   const realm = getRealm(power.realm);
   const tier = tierOf(prog);
-  const { hero, mentor } = castOf(power);
-  const done: Record<StepId, boolean> = { scene: prog.sceneDone, cards: prog.cardsDone, train: prog.activityDone, boss: prog.bossPassedAt !== undefined, mission: prog.missionDoneAt !== undefined };
+  const done: Record<StepId, boolean> = { watch: prog.sceneDone && prog.activityDone, check: prog.bossPassedAt !== undefined, mission: prog.missionDoneAt !== undefined };
+  const next = POWERS[(POWERS.findIndex((p) => p.id === power.id) + 1) % POWERS.length];
 
-  if (power.withGrownUp && !grownUpOk && !prog.sceneDone) {
+  if (power.withGrownUp && !grownUpOk && !done.watch) {
     return (
       <div className="mx-auto flex max-w-lg flex-col items-center gap-4 py-10 text-center">
         <Quizzy mood="calm" size={120} />
         <h1 className="text-3xl font-bold">{power.title}</h1>
-        <p className="text-lg text-ink-soft">This power is best to do <strong>with a grown-up</strong> you trust. Is a grown-up with you right now?</p>
+        <p className="text-lg text-ink-soft">This video is best to watch <strong>with a grown-up</strong> you trust, so you can talk about it together. Is a grown-up with you right now?</p>
         <div className="flex flex-wrap justify-center gap-2">
           <button className="btn btn-primary" onClick={() => setGrownUpOk(true)}>Yes, a grown-up is here</button>
           <Link className="btn btn-ghost" href="/powers/">Not now</Link>
@@ -96,7 +93,7 @@ function Journey() {
         </div>
       </header>
 
-      <nav aria-label="Power steps" className="grid grid-cols-5 gap-1.5">
+      <nav aria-label="Power steps" className="grid grid-cols-3 gap-1.5">
         {STEPS.map((s, i) => {
           const unlocked = i === 0 || done[STEPS[i - 1].id] || done[s.id];
           return (
@@ -109,111 +106,97 @@ function Journey() {
       </nav>
 
       <section ref={stepRef} className="card scroll-mt-24 p-4 sm:p-6" aria-live="polite">
-        {step === "scene" && <Scene power={power} hero={hero} mentor={mentor} onDone={async () => { await save({ sceneDone: true }); setStep("cards"); }} />}
-        {step === "cards" && <Cards power={power} onDone={async () => { await save({ cardsDone: true }); setStep("train"); }} />}
-        {step === "train" && (
-          <div className="space-y-4">
-            <h2 className="text-2xl font-bold">Training time!</h2>
-            <PowerActivityView activity={power.activity} saved={prog.activityData} onDone={(data) => {
-              if (data?.partial) { void save({ activityData: data }); return; }
-              void save({ activityDone: true, activityData: data ?? prog.activityData });
-            }} />
-            {prog.activityDone && <button className="btn btn-sun w-full" onClick={() => setStep("boss")}>On to the Boss Challenge <Icon name="arrowRight" /></button>}
-          </div>
-        )}
-        {step === "boss" && <Boss power={power} hero={hero} mentor={mentor} best={prog.bossBest} onResult={async (score, passed) => {
+        {step === "watch" && <Watch power={power} watched={done.watch} onWatched={() => void save({ sceneDone: true, cardsDone: true, activityDone: true })} onNext={() => setStep("check")} />}
+        {step === "check" && <Check power={power} best={prog.bossBest} onResult={async (score, passed) => {
           await save({ bossBest: Math.max(prog.bossBest, score), ...(passed && prog.bossPassedAt === undefined ? { bossPassedAt: Date.now() } : {}) });
-        }} onNext={() => setStep("mission")} />}
-        {step === "mission" && <Mission power={power} prog={prog} save={save} />}
+        }} onNext={() => setStep("mission")} onRewatch={() => setStep("watch")} />}
+        {step === "mission" && <Mission power={power} prog={prog} save={save} next={next} />}
       </section>
     </div>
   );
 }
 
-function Scene({ power, hero, mentor, onDone }: { power: Power; hero: CharacterId; mentor: CharacterId; onDone: () => void }) {
-  const [playing, setPlaying] = useState(false);
+/** The power's cartoon. Watching it to the end (or nearly) earns bronze. */
+function Watch({ power, watched, onWatched, onNext }: { power: Power; watched: boolean; onWatched: () => void; onNext: () => void }) {
+  const v = videoOf(power.id);
+  const ref = useRef<HTMLVideoElement>(null);
+  const [done, setDone] = useState(watched);
+  const stop = useRef<(() => void) | null>(null);
   const read = useReadAloud();
-  const setup = power.story.slice(0, 2);
+  useEffect(() => () => stop.current?.(), []);
+  const finish = () => {
+    if (done) return;
+    setDone(true);
+    track("power_video_done", { power: power.id });
+    if (!watched) onWatched();
+  };
   return (
     <div className="space-y-4">
       <div className="rounded-2xl bg-paper p-4">
         <p className="font-display text-sm font-semibold uppercase tracking-wide text-grape-600">The big question</p>
         <p className="font-display text-2xl font-semibold">{power.bigQuestion}</p>
       </div>
-      {!playing ? (
-        <>
-          <div className="space-y-3">
-            {setup.map((p, i) => (
-              <div key={i} className={`flex items-end gap-3 ${p.who !== "narrator" && i % 2 ? "flex-row-reverse text-right" : ""}`}>
-                <Avatar who={p.who} face={i === 0 ? "think" : "happy"} size={56} />
-                <div className="max-w-[80%] rounded-2xl border-2 border-ink bg-white p-3">
-                  {p.scene && <p className="text-sm font-extrabold text-ink-mute">{p.scene}</p>}
-                  <p className="text-lg font-bold">{p.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <ReadButton read={read} text={setup.map((p) => `${p.scene ?? ""} ${p.text}`).join(" ")} />
-            <button className="btn btn-primary flex-1" onClick={() => setPlaying(true)}>You decide! <Icon name="arrowRight" /></button>
-          </div>
-        </>
-      ) : (
-        <ChoiceRunner questions={power.check.slice(0, 2)} hero={hero} mentor={mentor} shuffle={false} label={(i, n) => `Scene choice ${i + 1} of ${n}`} onFinish={onDone} />
-      )}
-    </div>
-  );
-}
-
-function Cards({ power, onDone }: { power: Power; onDone: () => void }) {
-  const [flipped, setFlipped] = useState<number[]>([]);
-  const all = flipped.length === power.learned.length;
-  return (
-    <div className="space-y-4">
-      <h2 className="text-2xl font-bold">Collect your power cards</h2>
-      <p className="text-ink-soft">Tap each card to reveal a power tip.</p>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {power.learned.map((t, i) => {
-          const open = flipped.includes(i);
-          return (
-            <button key={i} type="button" aria-pressed={open} onClick={() => setFlipped((f) => (f.includes(i) ? f : [...f, i]))}
-              className={`flex min-h-40 flex-col items-center justify-center gap-2 rounded-blob border-2 border-ink p-4 text-center shadow-pop transition ${open ? "bg-white animate-pop" : "bg-grape-500 text-white hover:-translate-y-1"}`}>
-              {open ? <><span className="font-display text-sm font-semibold text-grape-600">POWER TIP {i + 1}</span><span className="text-lg font-bold">{t}</span></>
-                : <><span className="text-5xl" aria-hidden="true">✨</span><span className="font-display text-xl font-semibold">Card {i + 1}</span><span className="text-sm">Tap to reveal</span></>}
-            </button>
-          );
-        })}
+      <div className="overflow-hidden rounded-2xl border-2 border-ink bg-ink shadow-pop">
+        <video ref={ref} key={power.id} className="aspect-video w-full" controls playsInline preload="metadata" poster={v.poster}
+          aria-label={`Video: ${power.title}`}
+          onPlay={() => { if (!stop.current) { track("power_video_play", { power: power.id }); stop.current = timer("power_video_time", { power: power.id }); } }}
+          onPause={() => { stop.current?.(); stop.current = null; }}
+          onTimeUpdate={(e) => { const el = e.currentTarget; if (el.duration && el.currentTime / el.duration >= 0.9) finish(); }}
+          onEnded={() => { stop.current?.(); stop.current = null; finish(); }}>
+          <source src={v.src} type="video/mp4" />
+          <track kind="captions" src={v.captions} srcLang="en" label="English" default />
+        </video>
       </div>
-      {all && <button className="btn btn-primary w-full animate-pop" onClick={onDone}>Got all 3 cards! Start training <Icon name="arrowRight" /></button>}
+      <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-mute">
+        <span className="chip"><Icon name="play" size={14} /> {formatSeconds(power.seconds)}</span>
+        <span>Captions are on. Tap CC to turn them off.</span>
+      </p>
+      <div className="rounded-2xl border-2 border-ink/15 bg-white p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-bold">Remember</h2>
+          <ReadButton read={read} text={power.learned.join(" ")} />
+        </div>
+        <ol className="mt-2 space-y-2">
+          {power.learned.map((t, i) => (
+            <li key={t} className="flex items-start gap-3 text-lg font-bold">
+              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-grape-500 font-display text-white">{i + 1}</span>{t}
+            </li>
+          ))}
+        </ol>
+      </div>
+      {done
+        ? <button className="btn btn-primary w-full animate-pop" onClick={onNext}>Quick check: 4 questions <Icon name="arrowRight" /></button>
+        : <p className="rounded-2xl bg-sky-50 p-3 text-center font-bold text-sky-700">Watch to the end to unlock the quick check and your bronze badge.</p>}
     </div>
   );
 }
 
-function Boss({ power, hero, mentor, best, onResult, onNext }: { power: Power; hero: CharacterId; mentor: CharacterId; best: number; onResult: (score: number, passed: boolean) => Promise<void>; onNext: () => void }) {
+function Check({ power, best, onResult, onNext, onRewatch }: { power: Power; best: number; onResult: (score: number, passed: boolean) => Promise<void>; onNext: () => void; onRewatch: () => void }) {
   const [run, setRun] = useState(0);
   const [state, setState] = useState<"intro" | "play" | "done">("intro");
   const [result, setResult] = useState<ReturnType<typeof bossScore> | null>(null);
   if (state === "intro") {
     return (
       <div className="flex flex-col items-center gap-3 text-center">
-        <span className="text-6xl" aria-hidden="true">🐉</span>
-        <h2 className="text-3xl font-bold">Boss Challenge</h2>
-        <p className="max-w-md text-lg text-ink-soft">4 tricky situations, all mixed up. Get <strong>3 right on your first try</strong> to earn silver! You can always fix wrong answers to learn.</p>
+        <Quizzy mood="think" size={110} />
+        <h2 className="text-3xl font-bold">Quick check</h2>
+        <p className="max-w-md text-lg text-ink-soft">4 questions about the video. Get <strong>3 right on your first try</strong> to earn silver! If you pick a wrong one, you can try again and learn why.</p>
         {best > 0 && <p className="chip">Best so far: {best} of 4</p>}
-        <button className="btn btn-primary" onClick={() => setState("play")}>Face the boss!</button>
+        <button className="btn btn-primary" onClick={() => setState("play")}>I'm ready!</button>
       </div>
     );
   }
   if (state === "play") {
-    return <ChoiceRunner key={run} questions={power.check} hero={hero} mentor={mentor} label={(i, n) => `Boss round ${i + 1} of ${n}`} onFinish={async (ft) => { const r = bossScore(ft); setResult(r); setState("done"); await onResult(r.score, r.passed); }} />;
+    return <ChoiceRunner key={run} questions={power.check} label={(i, n) => `Question ${i + 1} of ${n}`} onFinish={async (ft) => { const r = bossScore(ft); setResult(r); setState("done"); track("power_check", { power: power.id, score: r.score }); await onResult(r.score, r.passed); }} />;
   }
   return (
     <div className="flex flex-col items-center gap-3 text-center" role="status">
       <p className="text-5xl" aria-label={`${result!.stars} of 3 stars`}>{"⭐".repeat(result!.stars)}{"☆".repeat(3 - result!.stars)}</p>
-      <h2 className="text-3xl font-bold">{result!.passed ? "You beat the boss!" : "So close!"}</h2>
-      <p className="text-lg text-ink-soft">{result!.score} of 4 right on the first try. {result!.passed ? "Next: your real-life mission." : "Try again — you learned the answers, so you're even stronger now."}</p>
+      <h2 className="text-3xl font-bold">{result!.passed ? "Super learner!" : "So close!"}</h2>
+      <p className="text-lg text-ink-soft">{result!.score} of 4 right on the first try. {result!.passed ? "Next: your real-life mission." : "Watch the video again, then have another go. You're getting stronger!"}</p>
       <div className="flex flex-wrap justify-center gap-2">
-        {!result!.passed && <button className="btn btn-primary" onClick={() => { setRun(run + 1); setState("play"); }}>Rematch!</button>}
+        {!result!.passed && <button className="btn btn-primary" onClick={() => { setRun(run + 1); setState("play"); }}>Try again</button>}
+        {!result!.passed && <button className="btn btn-ghost" onClick={onRewatch}><Icon name="play" /> Watch again</button>}
         {result!.passed && <button className="btn btn-primary" onClick={onNext}>Go to my mission <Icon name="arrowRight" /></button>}
         {result!.passed && result!.score < 4 && <button className="btn btn-ghost" onClick={() => { setRun(run + 1); setState("play"); }}>Go for 3 stars</button>}
       </div>
@@ -221,7 +204,7 @@ function Boss({ power, hero, mentor, best, onResult, onNext }: { power: Power; h
   );
 }
 
-function Mission({ power, prog, save }: { power: Power; prog: PowerProgress; save: (p: Partial<PowerProgress>) => Promise<void> }) {
+function Mission({ power, prog, save, next }: { power: Power; prog: PowerProgress; save: (p: Partial<PowerProgress>) => Promise<void>; next: Power }) {
   const [confirm, setConfirm] = useState(false);
   const silver = prog.bossPassedAt !== undefined;
   return (
@@ -268,7 +251,10 @@ function Mission({ power, prog, save }: { power: Power; prog: PowerProgress; sav
         <p className="mt-2 text-ink-soft">{power.grownUps.text}</p>
         <p className="mt-2 text-sm text-ink-mute">Sources: {power.grownUps.sources.join(" · ")}</p>
       </details>
-      <Link href="/powers/" className="btn btn-ghost w-full">Back to all powers</Link>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Link href={`/powers/play/?id=${next.id}`} className="btn btn-primary">Next video: {next.title} <Icon name="arrowRight" /></Link>
+        <Link href="/powers/" className="btn btn-ghost">Back to all powers</Link>
+      </div>
     </div>
   );
 }

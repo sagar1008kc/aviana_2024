@@ -5,7 +5,9 @@
  * characters stand, what they are doing, props, a step card, effects) and then plays its
  * lines one after another. Anything a beat leaves out carries over from the beat before.
  *
- * Characters (all made up): Sagana (she/her), Sam (he/him), Quizzy the robot, Mom.
+ * Characters (all made up): Sagana (she/her), Sam (he/him), Quizzy the robot, Mom, Dad, Grandpa,
+ * Auntie, Ms. Rivera the teacher, a store helper, a grown-up at the park, and kids Leo, Maya and Max.
+ * One video for each Superpower Academy power; the id is the power id.
  * Positions: the stage is 1280 x 720; x is where a character stands, feet on the floor.
  */
 
@@ -15,11 +17,23 @@ export const VOICES = {
   sam: { voice: "am_puck", speed: 1.0, pitch: 1.14 },
   quizzy: { voice: "bm_fable", speed: 0.98 },
   mom: { voice: "af_kore", speed: 0.95 },
+  dad: { voice: "am_michael", speed: 0.95 },
+  grandpa: { voice: "bm_george", speed: 0.9 },
+  teacher: { voice: "bf_emma", speed: 0.95 },
+  auntie: { voice: "af_sarah", speed: 0.98 },
+  helper: { voice: "am_eric", speed: 0.95 },
+  stranger: { voice: "am_adam", speed: 0.98 },
+  leo: { voice: "am_echo", speed: 1.0, pitch: 1.12 },
+  maya: { voice: "af_sky", speed: 1.0, pitch: 1.1 },
+  max: { voice: "am_liam", speed: 1.0, pitch: 1.12 },
 };
 
-export const CARTOONS = [
+import { POWERS_A } from "./powers-a.mjs";
+import { POWERS_B } from "./powers-b.mjs";
+
+const LIFE = [
   {
-    id: "hands",
+    id: "clean-hands",
     title: "Clean Hands, Happy Hands",
     beats: [
       { bg: "park", cam: [1.05, 640, 380], cast: { sam: { x: 470, face: 1, mood: "happy", pose: "dig", muddy: true }, sagana: { x: 900, face: -1, mood: "happy" } }, props: { sandbox: { x: 470 }, snack: { x: 900 } },
@@ -50,33 +64,7 @@ export const CARTOONS = [
     ],
   },
   {
-    id: "calm",
-    title: "Balloon Breathing",
-    beats: [
-      { bg: "playroom", cam: [1.1, 640, 380], props: { tower: { x: 720, state: "tall" } }, cast: { sam: { x: 520, face: 1, pose: "reach", mood: "happy" }, sagana: { x: 1040, face: -1, pose: "stand", mood: "happy" } },
-        lines: [{ who: "narrator", text: "Sam is building the tallest tower ever." }, { who: "sam", text: "Just one more block, and it'll touch the sky!" }] },
-      { props: { tower: { x: 720, state: "fallen" } }, cast: { sam: { pose: "stomp", mood: "angry" } }, fx: { kind: "steam", on: "sam" }, cam: [1.45, 560, 360],
-        lines: [{ who: "sam", text: "No! It fell down! I'm so mad!" }] },
-      { cam: [1.15, 760, 380], cast: { sagana: { x: 860, pose: "stand", mood: "worried" }, sam: { pose: "crossed", mood: "angry" } },
-        lines: [{ who: "sagana", text: "Sam, your face is all red. Are you okay?" }, { who: "sam", text: "I want to kick all the blocks!", pose: "stomp" }] },
-      { cast: { quizzy: { x: 1110, face: -1, pose: "wave", mood: "calm" } },
-        lines: [{ who: "quizzy", text: "Whoa, that's a big feeling! It's okay to feel angry. But kicking can hurt someone. Let's try balloon breathing." }] },
-      { card: "Breathe in: 1, 2, 3, 4", cam: [1.3, 640, 380], fx: { kind: "balloon", on: "sam", mode: "in" }, cast: { sam: { pose: "breathe", mood: "calm" }, sagana: { x: 990, mood: "calm", pose: "breathe" }, quizzy: { pose: "breathe" } },
-        lines: [{ who: "quizzy", text: "Put your hands on your tummy. Breathe in slowly through your nose, and fill your tummy up like a balloon. One, two, three, four." }] },
-      { poster: true, card: "Breathe out: 4, 3, 2, 1", fx: { kind: "balloon", on: "sam", mode: "out" },
-        lines: [{ who: "quizzy", text: "Now let the air out slowly through your mouth, like a balloon floating down. Four, three, two, one." }] },
-      { card: null, cam: [1.2, 640, 380], fx: { kind: "balloon", on: "sam", mode: "cycle" }, cast: { sagana: { mood: "calm" } },
-        lines: [{ who: "narrator", text: "Sam fills his balloon three more times. The hot, angry feeling cools down." }], hold: 2 },
-      { fx: { kind: "sparkles", on: "sam" }, cast: { sam: { pose: "stand", mood: "happy" }, sagana: { pose: "stand", mood: "happy" }, quizzy: { pose: "stand" } },
-        lines: [{ who: "sam", text: "I feel calmer now. My tummy balloon really helped." }, { who: "quizzy", text: "When you're calm, your brain can think again. What could you do now?" }] },
-      { fx: null, props: { tower: { x: 720, state: "built" } }, cast: { sam: { x: 560, pose: "think", mood: "happy" }, sagana: { x: 880, pose: "cheer", mood: "happy" } },
-        lines: [{ who: "sam", text: "I can build it again, with a bigger bottom so it doesn't wobble!" }, { who: "sagana", text: "I'll help you!" }] },
-      { card: "Stop · Breathe · Think", cam: [1.05, 640, 380], fx: { kind: "confetti" }, cast: { sam: { pose: "cheer" }, quizzy: { pose: "cheer" } },
-        lines: [{ who: "narrator", text: "Next time a big feeling grows inside you, stop, fill your balloon, and then think." }], hold: 1 },
-    ],
-  },
-  {
-    id: "road",
+    id: "stop-look-listen",
     title: "Stop, Look, Listen",
     beats: [
       { bg: "street", cam: [1.05, 560, 380], cast: { mom: { from: -160, x: 180, face: 1, pose: "walk", mood: "happy", hand: "sagana" }, sagana: { from: 10, x: 350, face: 1, pose: "walk", mood: "happy" } },
@@ -102,7 +90,7 @@ export const CARTOONS = [
     ],
   },
   {
-    id: "money",
+    id: "saving-superstar",
     title: "Save, Spend, Share",
     beats: [
       { bg: "kitchen", cam: [1.1, 640, 380], props: { coins: { x: 600, n: 6 } }, cast: { sagana: { x: 470, face: 1, pose: "handsUp", mood: "excited" } },
@@ -126,7 +114,7 @@ export const CARTOONS = [
     ],
   },
   {
-    id: "sorry",
+    id: "say-sorry",
     title: "How to Say Sorry",
     beats: [
       { bg: "playroom", cam: [1.15, 640, 390], props: { table: { x: 640, drawing: "rocket", cup: true } }, cast: { sam: { x: 470, face: 1, pose: "draw", mood: "happy" } },
@@ -153,7 +141,7 @@ export const CARTOONS = [
     ],
   },
   {
-    id: "teeth",
+    id: "brush-champ",
     title: "Brush Like a Champ",
     beats: [
       { bg: "bedroom", night: true, cam: [1.1, 640, 380], cast: { sam: { x: 560, face: 1, pose: "yawn", mood: "sleepy", pajamas: true } },
@@ -176,3 +164,6 @@ export const CARTOONS = [
     ],
   },
 ];
+
+// Played in this order on the site's Superpower Academy.
+export const CARTOONS = [...LIFE, ...POWERS_A, ...POWERS_B];

@@ -16,7 +16,7 @@ describe("Today's pick", () => {
   });
 
   it("only links to pages that exist", () => {
-    const pages = new Set(["/little-learners/", "/watch/", "/brain-gym/", "/powers/", "/learn/", ...GAMES.map((g) => `/games/${g.slug}/`), ...TOOLS.map((t) => `/tools/${t.slug}/`)]);
+    const pages = new Set(["/little-learners/", "/brain-gym/", "/powers/", "/learn/", ...GAMES.map((g) => `/games/${g.slug}/`), ...TOOLS.map((t) => `/tools/${t.slug}/`)]);
     for (const p of PICKS) expect(pages, p.title).toContain(p.href);
     for (const p of PICKS) expect(!!p.external, p.title).toBe(p.href.startsWith("/little-learners/"));
   });

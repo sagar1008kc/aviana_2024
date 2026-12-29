@@ -1,7 +1,7 @@
 /**
  * Avianaa life-skill cartoons, step 3b: records each cartoon as a video, with captions and a picture.
  *
- *   node content-tools/cartoons/render.cjs --work WORK_DIR --out public/watch [--only hands] [--posters]
+ *   node content-tools/cartoons/render.cjs --work WORK_DIR --out public/videos [--only hands] [--posters]
  * WORK_DIR holds audio/ from narrate.py. The engine is bundled into WORK_DIR/stage first, then headless
  * Chromium draws every frame (30 a second) and ffmpeg joins the frames with the recorded voices.
  */
@@ -12,7 +12,7 @@ const path = require("path");
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const WORK = arg("work");
-const OUT = arg("out", "public/watch");
+const OUT = arg("out", "public/videos");
 const ONLY = (arg("only", "") || "").split(",").filter(Boolean);
 const STILLS = arg("stills", "");
 const POSTERS = process.argv.includes("--posters"); // only remake the pictures shown before each video plays // comma-separated seconds: save these frames as PNGs instead of making a video
@@ -73,6 +73,14 @@ async function record(page, id, timing) {
   return { duration: +p.end.toFixed(2) };
 }
 
+/** The site shows each video's length; keep src/content/powers/videos.ts in step with the files. */
+function writeLengths(manifest) {
+  const ids = Object.keys(manifest).filter((id) => fs.existsSync(path.join(OUT, `${id}.mp4`))).sort();
+  const body = ids.map((id) => `  ${JSON.stringify(id)}: ${Math.round(manifest[id].duration * 10) / 10},`).join("\n");
+  fs.writeFileSync(path.join(__dirname, "..", "..", "src", "content", "powers", "videos.ts"),
+    `/** Video lengths in seconds, written by content-tools/cartoons/render.cjs. */\nexport const VIDEO_SECONDS: Record<string, number> = {\n${body}\n};\n`);
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const stage = bundle();
@@ -94,4 +102,5 @@ async function record(page, id, timing) {
     console.log(id, r.duration, `${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
   await browser.close();
+  if (!STILLS && !POSTERS) writeLengths(manifest);
 })().catch((e) => { console.error(e); process.exit(1); });

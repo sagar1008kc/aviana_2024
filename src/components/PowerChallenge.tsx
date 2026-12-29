@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { CharacterId, CheckQuestion } from "@/content/powers";
-import { CHARACTERS } from "@/content/powers";
+import type { CheckQuestion } from "@/content/powers";
 import type { Tier } from "@/lib/powers";
-import { Avatar, BadgeRosette, Confetti, ReadButton, useReadAloud, type Face } from "./academy";
+import { BadgeRosette, Confetti, ReadButton, useReadAloud } from "./academy";
+import { Quizzy } from "./Brand";
 import { Icon } from "./Icon";
 
 function shuffled<T>(xs: T[]): T[] {
@@ -21,10 +21,8 @@ function shuffled<T>(xs: T[]): T[] {
  * child can try again (learning), but `firstTry` records whether each was right
  * on the first pick (used for boss and review scoring).
  */
-export function ChoiceRunner({ questions, hero, mentor, onFinish, label, shuffle = true }: {
+export function ChoiceRunner({ questions, onFinish, label, shuffle = true }: {
   questions: CheckQuestion[];
-  hero: CharacterId;
-  mentor: CharacterId;
   onFinish: (firstTry: boolean[]) => void;
   label: (i: number, n: number) => string;
   shuffle?: boolean;
@@ -37,7 +35,6 @@ export function ChoiceRunner({ questions, hero, mentor, onFinish, label, shuffle
   const read = useReadAloud();
   const q = qs[i];
   const correctPicked = picked !== null && q.options[picked].correct;
-  const face: Face = picked === null ? "think" : correctPicked ? "happy" : "sad";
 
   const choose = (k: number) => {
     if (correctPicked) return;
@@ -60,7 +57,7 @@ export function ChoiceRunner({ questions, hero, mentor, onFinish, label, shuffle
         <div className="flex gap-1" aria-hidden="true">{qs.map((_, k) => <span key={k} className={`h-2.5 w-8 rounded-full ${k < i ? (firstTry[k] ? "bg-mint-500" : "bg-sun-500") : k === i ? "bg-grape-500" : "bg-ink/10"}`} />)}</div>
       </div>
       <div className="flex items-start gap-3">
-        <Avatar who={hero} face={face} size={64} />
+        <div className="shrink-0"><Quizzy mood={picked === null ? "think" : correctPicked ? "happy" : "calm"} size={64} /></div>
         <div className="flex-1 rounded-2xl rounded-tl-none border-2 border-ink bg-white p-4">
           <p className="font-display text-xl font-semibold leading-snug sm:text-2xl">{q.prompt}</p>
           <div className="mt-2"><ReadButton read={read} text={`${q.prompt} ${q.options.map((o, k) => `Choice ${k + 1}: ${o.text}.`).join(" ")}`} /></div>
@@ -79,10 +76,9 @@ export function ChoiceRunner({ questions, hero, mentor, onFinish, label, shuffle
         })}
       </div>
       {picked !== null && (
-        <div className="flex items-start gap-3 animate-pop" role="status">
-          <Avatar who={mentor} face={correctPicked ? "happy" : "think"} size={52} />
-          <div className={`flex-1 rounded-2xl rounded-tl-none border-2 p-3 ${correctPicked ? "border-mint-600 bg-mint-50" : "border-sun-700 bg-sun-50"}`}>
-            <p className="text-xs font-extrabold text-ink-mute">{CHARACTERS[mentor].name}</p>
+        <div className="animate-pop" role="status">
+          <div className={`rounded-2xl border-2 p-3 ${correctPicked ? "border-mint-600 bg-mint-50" : "border-sun-700 bg-sun-50"}`}>
+            <p className="text-xs font-extrabold text-ink-mute">{correctPicked ? "Yes!" : "Hmm, not quite"}</p>
             <p className="text-lg font-bold">{q.options[picked].feedback}</p>
             {!correctPicked && <p className="mt-1 text-sm font-extrabold text-sun-700">Try another choice!</p>}
           </div>
@@ -94,8 +90,8 @@ export function ChoiceRunner({ questions, hero, mentor, onFinish, label, shuffle
 }
 
 const TIER_TEXT: Record<Exclude<Tier, "none">, { title: string; line: string; pts: number }> = {
-  bronze: { title: "Bronze badge unlocked!", line: "You played the scene and finished training.", pts: 10 },
-  silver: { title: "Silver badge!", line: "You beat the Boss Challenge.", pts: 15 },
+  bronze: { title: "Bronze badge unlocked!", line: "You watched the whole video. Now try the quick check!", pts: 10 },
+  silver: { title: "Silver badge!", line: "You aced the quick check.", pts: 15 },
   gold: { title: "GOLD badge!", line: "You used this power in real life and remembered it days later. That's mastery!", pts: 25 },
 };
 
