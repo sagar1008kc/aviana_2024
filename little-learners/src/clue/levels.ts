@@ -5,7 +5,10 @@
 import { features, petFeatures, HAIR, SKIN, type Look, type Pet } from "./people";
 import type { Prop, Room } from "./rooms";
 
-export type Tier = "rookie" | "detective" | "master";
+export type Tier = "rookie" | "detective" | "master" | "mastermind";
+
+/** What a statement says, for logic levels: who did it, who didn't, or whether another suspect is lying. */
+export type Stmt = { did: string } | { not: string } | { lying: string } | { truthful: string };
 
 export interface Suspect {
   id: string;
@@ -17,6 +20,8 @@ export interface Suspect {
   says?: string;
   /** Tags for what their story claims, used by the rule (shown as "says:<tag>"). */
   claims?: string[];
+  /** The meaning of `says` on logic levels (checked by the solver). */
+  stmt?: Stmt;
 }
 
 export interface Level {
@@ -28,11 +33,20 @@ export interface Level {
   /** The banner question; `keyword` is highlighted inside it. */
   question: string;
   keyword: string;
+  /** An extra rule shown under the question (logic levels): "Only ONE of them is telling the truth." */
+  note?: string;
   room: Room;
   props: Prop[];
   suspects: Suspect[];
   /** The giveaway: the guilty one shows every `all` feature and none of the `none` features. */
-  rule: { all: string[]; none?: string[] };
+  rule: {
+    all: string[];
+    none?: string[];
+    /** Logic levels: exactly this many statements are true when the culprit is right. */
+    truths?: number;
+    /** "Who is telling the truth?" levels: the answer is the only one whose story fits what they look like. */
+    truthful?: boolean;
+  };
   answer: string;
   /** Spotlights for the reveal: "<suspectId>.<anchor>" or "prop.<anchor>". */
   reveal: { at: string; label: string }[];
@@ -48,6 +62,7 @@ export const TIERS: { id: Tier; name: string; blurb: string }[] = [
   { id: "rookie", name: "Rookie", blurb: "One big clue in the picture." },
   { id: "detective", name: "Detective", blurb: "Small, sneaky details." },
   { id: "master", name: "Master", blurb: "Liars, and clues that must all match." },
+  { id: "mastermind", name: "Mastermind", blurb: "Logic puzzles: who is lying, who is telling the truth?" },
 ];
 
 const S = SKIN, H = HAIR;
@@ -370,8 +385,119 @@ export const LEVELS: Level[] = [
     hint: "Three clues: the crown left gold dust, the thief walked across the wet floor, and the case is very high. Who matches all three?",
     explain: "The thief needed gold dust on their hands, wet shoes from the wet floor, and enough height to reach the tall case. Only Vera has all three. And she's hiding her hands!",
   },
+  {
+    id: "lastcookie", n: 16, tier: "mastermind", title: "The Last Cookie",
+    question: "Who ate the last cookie?", keyword: "last cookie",
+    note: "Only ONE of them is telling the truth.",
+    room: "kitchen", scene: "The kitchen again. The cookie jar is empty. Two children have cookie crumbs on their clothes.",
+    props: [{ kind: "cookieJar", x: 150, y: 292 }],
+    suspects: [
+      { id: "nova", name: "Nova", x: 250, says: "Rex ate it.", stmt: { did: "rex" }, look: { age: "kid", skin: S.brown, hair: "ponytail", hairColor: H.black, top: "tee", topColor: "#ab47bc", bottom: "#37474f", shoes: "#fff", marks: ["crumbs"], face: "smile" } },
+      { id: "rex", name: "Rex", x: 375, says: "Nova is lying.", stmt: { lying: "nova" }, look: { age: "kid", skin: S.fair, hair: "spiky", hairColor: H.brown, top: "sweater", topColor: "#ffb300", bottom: "#1e3a5f", shoes: "#e53935", marks: ["crumbs"], pose: "crossed", face: "smirk" } },
+      { id: "tia", name: "Tia", x: 505, says: "Nova ate it.", stmt: { did: "nova" }, look: { age: "teen", skin: S.tan, hair: "long", hairColor: H.auburn, top: "hoodie", topColor: "#26a69a", bottom: "#455a64", shoes: "#fff", pose: "hold", hold: "book" } },
+      { id: "gus", name: "Uncle Gus", x: 635, says: "Rex is telling the truth.", stmt: { truthful: "rex" }, look: { age: "adult", skin: S.light, hair: "short", hairColor: H.black, top: "sweater", topColor: "#5c6bc0", bottom: "#263238", shoes: "#3e2723", pose: "hold", hold: "mug", beard: true } },
+    ],
+    rule: { all: ["crumbs"], truths: 1 }, answer: "rex",
+    reveal: [{ at: "rex.torso", label: "Crumbs" }, { at: "prop.jar", label: "Empty jar" }],
+    wrong: {
+      nova: "If Nova ate it, Rex, Tia and Uncle Gus would ALL be telling the truth. That's three true statements, not one.",
+      tia: "Tia has no crumbs on her. And if she ate it, two statements would be true, not one.",
+      gus: "Uncle Gus has no crumbs on him. And if he ate it, two statements would be true, not one.",
+    },
+    hint: "Crumbs point to Nova or Rex. Try each one as the cookie eater, and count how many statements would be true. Only one way gives exactly ONE true statement.",
+    explain: "If Rex ate it, only Nova is telling the truth: one true statement, just like the rule says. Rex lied when he said Nova was lying, and Uncle Gus believed him.",
+  },
+  {
+    id: "stories", n: 17, tier: "mastermind", title: "Mixed-up Stories",
+    question: "Who is telling the truth?", keyword: "truth",
+    note: "Three of them are fibbing. Their clothes give them away.",
+    room: "park", scene: "A park on a sunny afternoon. Four children each say what they were doing.",
+    props: [],
+    suspects: [
+      { id: "wren", name: "Wren", x: 300, says: "I was swimming at the pool.", claims: ["swimming"], look: { age: "kid", skin: S.light, hair: "long", hairColor: H.blond, top: "tee", topColor: "#29b6f6", bottom: "#1565c0", bottomKind: "shorts", shoes: "#fff", marks: ["sandFeet"], face: "smile" } },
+      { id: "otto", name: "Otto", x: 420, says: "I was building castles in the sandpit.", claims: ["sandpit"], look: { age: "kid", skin: S.tan, hair: "curly", hairColor: H.black, top: "tee", topColor: "#ff7043", bottom: "#455a64", bottomKind: "shorts", shoes: "#43a047", marks: ["grassKnees"], pose: "hips" } },
+      { id: "lola", name: "Lola", x: 540, says: "I was playing soccer.", claims: ["soccer"], look: { age: "kid", skin: S.brown, hair: "bun", hairColor: H.black, top: "tee", topColor: "#fdd835", bottom: "#37474f", shoes: "#fff", marks: ["paintBlue"], face: "grin" } },
+      { id: "ravi", name: "Ravi", x: 660, says: "I was painting the fence.", claims: ["painting"], look: { age: "kid", skin: S.fair, hair: "short", hairColor: H.red, top: "apron", topColor: "#8d6e63", bottom: "#37474f", shoes: "#5d4037", marks: ["paintGreen"], face: "smile" } },
+    ],
+    rule: { all: [], truthful: true }, answer: "ravi",
+    reveal: [{ at: "ravi.handR", label: "Green paint" }, { at: "wren.hair", label: "Dry hair" }, { at: "lola.knee", label: "No shin guards" }],
+    wrong: {
+      wren: "Wren says she was swimming, but her hair is bone dry. Those sandy feet say beach, not pool.",
+      otto: "Otto says sandpit, but there's no sand on him at all, only grass stains on his knees.",
+      lola: "Lola says soccer, but she has no shin guards, and there's blue paint on her hand!",
+    },
+    hint: "Check each story against the picture. Swimming makes wet hair. A sandpit makes sandy feet. Soccer players wear shin guards. Painting leaves paint.",
+    explain: "Only Ravi's story fits: he's wearing an apron and his hand is covered in green paint. Wren is dry, Otto has no sand, and Lola has no shin guards.",
+  },
+  {
+    id: "vase", n: 18, tier: "mastermind", title: "The Broken Vase",
+    question: "Who broke the vase?", keyword: "vase",
+    note: "Only ONE of them is telling the truth.",
+    room: "living", scene: "A living room. A blue vase has fallen off a little side table and smashed on the floor, with its flowers.",
+    props: [{ kind: "brokenVase", x: 110, y: 470 }],
+    suspects: [
+      { id: "hana", name: "Hana", x: 320, says: "Felix broke it.", stmt: { did: "felix" }, look: { age: "kid", skin: S.tan, hair: "bob", hairColor: H.black, top: "sweater", topColor: "#ec407a", bottom: "#37474f", shoes: "#fff", pose: "hips" } },
+      { id: "felix", name: "Felix", x: 440, says: "Cara broke it.", stmt: { did: "cara" }, look: { age: "kid", skin: S.light, hair: "curly", hairColor: H.blond, top: "tee", topColor: "#43a047", bottom: "#1565c0", shoes: "#212121", face: "o" } },
+      { id: "cara", name: "Cara", x: 560, says: "Felix is lying.", stmt: { lying: "felix" }, look: { age: "kid", skin: S.deep, hair: "long", hairColor: H.black, top: "dress", topColor: "#7e57c2", bottom: "#7e57c2", shoes: "#4a148c", pose: "crossed" } },
+      { id: "dion", name: "Dion", x: 680, says: "I didn't break it.", stmt: { not: "dion" }, look: { age: "kid", skin: S.brown, hair: "buzz", hairColor: H.black, top: "hoodie", topColor: "#ffa726", bottom: "#455a64", shoes: "#1e88e5", pose: "behind", face: "smile" } },
+    ],
+    rule: { all: [], truths: 1 }, answer: "dion",
+    reveal: [{ at: "cara.mouth", label: "The only truth" }, { at: "dion.mouth", label: "Not true!" }, { at: "prop.vase", label: "Broken vase" }],
+    wrong: {
+      hana: "If Hana broke it, Cara and Dion would both be telling the truth. That's two true statements, not one.",
+      felix: "If Felix broke it, Hana, Cara and Dion would all be telling the truth. That's three, not one.",
+      cara: "If Cara broke it, Felix and Dion would both be telling the truth. That's two, not one.",
+    },
+    hint: "Try each child as the vase breaker. For each one, count how many of the four statements would be true. You need exactly ONE.",
+    explain: "If Dion broke it, Hana is wrong, Felix is wrong, and Dion is fibbing. Only Cara is telling the truth when she says Felix is lying. Exactly one true statement!",
+  },
+  {
+    id: "wetprints", n: 19, tier: "mastermind", title: "Wet Footprints",
+    question: "Who left the wet footprints?", keyword: "wet footprints",
+    note: "Only ONE of them is telling the truth. The picture helps too!",
+    room: "hallway", scene: "The hallway on a rainy day. Water drips by the front door, and a trail of wet footprints crosses the clean floor.",
+    props: [{ kind: "doorDrips", x: 580, y: 395 }, { kind: "wetPrints", x1: 120, x2: 560, y: 490 }],
+    suspects: [
+      { id: "pablo", name: "Pablo", x: 140, says: "Gemma did it.", stmt: { did: "gemma" }, look: { age: "kid", skin: S.tan, hair: "short", hairColor: H.black, top: "coat", topColor: "#1e88e5", bottom: "#263238", shoes: "#5d4037", marks: ["wetShoes"], face: "neutral" } },
+      { id: "gemma", name: "Gemma", x: 265, says: "I didn't do it.", stmt: { not: "gemma" }, look: { age: "kid", skin: S.fair, hair: "ponytail", hairColor: H.red, top: "coat", topColor: "#fdd835", bottom: "#1565c0", shoes: "#c62828", marks: ["wetShoes"], pose: "behind", face: "smile" } },
+      { id: "uma", name: "Uma", x: 390, says: "Pablo did it.", stmt: { did: "pablo" }, look: { age: "teen", skin: S.brown, hair: "bun", hairColor: H.black, top: "sweater", topColor: "#26a69a", bottom: "#455a64", shoes: "#fff", pose: "hold", hold: "book" } },
+      { id: "hal", name: "Grandpa Hal", x: 505, says: "Uma is telling the truth.", stmt: { truthful: "uma" }, look: { age: "elder", skin: S.light, hair: "grey", hairColor: H.grey, top: "vest", topColor: "#8d6e63", bottom: "#5d4037", shoes: "#3e2723", glasses: true, pose: "hold", hold: "newspaper" } },
+    ],
+    rule: { all: ["wetShoes"], truths: 1 }, answer: "gemma",
+    reveal: [{ at: "gemma.feet", label: "Wet shoes" }, { at: "prop.prints", label: "Wet prints" }],
+    wrong: {
+      pablo: "Pablo's shoes are wet, but if he did it, Gemma, Uma and Grandpa Hal would all be telling the truth. That's three, not one.",
+      uma: "The logic almost works for Uma, but look at her shoes: they're dry. She didn't walk in from the rain.",
+      hal: "Grandpa Hal's slippers are dry. He hasn't been outside.",
+    },
+    hint: "Two steps. First, the picture: whose shoes are wet? Then try each of them, and count the true statements. You need exactly ONE.",
+    explain: "Only Pablo and Gemma have wet shoes. If Pablo did it, three statements would be true. If Gemma did it, only Pablo is telling the truth. That's exactly one, so it's Gemma!",
+  },
+  {
+    id: "cup", n: 20, tier: "mastermind", title: "The School Cup",
+    question: "Who took the School Cup?", keyword: "School Cup",
+    note: "Exactly TWO of them are telling the truth.",
+    room: "classroom", scene: "A classroom. High on the wall, the green shelf for the School Cup is empty. A sign says WET PAINT.",
+    props: [{ kind: "trophyStand", x: 84, y: 150 }],
+    suspects: [
+      { id: "grant", name: "Mr. Grant", x: 250, says: "Ms. Ivy took it.", stmt: { did: "ivy" }, look: { age: "adult", skin: S.brown, hair: "short", hairColor: H.black, top: "jacket", topColor: "#5d4037", bottom: "#263238", shoes: "#212121", marks: ["paintGreen"], glasses: true, face: "neutral" } },
+      { id: "ivy", name: "Ms. Ivy", x: 370, says: "Mr. Grant is lying.", stmt: { lying: "grant" }, look: { age: "adult", skin: S.fair, hair: "bun", hairColor: H.auburn, top: "sweater", topColor: "#7e57c2", bottom: "#37474f", shoes: "#4a148c", marks: ["paintGreen"], pose: "hips" } },
+      { id: "teddy", name: "Teddy", x: 485, says: "I didn't take it.", stmt: { not: "teddy" }, look: { age: "kid", skin: S.tan, hair: "spiky", hairColor: H.black, top: "tee", topColor: "#ef5350", bottom: "#1565c0", shoes: "#fff", marks: ["paintGreen"], face: "worried" } },
+      { id: "kim", name: "Coach Kim", x: 600, says: "Teddy took it.", stmt: { did: "teddy" }, look: { age: "adult", skin: S.light, hair: "ponytail", hairColor: H.black, top: "hoodie", topColor: "#1e88e5", bottom: "#263238", shoes: "#fff", hat: "cap", hatColor: "#e53935", pose: "hold", hold: "clipboard" } },
+      { id: "rosie", name: "Rosie", x: 715, says: "Mr. Grant is telling the truth.", stmt: { truthful: "grant" }, look: { age: "kid", skin: S.deep, hair: "curly", hairColor: H.black, top: "dress", topColor: "#ffca28", bottom: "#ffca28", shoes: "#880e4f", face: "smile" } },
+    ],
+    rule: { all: ["paintGreen", "tall"], truths: 2 }, answer: "grant",
+    reveal: [{ at: "prop.stand", label: "High shelf" }, { at: "prop.paint", label: "Wet green paint" }, { at: "grant.handR", label: "Green paint" }, { at: "grant.top", label: "Tall enough" }],
+    wrong: {
+      ivy: "Ms. Ivy is tall and has green paint, but if she took it, Mr. Grant, Teddy and Rosie would all be telling the truth. That's three, not two.",
+      teddy: "Teddy touched the wet paint, but he's far too short to reach that high shelf.",
+      kim: "Coach Kim can reach, but her hands are clean. Whoever took the cup touched the wet green paint.",
+      rosie: "Rosie is too short to reach the shelf, and there's no paint on her.",
+    },
+    hint: "Picture first: the thief is tall AND touched the wet green paint. That leaves two grown-ups. Try each one and count the true statements. You need exactly TWO.",
+    explain: "Only Mr. Grant and Ms. Ivy are tall with green paint. If Ms. Ivy took it, three statements are true. If Mr. Grant took it, only Ms. Ivy and Teddy are telling the truth: exactly two. Case closed!",
+  },
 ];
-
 /** What a suspect visibly shows, plus what their story claims. */
 export function suspectFeatures(s: Suspect): string[] {
   const f = s.look ? features(s.look) : s.pet ? petFeatures(s.pet) : [];
@@ -379,12 +505,51 @@ export function suspectFeatures(s: Suspect): string[] {
   return f;
 }
 
+/** What a story needs to be true: every group must have at least one of its features. */
+export const CLAIM_NEEDS: Record<string, string[][]> = {
+  swimming: [["wetHair"]],
+  sandpit: [["sandFeet"]],
+  soccer: [["shinGuards"]],
+  painting: [["paintGreen", "paintBlue", "paintRed"]],
+};
+
+/** Whether a suspect's story fits what they look like (for "who is telling the truth?" levels). */
+export function storyFits(s: Suspect): boolean {
+  const f = suspectFeatures(s);
+  return (s.claims ?? []).every((c) => (CLAIM_NEEDS[c] ?? [["never"]]).every((any) => any.some((k) => f.includes(k))));
+}
+
+/**
+ * Which statements are true if `culprit` did it. Statements about other speakers ("X is lying") are solved by
+ * trying every true/false pattern and keeping the ones that agree with themselves. Returns every consistent pattern.
+ */
+export function truthPatterns(level: Level, culprit: string): boolean[][] {
+  const sp = level.suspects;
+  const idx = (id: string) => sp.findIndex((s) => s.id === id);
+  const out: boolean[][] = [];
+  for (let m = 0; m < 1 << sp.length; m++) {
+    const t = sp.map((_, i) => ((m >> i) & 1) === 1);
+    const ok = sp.every((s, i) => {
+      const st = s.stmt;
+      if (!st) return !t[i];
+      const v = "did" in st ? culprit === st.did : "not" in st ? culprit !== st.not : "lying" in st ? !t[idx(st.lying)] : t[idx(st.truthful)];
+      return v === t[i];
+    });
+    if (ok) out.push(t);
+  }
+  return out;
+}
+
 /** Every suspect who fits the level's rule (exactly one in a fair riddle). */
 export function solve(level: Level): string[] {
+  const r = level.rule;
   return level.suspects
     .filter((s) => {
       const f = suspectFeatures(s);
-      return level.rule.all.every((k) => f.includes(k)) && !(level.rule.none ?? []).some((k) => f.includes(k));
+      if (!r.all.every((k) => f.includes(k)) || (r.none ?? []).some((k) => f.includes(k))) return false;
+      if (r.truthful && !storyFits(s)) return false;
+      if (r.truths !== undefined && !truthPatterns(level, s.id).some((t) => t.filter(Boolean).length === r.truths)) return false;
+      return true;
     })
     .map((s) => s.id);
 }

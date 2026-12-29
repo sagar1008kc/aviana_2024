@@ -1,9 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
+import { CASES } from "../../little-learners/src/clue/story";
 
 // Clue Club lives inside Little Learners: the level map at /little-learners/#clue-club, levels at #clue-club/level-N.
 const SAVE = { stars: 0, quests: 0, music: false, age: "big", played: {}, progress: {}, player: { kind: "girl", name: "Aviana" } };
-const IDS = ["cookies", "rain", "handprint", "puppies", "window", "hamster", "cake", "sunflower", "mitten", "truth", "footprints", "library", "cupcakes", "present", "crown"];
-const ANSWERS = ["Sam", "Zoe", "Kai", "Snowy", "Theo", "Finn", "Luna", "Remi", "Hugo", "Tom", "Sol", "Rosa", "Dad", "Milo", "Vera"];
+const IDS = ["cookies", "rain", "handprint", "puppies", "window", "hamster", "cake", "sunflower", "mitten", "truth", "footprints", "library", "cupcakes", "present", "crown", "lastcookie", "stories", "vase", "wetprints", "cup"];
+const ANSWERS = ["Sam", "Zoe", "Kai", "Snowy", "Theo", "Finn", "Luna", "Remi", "Hugo", "Tom", "Sol", "Rosa", "Dad", "Milo", "Vera", "Rex", "Ravi", "Dion", "Gemma", "Mr. Grant"];
 
 type W = Window & { __game?: { scale: { zoom: number }; textures: { list: object }; scene: { isActive(k: string): boolean; getScene(k: string): { children: { list: { type: string; name: string; x: number; y: number; input?: unknown; width: number }[] } } } } };
 
@@ -50,14 +51,26 @@ async function openFromCatalog(page: Page) {
   }).toPass({ timeout: 15_000 });
 }
 
-const chip = (page: Page, name: string) => page.locator(".cc-chip").filter({ hasText: name });
+const chip = (page: Page, name: string) => page.locator(".cc-card-main").filter({ has: page.locator(".cc-card-name", { hasText: name }) });
 const accuse = (page: Page) => page.locator('[data-act="accuse"]');
 const total = (page: Page) => page.locator(".cc-total");
 
+/** The case film waits behind a start card: "Skip, I'll just look" goes straight to the line-up. */
+async function skipFilm(page: Page) {
+  const skip = page.getByRole("button", { name: "Skip, I'll just look" });
+  if (await skip.isVisible()) await skip.click();
+}
+
 async function guess(page: Page, name: string) {
-  await page.locator(".cc-chip").filter({ hasText: name }).first().click();
+  await chip(page, name).first().click();
   await expect(accuse(page)).toHaveText(`Accuse ${name}`);
   await accuse(page).click();
+}
+
+/** "Prove it!": picks the clue that proves it. */
+async function prove(page: Page, levelId: string) {
+  await expect(page.getByRole("heading", { name: "Prove it! Which clue proves it?" })).toBeVisible();
+  await page.locator(".cc-proof-opt").filter({ hasText: CASES[levelId].proof.right }).click();
 }
 
 test("Clue Club: in the Big catalog, opens on the level map, and Back returns to Little Learners", async ({ page }) => {
@@ -69,8 +82,8 @@ test("Clue Club: in the Big catalog, opens on the level map, and Back returns to
   await expect(page.getByRole("heading", { level: 1, name: "Clue Club" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Level 1: The Cookie Jar\. Not solved yet/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Level 2: Rainy Doorway\. Locked/ })).toHaveAttribute("aria-disabled", "true");
-  await expect(total(page)).toHaveText("★ 0/45");
-  for (const tier of ["Rookie", "Detective", "Master"]) await expect(page.getByRole("heading", { level: 2, name: new RegExp(tier) })).toBeVisible();
+  await expect(total(page)).toHaveText("★ 0/60");
+  for (const tier of ["Rookie", "Detective", "Master", "Mastermind"]) await expect(page.getByRole("heading", { level: 2, name: new RegExp(`^${tier} `) })).toBeVisible();
 
   // Browser Back closes Clue Club and shows the Little Learners games again.
   await page.goBack();
@@ -113,7 +126,13 @@ test("Clue Club: a wrong guess is ruled out with a reason, tapping the culprit i
   await expect(page).toHaveURL(/#clue-club\/level-1$/);
   await expect(page.getByRole("heading", { level: 1, name: "Who ate the cookies?" })).toBeVisible();
   await expect(page.locator(".cc-badge")).toHaveCount(4);
+  await expect(page.getByRole("button", { name: /Play the case/ }).first()).toBeVisible();
+  await skipFilm(page);
+  await expect(page.locator(".cc-start")).toHaveCount(0);
   await expect(accuse(page)).toHaveAttribute("aria-disabled", "true");
+  // Every suspect has an answer card below the picture with their own words.
+  await expect(page.locator(".cc-card")).toHaveCount(4);
+  await expect(chip(page, "Sam")).toContainText("Cookies? What cookies?");
 
   // Wrong: Mia is ruled out with a specific reason, and can't be picked again.
   await guess(page, "Mia");
@@ -130,7 +149,14 @@ test("Clue Club: a wrong guess is ruled out with a reason, tapping the culprit i
   // Pick Sam by tapping him in the picture.
   await page.getByRole("button", { name: /^Suspect 4, Sam/ }).click();
   await accuse(page).click();
+  // Caught! Sam owns up, then the detective proves it. A clue that doesn't prove it is crossed out.
+  await expect(page.locator(".cc-got")).toHaveText(/You caught Sam!/);
+  await expect(page.locator(".cc-reply")).toContainText("I ate them");
+  await page.locator(".cc-proof-opt").filter({ hasText: "Leo is wearing headphones" }).click();
+  await expect(page.locator(".cc-proof-opt").filter({ hasText: "Leo is wearing headphones" })).toHaveAttribute("aria-disabled", "true");
+  await prove(page, "cookies");
   await expect(page.getByRole("heading", { name: /Case closed!/ })).toBeVisible();
+  await expect(page.locator(".cc-small").first()).toContainText("first try next time");
   await expect(page.getByRole("heading", { name: /Case closed!/ })).toContainText("2 of 3 stars");
   await expect(page.locator(".cc-tag")).toHaveCount(3); // spotlights: crumbs, chocolate, empty jar
   await expect(page.locator(".cc-explain")).toContainText("crumbs all down his sweater");
@@ -138,7 +164,7 @@ test("Clue Club: a wrong guess is ruled out with a reason, tapping the culprit i
 
   // The result waits for the child: a quick second tap where Accuse was does nothing.
   await page.waitForTimeout(900);
-  await page.getByRole("button", { name: "Next level ▶" }).click();
+  await page.getByRole("button", { name: "Next case ▶" }).click();
   await expect(page).toHaveURL(/#clue-club\/level-2$/);
   await expect(page.getByRole("heading", { level: 1, name: "Who just came in from the rain?" })).toBeVisible();
 
@@ -147,12 +173,15 @@ test("Clue Club: a wrong guess is ruled out with a reason, tapping the culprit i
   await expect(page).toHaveURL(/#clue-club$/);
   await expect(page.getByRole("button", { name: /Level 1: The Cookie Jar\. 2 of 3 stars/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Level 2: Rainy Doorway\. Not solved yet/ })).toContainText("Play");
-  await expect(total(page)).toHaveText("★ 2/45");
+  await expect(total(page)).toHaveText("★ 2/60");
 
-  // Replaying for 3 stars raises the best; it never lowers it.
+  // Replaying for 3 stars raises the best; it never lowers it. A first-try proof earns the 🔎 seal.
   await page.getByRole("button", { name: /Level 1: The Cookie Jar/ }).click();
+  await skipFilm(page);
   await guess(page, "Sam");
+  await prove(page, "cookies");
   await expect(page.getByRole("heading", { name: /Case closed!/ })).toContainText("3 of 3 stars");
+  await expect(page.locator(".cc-seal-line")).toContainText("Proof found on the first try");
   await page.reload();
   await expect(total(page)).toHaveText("★ 3");
   expect(errors).toEqual([]);
@@ -163,6 +192,7 @@ test("Clue Club: after two misses, Show me reveals the answer for 1 star; double
   await page.goto("/little-learners/#clue-club/level-7");
   await page.reload();
   await expect(page.getByRole("heading", { level: 1, name: "Who took a bite of the birthday cake?" })).toBeVisible();
+  await skipFilm(page);
   await expect(page.getByRole("button", { name: "Show me the answer" })).toHaveCount(0);
   await guess(page, "Max");
   await expect(page.locator(".cc-fb-wrong")).toContainText("gap in the middle");
@@ -206,7 +236,7 @@ test("Clue Club: the magnifier follows taps and arrow keys, and Escape puts it a
   await page.goto("/little-learners/#clue-club/level-1");
   await page.reload();
   await page.getByRole("button", { name: /Magnifier/ }).click();
-  await expect(page.getByRole("button", { name: /Magnifier on/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: /Lens on/ })).toHaveAttribute("aria-pressed", "true");
   const stage = page.locator(".cc-stage");
   const box = (await stage.boundingBox())!;
   await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.6);
@@ -231,24 +261,33 @@ test("Clue Club: keyboard only: number keys pick, Enter accuses, focus lands on 
   await fresh(page, solvedUpTo(9));
   await page.goto("/little-learners/#clue-club/level-10");
   await page.reload();
-  await expect(page.locator(".cc-says li")).toHaveCount(4);
-  await expect(page.locator(".cc-says")).toContainText("I was reading my book the whole time.");
+  await page.getByRole("button", { name: "Skip, I'll just look" }).press("Enter");
+  await expect(page.locator(".cc-card")).toHaveCount(4);
+  await expect(chip(page, "Tom")).toContainText("I was reading my book the whole time.");
   await page.keyboard.press("2");
   await expect(chip(page, "Tom")).toBeFocused();
   await expect(chip(page, "Tom")).toHaveAttribute("aria-pressed", "true");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  await expect(accuse(page)).toBeFocused();
+  // Detective notes: mark a statement true or false.
+  const note = page.locator('[data-act="note"][data-id="tom"]');
+  await note.press("Enter");
+  await expect(note).toHaveText("✓ True");
+  await note.press("Enter");
+  await expect(note).toHaveText("✗ False");
+  await accuse(page).focus();
   await page.keyboard.press("Enter");
+  await expect(page.locator("#cc-proof-h")).toBeFocused();
+  // Number keys choose a clue on "Prove it!".
+  const right = await page.locator(".cc-proof-opt").evaluateAll((bs, t) => bs.findIndex((b) => b.textContent!.includes(t)), CASES.truth.proof.right);
+  await page.keyboard.press(String(right + 1));
   await expect(page.locator("#cc-res-h")).toBeFocused();
+  await expect(page.locator(".cc-truth li.is-f")).toContainText("Tom");
   await expect(page.locator(".cc-tag").filter({ hasText: "Upside-down book" })).toBeVisible();
   // The picture description names the giveaway for screen-reader players.
   await expect(page.locator(".cc-desc")).toContainText("holding a book, held upside down");
 });
 
-test("Clue Club: all fifteen cases, 45 stars, and the games screen does not pile up pictures meanwhile", async ({ page }) => {
-  test.setTimeout(120_000);
+test("Clue Club: all twenty cases, 60 stars, and the games screen does not pile up pictures meanwhile", async ({ page }) => {
+  test.setTimeout(180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await fresh(page);
@@ -260,16 +299,19 @@ test("Clue Club: all fifteen cases, 45 stars, and the games screen does not pile
   let texBefore = -1;
   await expect.poll(async () => { const n = await textures(); const same = n === texBefore; texBefore = n; return same; }, { intervals: [1000] }).toBe(true);
   await page.getByRole("button", { name: /Level 1:/ }).click();
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 20; i++) {
     await expect(page).toHaveURL(new RegExp(`#clue-club/level-${i + 1}$`));
+    await skipFilm(page);
     await guess(page, ANSWERS[i]);
+    await prove(page, IDS[i]);
     await expect(page.getByRole("heading", { name: /Case closed!/ })).toContainText("3 of 3 stars");
     await page.waitForTimeout(820);
-    await page.getByRole("button", { name: i < 14 ? "Next level ▶" : "See all levels" }).click();
+    await page.getByRole("button", { name: i < 19 ? "Next case ▶" : "See all levels" }).click();
   }
   await expect(page).toHaveURL(/#clue-club$/);
-  await expect(total(page)).toHaveText("★ 45/45");
-  await expect(page.locator(".cc-foot")).toContainText("Master Detective");
+  await expect(total(page)).toHaveText("★ 60/60");
+  await expect(page.locator(".cc-hero-stats")).toContainText("20/20 proofs");
+  await expect(page.locator(".cc-foot")).toContainText("Mastermind Detective");
   expect(await textures()).toBe(texBefore);
   expect(errors).toEqual([]);
 });
@@ -289,7 +331,65 @@ test("Clue Club: reduced motion, narrow phone layout and big touch targets", asy
     const small = await page.$$eval("#clue-club button:not(.cc-suspect)", (bs) => bs.filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height < 44; }).map((b) => b.textContent));
     expect(small, hash).toEqual([]);
   }
+  await skipFilm(page);
   await guess(page, "Sam");
+  await prove(page, "cookies");
   expect(await page.locator(".cc-ring").first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   await ctx.close();
+});
+
+test("Clue Club: the case film plays the recorded voices with captions, moves the camera, pauses, and the next case starts by itself", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const clips: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/little-learners/clue/")) clips.push(r.url().split("/little-learners/clue/")[1]); });
+  await fresh(page);
+  await page.goto("/little-learners/#clue-club/level-1");
+  await page.reload();
+  await expect(page.locator(".cc-start-len")).toHaveText(/^0:\d\d$/);
+  await page.locator(".cc-start-play").click();
+  await expect(page.locator(".cc-caption")).toContainText("Chief Hart");
+  await expect(page.locator(".cc-caption")).toContainText("Case number one");
+  await expect.poll(() => clips).toContain("cookies/brief-0.mp3");
+  // The recordings are real files.
+  const res = await page.request.get("/little-learners/clue/cookies/brief-0.mp3");
+  expect(res.status()).toBe(200);
+  expect((await res.body()).length).toBeGreaterThan(5000);
+  // The camera zooms in on the cookie jar (unless the device asks for less motion).
+  await expect.poll(() => page.locator(".cc-cam").evaluate((el) => el.style.transform)).toMatch(/scale\(2\.2/);
+  // The next line is a suspect speaking, captioned with their number and name.
+  await expect(page.locator(".cc-caption")).toContainText("Ava", { timeout: 20_000 });
+  await expect(page.locator(".cc-badge.is-talking")).toHaveAttribute("data-id", "ava");
+  const pause = page.getByRole("button", { name: "Pause the case" });
+  await pause.click();
+  await expect(page.getByRole("button", { name: "Play the case" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Play the case" }).first().click();
+  await page.getByRole("button", { name: "Skip ⏭" }).click();
+  await expect(page.locator(".cc-filmrow")).toHaveClass(/is-empty/);
+  await expect(page.getByRole("button", { name: /Replay the case/ })).toBeVisible();
+  // Read the case as text too.
+  await page.locator(".cc-desc summary").click();
+  await expect(page.locator(".cc-script")).toContainText("Cookies? What cookies?");
+  await guess(page, "Sam");
+  await prove(page, "cookies");
+  await page.waitForTimeout(900);
+  await page.getByRole("button", { name: "Next case ▶" }).click();
+  // The child chose to listen, so the next case film starts by itself.
+  await expect(page.locator(".cc-caption")).toContainText("Splish, splash", { timeout: 10_000 });
+  expect(errors).toEqual([]);
+});
+
+test("Clue Club: Mastermind logic case: the rule is on screen and the truth table explains the answer", async ({ page }) => {
+  await fresh(page, solvedUpTo(17));
+  await page.goto("/little-learners/#clue-club/level-18");
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Who broke the vase?" })).toBeVisible();
+  await expect(page.locator(".cc-rule")).toContainText("Only ONE of them is telling the truth.");
+  await skipFilm(page);
+  await guess(page, "Felix");
+  await expect(page.locator(".cc-fb-wrong")).toContainText("three");
+  await guess(page, "Dion");
+  await prove(page, "vase");
+  await expect(page.locator(".cc-truth li.is-t")).toHaveCount(1);
+  await expect(page.locator(".cc-truth li.is-t")).toContainText("Cara");
 });

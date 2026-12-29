@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { LEVELS, TIERS, describe as describeSuspect, isCorrect, parseRoute, solve, suspectFeatures } from "../../little-learners/src/clue/levels";
+import { existsSync, readFileSync } from "node:fs";
+import { LEVELS, TIERS, describe as describeSuspect, isCorrect, parseRoute, solve, storyFits, suspectFeatures, truthPatterns } from "../../little-learners/src/clue/levels";
+import { CASES, COMMON, clip } from "../../little-learners/src/clue/story";
 import { ClueProgress, STORE_KEY, parse, starsFor, type Store } from "../../little-learners/src/clue/progress";
 import { H, W, buildScene, placeTags, spot } from "../../little-learners/src/clue/scene";
 
@@ -13,17 +15,19 @@ const SAYS: Record<string, RegExp> = {
   crumbs: /crumbs/, chocolate: /smudge/, wetHair: /wet hair/, puddle: /puddle/, paintBlue: /blue paint/, soilPaws: /soil/, leafHead: /leaf/,
   shinGuards: /shin guards/, hamsterHood: /hamster/, gapTooth: /gap/, pollen: /yellow dust/, mittenGreenLeft: /one green mitten/,
   "hold:bookUpside": /upside down/, cast: /cast/, flourHands: /flour on both hands/, tall: /tall/, glitterPink: /pink glitter/,
-  ribbonShoe: /striped green ribbon/, goldDust: /gold dust/, wetShoes: /wet, dripping shoes/,
+  ribbonShoe: /striped green ribbon/, goldDust: /gold dust/, wetShoes: /wet, dripping shoes/, paintGreen: /green paint/,
 };
 
 describe("Clue Club levels", () => {
-  it("has fifteen levels, five per tier, in order with unique ids", () => {
-    expect(LEVELS).toHaveLength(15);
-    expect(LEVELS.map((l) => l.n)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
-    expect(new Set(LEVELS.map((l) => l.id)).size).toBe(15);
+  it("has twenty levels, five per tier, in order with unique ids", () => {
+    expect(LEVELS).toHaveLength(20);
+    expect(TIERS.map((t) => t.id)).toEqual(["rookie", "detective", "master", "mastermind"]);
+    expect(LEVELS.map((l) => l.n)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+    expect(new Set(LEVELS.map((l) => l.id)).size).toBe(20);
     for (const t of TIERS) expect(LEVELS.filter((l) => l.tier === t.id), t.id).toHaveLength(5);
     expect(LEVELS.slice(0, 5).every((l) => l.tier === "rookie")).toBe(true);
-    expect(LEVELS.slice(10).every((l) => l.tier === "master")).toBe(true);
+    expect(LEVELS.slice(10, 15).every((l) => l.tier === "master")).toBe(true);
+    expect(LEVELS.slice(15).every((l) => l.tier === "mastermind")).toBe(true);
   });
 
   for (const L of LEVELS) {
@@ -117,11 +121,100 @@ describe("Clue Club levels", () => {
 
   it("reads level links and ignores anything else", () => {
     expect(parseRoute("#clue-club/level-1")).toBe(1);
-    expect(parseRoute("#clue-club/level-15")).toBe(15);
-    expect(parseRoute("#clue-club/level-16")).toBeNull();
+    expect(parseRoute("#clue-club/level-20")).toBe(20);
+    expect(parseRoute("#clue-club/level-21")).toBeNull();
     expect(parseRoute("#clue-club/level-0")).toBeNull();
     expect(parseRoute("#clue-club")).toBeNull();
     expect(parseRoute("#clue-club/case-3")).toBeNull();
+  });
+});
+
+
+describe("Clue Club Mastermind logic", () => {
+  const logic = LEVELS.filter((l) => l.rule.truths !== undefined);
+
+  it("solves self-referring statements: X is lying is true exactly when X's statement is false", () => {
+    const L = LEVELS.find((l) => l.id === "vase")!;
+    // If Dion broke it: Hana (Felix did it) false, Felix (Cara did it) false, Cara (Felix is lying) true, Dion false.
+    expect(truthPatterns(L, "dion")).toEqual([[false, false, true, false]]);
+  });
+
+  for (const L of logic) {
+    it(`${L.title}: one consistent way to read the statements, and the rule picks out one culprit`, () => {
+      for (const s of L.suspects) {
+        expect(s.says, s.id).toBeTruthy();
+        expect(s.stmt, s.id).toBeTruthy();
+        expect(truthPatterns(L, s.id).length, s.id).toBe(1);
+      }
+      const fits = L.suspects.filter((s) => truthPatterns(L, s.id)[0].filter(Boolean).length === L.rule.truths).map((s) => s.id);
+      expect(fits).toContain(L.answer);
+      // When the statements alone leave more than one suspect, the picture must settle it.
+      if (fits.length > 1) expect(L.rule.all.length, L.id).toBeGreaterThan(0);
+      // The last two cases need both: the statements alone leave two suspects, the picture alone leaves two.
+      if (L.id === "wetprints" || L.id === "cup") {
+        expect(fits.length, L.id).toBeGreaterThan(1);
+        expect(L.suspects.filter((s) => L.rule.all.every((f) => suspectFeatures(s).includes(f))).length, L.id).toBeGreaterThan(1);
+      }
+    });
+  }
+
+  it("Mixed-up Stories: exactly one story fits the picture", () => {
+    const L = LEVELS.find((l) => l.id === "stories")!;
+    expect(L.suspects.filter(storyFits).map((s) => s.id)).toEqual([L.answer]);
+  });
+
+  it("every rule is written on screen for logic levels", () => {
+    for (const L of logic) expect(L.note, L.id).toMatch(L.rule.truths === 1 ? /ONE/ : /TWO/);
+  });
+});
+
+describe("Clue Club case files (the voiced films)", () => {
+  for (const L of LEVELS) {
+    it(`${L.title}: every line is spoken by the Chief or a suspect, and the camera points at something real`, () => {
+      const c = CASES[L.id];
+      expect(c, L.id).toBeDefined();
+      const ids = new Set(L.suspects.map((s) => s.id));
+      const b = buildScene(L);
+      expect(c.brief.length).toBeGreaterThanOrEqual(5);
+      for (const line of c.brief) {
+        expect(line.who === "chief" || ids.has(line.who), line.who).toBe(true);
+        if (line.cam.startsWith("prop.")) expect(b.props[line.cam.slice(5)], line.cam).toBeDefined();
+        else expect(line.cam === "room" || ids.has(line.cam), line.cam).toBe(true);
+        expect(line.text.trim().length).toBeGreaterThan(3);
+      }
+      // Every person in the line-up speaks (dogs are introduced by the Chief), on statement levels word for word.
+      for (const s of L.suspects) {
+        const said = c.brief.filter((l) => l.who === s.id);
+        if (s.pet) expect(said, s.id).toHaveLength(0);
+        else expect(said.length, s.id).toBe(1);
+        if (s.says) expect(said[0].text).toBe(s.says);
+      }
+      // It ends by asking the level's question (or its words).
+      const last = c.brief[c.brief.length - 1];
+      expect(last.who).toBe("chief");
+      expect(last.text).toContain(L.question.replace("?", "").split(" ").slice(-1)[0]);
+      expect(c.reply.who === "chief" || c.reply.who === L.answer).toBe(true);
+      expect(new Set([c.proof.right, ...c.proof.wrong]).size).toBe(3);
+    });
+  }
+
+  it("uses made-up names only", () => {
+    const text = JSON.stringify(CASES) + JSON.stringify(LEVELS);
+    expect(text).not.toMatch(/Aviana|Aviyan|Avianaa/);
+  });
+
+  it("every line has a recording, with its length noted for timing captions", () => {
+    const root = "little-learners/public/clue/";
+    const lengths = JSON.parse(readFileSync("little-learners/src/clue/voice-lengths.json", "utf8")) as Record<string, number>;
+    const paths = [...(Object.keys(COMMON) as (keyof typeof COMMON)[]).map(clip.common)];
+    for (const L of LEVELS) {
+      CASES[L.id].brief.forEach((_, i) => paths.push(clip.brief(L.id, i)));
+      paths.push(clip.reply(L.id), clip.hint(L.id), clip.explain(L.id), ...Object.keys(L.wrong).map((id) => clip.wrong(L.id, id)));
+    }
+    for (const p of paths) {
+      expect(existsSync(root + p), p).toBe(true);
+      expect(lengths[p], p).toBeGreaterThan(0.5);
+    }
   });
 });
 
@@ -180,6 +273,19 @@ describe("Clue Club progress", () => {
     expect(pr.solve("cookies", { misses: 0, shown: false })).toEqual({ stars: 3, first: false, best: 3 });
     expect(pr.totalStars).toBe(3);
     expect(pr.solvedCount).toBe(1);
+  });
+
+  it("the 🔎 proof seal: only after solving, only on the first try, and kept on reload", () => {
+    const store = memStore();
+    const pr = new ClueProgress(store);
+    expect(pr.prove("cookies", true)).toBe(false); // not solved yet
+    pr.solve("cookies", { misses: 0, shown: false });
+    expect(pr.prove("cookies", false)).toBe(false);
+    expect(pr.prove("cookies", true)).toBe(true);
+    expect(pr.prove("cookies", true)).toBe(false); // only once
+    expect(new ClueProgress(store).proved("cookies")).toBe(true);
+    expect(new ClueProgress(store).provedCount).toBe(1);
+    expect(parse(JSON.stringify({ v: 2, levels: { rain: { misses: 0, shown: false, proved: true } } })).levels.rain).toEqual({ misses: 0, shown: false });
   });
 
   it("keeps working when storage throws", () => {
