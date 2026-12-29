@@ -3,7 +3,7 @@
 import { CertificateShowcase } from "@/components/CertificateShowcase";
 import { useState } from "react";
 import Link from "next/link";
-import { MOOD_SUGGESTIONS, POWERS, REALMS, getPower, powersIn } from "@/content/powers";
+import { MOOD_SUGGESTIONS, POWERS, REALMS, formatSeconds, getPower, powersIn, videoOf } from "@/content/powers";
 import { listPowerProgress } from "@/lib/db";
 import { isChampion, nextUp, points, rankFor, reviewAvailable, tierOf } from "@/lib/powers";
 import { Quizzy } from "@/components/Brand";
@@ -11,8 +11,8 @@ import { Icon } from "@/components/Icon";
 import { BadgeRosette, TierStars } from "@/components/academy";
 import { ErrorNote, Loading, ProgressBar, useAsync } from "@/components/ui";
 
-const REALM_BG: Record<string, string> = { berry: "bg-berry-50", sky: "bg-sky-50", mint: "bg-mint-50", sun: "bg-sun-50", grape: "bg-grape-50", leaf: "bg-leaf-50" };
-const REALM_DOT: Record<string, string> = { berry: "bg-berry-500", sky: "bg-sky-500", mint: "bg-mint-500", sun: "bg-sun-500", grape: "bg-grape-500", leaf: "bg-leaf-500" };
+const REALM_BG: Record<string, string> = { berry: "bg-berry-50", sky: "bg-sky-50", coral: "bg-coral-50", mint: "bg-mint-50", sun: "bg-sun-50", grape: "bg-grape-50", leaf: "bg-leaf-50" };
+const REALM_DOT: Record<string, string> = { berry: "bg-berry-500", sky: "bg-sky-500", coral: "bg-coral-500", mint: "bg-mint-500", sun: "bg-sun-500", grape: "bg-grape-500", leaf: "bg-leaf-500" };
 
 export default function Academy() {
   const { data: progress, loading, error } = useAsync(listPowerProgress, []);
@@ -37,7 +37,7 @@ export default function Academy() {
           <div>
             <p className="font-display text-lg font-semibold tracking-wide text-sun-200">SUPERPOWER ACADEMY</p>
             <h1 className="mt-1 text-balance text-4xl font-bold leading-tight sm:text-5xl">Be Brave, Kind &amp; Strong</h1>
-            <p className="mt-2 max-w-xl text-lg">Play scenes, train with mini games, beat the boss and complete real-life missions to earn 18 badges for life&apos;s most important skills.</p>
+            <p className="mt-2 max-w-xl text-lg">Watch a short cartoon, ace the quick check and do a real-life mission. {POWERS.length} videos and badges for life&apos;s most important skills.</p>
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <div className="rounded-2xl border-2 border-ink bg-white px-4 py-2 text-ink">
                 <p className="text-xs font-extrabold uppercase text-ink-mute">My rank</p>
@@ -97,13 +97,22 @@ export default function Academy() {
         <Link href="/powers/certificate/" className="btn btn-ghost btn-sm">{isChampion(progress) ? "🏆 My Champion certificate" : "Champion certificate"}</Link>
       </section>
 
+      {/* Jump straight to a world: the page is long on phones. */}
+      <nav aria-label="Worlds" className="flex flex-wrap gap-2">
+        {REALMS.map((realm) => (
+          <a key={realm.id} href={`#realm-${realm.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink/15 bg-white px-3 text-sm font-extrabold hover:border-ink">
+            <span className={`grid h-6 w-6 place-items-center rounded-full text-white ${REALM_DOT[realm.color]}`}><Icon name={realm.icon} size={14} /></span>{realm.name}
+          </a>
+        ))}
+      </nav>
+
       {/* Realms */}
       {REALMS.map((realm) => (
         <section key={realm.id} aria-labelledby={`realm-${realm.id}`} className={`rounded-blob p-4 sm:p-5 ${REALM_BG[realm.color]}`}>
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <span className={`grid h-11 w-11 place-items-center rounded-2xl border-2 border-ink text-white ${REALM_DOT[realm.color]}`}><Icon name={realm.icon} /></span>
             <div className="flex-1">
-              <h2 id={`realm-${realm.id}`} className="text-2xl font-bold">{realm.name}</h2>
+              <h2 id={`realm-${realm.id}`} className="scroll-mt-24 text-2xl font-bold">{realm.name}</h2>
               <p className="text-sm font-bold text-ink-soft">{realm.tagline}</p>
             </div>
           </div>
@@ -114,17 +123,23 @@ export default function Academy() {
               const due = reviewAvailable(pr);
               return (
                 <li key={p.id}>
-                  <Link href={due ? `/powers/review/?id=${p.id}` : `/powers/play/?id=${p.id}`} className="card flex h-full items-center gap-3 p-3 hover:-translate-y-0.5 hover:bg-paper">
-                    <BadgeRosette name={p.badge} tier={tier} size={72} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-display text-lg font-semibold leading-tight">{p.title}</span>
-                      <span className="mt-0.5 block text-sm text-ink-soft">{p.blurb}</span>
-                      <span className="mt-1 flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                        <TierStars tier={tier} />
-                        <span className="text-ink-mute">~{p.minutes} min</span>
-                        {p.withGrownUp && <span className="rounded-full bg-mint-100 px-2 py-0.5 text-mint-700">With a grown-up</span>}
-                        {due && <span className="rounded-full bg-sun-500 px-2 py-0.5 text-ink">Review ready!</span>}
+                  <Link href={due ? `/powers/review/?id=${p.id}` : `/powers/play/?id=${p.id}`} className="card group flex h-full flex-col overflow-hidden hover:-translate-y-0.5">
+                    <span className="relative block aspect-video bg-ink">
+                      <img src={videoOf(p.id).poster} alt="" loading="lazy" width={640} height={360} className="h-full w-full object-cover" />
+                      <span aria-hidden="true" className="absolute inset-0 grid place-items-center"><span className="grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-white/95 text-grape-600 shadow-pop-sm transition group-hover:scale-110"><Icon name="play" size={26} /></span></span>
+                      <span className="absolute bottom-2 right-2 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-extrabold text-white">{formatSeconds(p.seconds)}</span>
+                    </span>
+                    <span className="flex flex-1 items-center gap-3 p-3">
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-display text-lg font-semibold leading-tight">{p.title}</span>
+                        <span className="mt-0.5 block text-sm text-ink-soft">{p.blurb}</span>
+                        <span className="mt-1 flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                          <TierStars tier={tier} />
+                          {p.withGrownUp && <span className="rounded-full bg-mint-100 px-2 py-0.5 text-mint-700">With a grown-up</span>}
+                          {due && <span className="rounded-full bg-sun-500 px-2 py-0.5 text-ink">Review ready!</span>}
+                        </span>
                       </span>
+                      <BadgeRosette name={p.badge} tier={tier} size={56} />
                     </span>
                   </Link>
                 </li>
@@ -138,9 +153,9 @@ export default function Academy() {
 
       <section className="card-flat p-5 text-ink-soft" aria-labelledby="gu-h">
         <h2 id="gu-h" className="mb-2 text-xl font-bold text-ink">For grown-ups</h2>
-        <p>Superpower Academy teaches social-emotional, safety, decision-making, leadership and money skills for elementary ages. Twelve powers adapt <em>Brave, Kind and Strong: A Life Skills Comic Book for Kids</em> by Dr. SK (Aviana Creation Kids Series), and six add money, self-control, self-talk and teamwork. Each power lists its research in the &ldquo;For grown-ups&rdquo; notes.</p>
-        <p className="mt-2"><strong>Badges:</strong> bronze = scene + training · silver = boss challenge (3 of 4 right first try) · gold = real-life mission (confirmed by you) + a Power-Up review on a later day. Spacing practice over days helps skills stick.</p>
-        <p className="mt-2">Body safety, stranger safety and after-scary-events powers are marked &ldquo;with a grown-up&rdquo;. They never ask children to type or save anything personal. If you are worried about a child&apos;s safety, call or text the Childhelp Hotline (U.S. and Canada) at 1-800-422-4453, or 911 in an emergency.</p>
+        <p>Superpower Academy teaches social-emotional, safety, decision-making, leadership and money skills for elementary ages. Each power is a one-minute cartoon with talking characters and captions. Twelve adapt <em>Brave, Kind and Strong: A Life Skills Comic Book for Kids</em> by Dr. SK (Aviana Creation Kids Series); the others cover healthy habits, road safety, saying sorry, money, self-control, self-talk and teamwork. Each power lists its research in the &ldquo;For grown-ups&rdquo; notes.</p>
+        <p className="mt-2"><strong>Badges:</strong> bronze = watch the video · silver = quick check (3 of 4 right first try) · gold = real-life mission (confirmed by you) + a Power-Up review on a later day. Spacing practice over days helps skills stick.</p>
+        <p className="mt-2">Body safety, stranger safety and after-scary-events powers are marked &ldquo;with a grown-up&rdquo;. Watch them together and pause to talk. They never ask children to type or save anything personal. If you are worried about a child&apos;s safety, call or text the Childhelp Hotline (U.S. and Canada) at 1-800-422-4453, or 911 in an emergency.</p>
       </section>
     </div>
   );

@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { castOf, getPower } from "@/content/powers";
+import { getPower } from "@/content/powers";
 import { getPowerProgress, putPowerProgress } from "@/lib/db";
 import { bossScore, reviewAvailable, tierOf } from "@/lib/powers";
 import { BadgeCelebration, ChoiceRunner } from "@/components/PowerChallenge";
@@ -20,14 +20,13 @@ function Review() {
   const [gold, setGold] = useState(false);
   if (!power) return <ErrorNote error={new Error("We couldn't find that power.")} />;
   if (loading) return <Loading />;
-  const { hero, mentor } = castOf(power);
 
   if (!result && !reviewAvailable(prog ?? undefined)) {
     return (
       <div className="mx-auto flex max-w-lg flex-col items-center gap-4 py-10 text-center">
         <BadgeRosette name={power.badge} tier={tierOf(prog ?? undefined)} size={110} />
         <h1 className="text-3xl font-bold">Power-Up review</h1>
-        <p className="text-lg text-ink-soft">{prog?.reviewPassedAt ? "You already passed this review — amazing memory!" : tierOf(prog ?? undefined) === "silver" ? "Your review opens tomorrow. Remembering on a new day is what makes a skill stick!" : "Win the Boss Challenge first, then come back on another day."}</p>
+        <p className="text-lg text-ink-soft">{prog?.reviewPassedAt ? "You already passed this review — amazing memory!" : tierOf(prog ?? undefined) === "silver" ? "Your review opens tomorrow. Remembering on a new day is what makes a skill stick!" : "Ace the Quick Check first, then come back on another day."}</p>
         <Link className="btn btn-primary" href={`/powers/play/?id=${power.id}`}>Open {power.title}</Link>
       </div>
     );
@@ -42,7 +41,7 @@ function Review() {
       </header>
       <section className="card p-4 sm:p-6">
         {!result ? (
-          <ChoiceRunner key={run} questions={power.check} hero={hero} mentor={mentor} label={(i, n) => `Review ${i + 1} of ${n}`} onFinish={async (ft) => {
+          <ChoiceRunner key={run} questions={power.check} label={(i, n) => `Review ${i + 1} of ${n}`} onFinish={async (ft) => {
             const r = bossScore(ft);
             setResult(r);
             if (r.passed && prog) {

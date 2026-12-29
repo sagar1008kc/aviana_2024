@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 
 /** Today's date, like the clock on the original games page. */
 export function TodayLine() {
@@ -19,7 +20,7 @@ export function RateGames() {
       <h2 id="rate-h" className="font-display text-xl font-semibold">Do you like our games?</h2>
       <div role="radiogroup" aria-label="Rate the games" className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
-          <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} star${n === 1 ? "" : "s"}`} onClick={() => setValue(n)}
+          <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} star${n === 1 ? "" : "s"}`} onClick={() => { setValue(n); track("games_rating", { stars: n }); }}
             className={`grid h-12 w-12 place-items-center rounded-full text-3xl transition-transform hover:scale-110 ${n <= value ? "" : "opacity-30 grayscale"}`}>
             <span aria-hidden="true">⭐</span>
           </button>

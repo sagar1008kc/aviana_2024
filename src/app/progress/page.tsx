@@ -17,7 +17,7 @@ import { formatDuration } from "@/lib/timer";
 import { downloadJson } from "@/lib/backup";
 import { Icon } from "@/components/Icon";
 import { MasteryChip } from "@/components/MasteryChip";
-import { EmptyState, ErrorNote, Loading, PageTitle, ProgressBar, SubjectIcon, useAsync } from "@/components/ui";
+import { EmptyState, ErrorNote, Loading, PageTitle, SubjectIcon, useAsync } from "@/components/ui";
 
 export default function ProgressPage() {
   const { data, loading, error } = useAsync(async () => {
@@ -33,10 +33,26 @@ export default function ProgressPage() {
   const banks = registeredBanks();
   const allMastery = banks.flatMap((b) => masteryOverview(b.subject, b.grade, evidence));
   const mastered = allMastery.filter((m) => m.status === "mastered").length;
+  /** Nothing done yet: show one welcome card instead of a row of empty sections. */
+  const fresh = submitted.length === 0 && evidence.length === 0 && gym.length === 0 && powers.length === 0 && diary.length === 0 && certs.length === 0;
 
   return (
     <div className="space-y-8">
       <PageTitle eyebrow="My Progress" title="Look how you're growing">Every answer helps you learn. Here&apos;s your journey so far.</PageTitle>
+
+      {fresh && (
+        <section aria-labelledby="start-h" className="card flex flex-col gap-3 bg-sun-50 p-5 sm:flex-row sm:items-center">
+          <span className="text-5xl" aria-hidden="true">🌱</span>
+          <div className="flex-1">
+            <h2 id="start-h" className="text-2xl font-bold">Your journey starts here!</h2>
+            <p className="text-ink-soft">Play anything below and your stars, skills, badges and certificates will grow on this page.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/quest/" className="btn btn-primary btn-sm">Find my level</Link>
+            <Link href="/powers/" className="btn btn-sun btn-sm">Play a Superpower</Link>
+          </div>
+        </section>
+      )}
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Summary">
         {[
@@ -52,36 +68,50 @@ export default function ProgressPage() {
         ))}
       </section>
 
-      {/* Levels */}
+      {/* Levels: one row per subject, one circle per level. */}
       <section aria-labelledby="levels-h">
-        <h2 id="levels-h" className="mb-3 text-2xl font-bold">Levels</h2>
-        <div className="space-y-3">
-          {banks.map(({ subject, grade }) => {
+        <h2 id="levels-h" className="mb-1 text-2xl font-bold">Levels</h2>
+        <p className="mb-3 text-sm text-ink-soft">Pass a level test with {Math.round(ASSESSMENT_RULES.passingThreshold * 100)}% or more to fill its circle and earn a certificate. Tap a level to start.</p>
+        <ul className="grid gap-3 lg:grid-cols-3">
+          {[...new Set(banks.map((b) => b.subject))].map((subject) => {
             const s = getSubject(subject)!;
-            const best = bestFormal(attempts, subject, grade);
-            const status = completionStatus(attempts, subject, grade);
-            const lvl = LEVELS[grade - 1];
+            const grades = banks.filter((b) => b.subject === subject).map((b) => b.grade).sort((x, y) => x - y);
+            const done = grades.filter((g) => completionStatus(attempts, subject, g) === "completed").length;
             return (
-              <div key={`${subject}-${grade}`} className="card-flat flex flex-wrap items-center gap-4 p-4">
-                <SubjectIcon subject={s} size={22} />
-                <div className="min-w-40 flex-1">
-                  <p className="font-display text-lg font-semibold">{s.shortName} · Level {lvl.level}</p>
-                  <p className="text-sm font-bold text-ink-soft">{status === "completed" ? "Completed 🏆" : status === "in-progress" ? "In progress" : "Not started"}{best ? ` · best ${Math.round(best.result!.percentage)}%` : ""}</p>
+              <li key={subject} className="card-flat p-4">
+                <div className="mb-3 flex items-center gap-2">
+                  <SubjectIcon subject={s} size={20} />
+                  <h3 className="flex-1 font-display text-lg font-semibold">{s.shortName}</h3>
+                  <span className="text-sm font-bold text-ink-soft">{done} of {grades.length} done</span>
                 </div>
-                <div className="w-full sm:w-48"><ProgressBar value={best?.result?.percentage ?? 0} label={`Best score for ${s.shortName} level ${lvl.level}`} color={status === "completed" ? "bg-mint-500" : "bg-grape-500"} /></div>
-                <Link href={`/quest/briefing/?subject=${subject}&grade=${grade}`} className="btn btn-ghost btn-sm">Open</Link>
-              </div>
+                <ol className="flex flex-wrap gap-2">
+                  {grades.map((grade) => {
+                    const best = bestFormal(attempts, subject, grade);
+                    const status = completionStatus(attempts, subject, grade);
+                    const lvl = LEVELS[grade - 1];
+                    const pct = best?.result ? Math.round(best.result.percentage) : null;
+                    const label = `${s.shortName} Level ${lvl.level}: ${status === "completed" ? "completed" : status === "in-progress" ? "in progress" : "not started"}${pct !== null ? `, best ${pct}%` : ""}`;
+                    return (
+                      <li key={grade}>
+                        <Link href={`/quest/briefing/?subject=${subject}&grade=${grade}`} aria-label={label} title={label}
+                          className={`grid h-14 w-14 place-items-center rounded-full border-2 font-display text-lg font-bold transition hover:-translate-y-0.5 ${status === "completed" ? "border-ink bg-mint-500 text-ink shadow-pop-sm" : status === "in-progress" ? "border-ink bg-sun-200 text-ink" : "border-dashed border-ink/30 bg-white text-ink-soft"}`}>
+                          {status === "completed" ? <Icon name="trophy" size={22} /> : <span>{lvl.level}{pct !== null && <span className="block text-[11px] leading-none">{pct}%</span>}</span>}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </section>
 
       {/* Skills */}
-      <section aria-labelledby="skills-h">
+      {evidence.length > 0 && <section aria-labelledby="skills-h">
         <h2 id="skills-h" className="mb-1 text-2xl font-bold">Skills</h2>
         <p className="mb-3 text-sm text-ink-soft">A skill is <strong>mastered</strong> after strong results on enough questions, across at least two sessions — so it&apos;s real, not luck.</p>
-        {evidence.length === 0 ? <EmptyState icon="star" title="No skills tracked yet">Try a challenge in <Link className="link" href="/quest/">Quizzy Quest</Link> to start tracking.</EmptyState> : (
-          <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid gap-2 sm:grid-cols-2">
             {allMastery.filter((m) => m.status !== "not-started").map((m) => (
               <li key={m.skill} className="card-flat flex items-start gap-3 p-3">
                 <div className="flex-1">
@@ -92,9 +122,8 @@ export default function ProgressPage() {
                 <MasteryChip status={m.status} />
               </li>
             ))}
-          </ul>
-        )}
-      </section>
+        </ul>
+      </section>}
 
       {/* Certificates */}
       <section id="certificates" aria-labelledby="certs-h" className="scroll-mt-24">
@@ -133,7 +162,7 @@ export default function ProgressPage() {
       </section>
 
       {/* Brain gym */}
-      <section aria-labelledby="gym-h">
+      {gym.length > 0 && <section aria-labelledby="gym-h">
         <h2 id="gym-h" className="mb-3 text-2xl font-bold">Brain Gym</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {GYM_ACTIVITIES.map((a) => {
@@ -147,13 +176,12 @@ export default function ProgressPage() {
             );
           })}
         </div>
-      </section>
+      </section>}
 
       {/* History */}
-      <section aria-labelledby="hist-h">
+      {submitted.length > 0 && <section aria-labelledby="hist-h">
         <h2 id="hist-h" className="mb-3 text-2xl font-bold">Learning history</h2>
-        {submitted.length === 0 ? <EmptyState icon="clock" title="Nothing here yet">Your finished challenges and practice sessions will appear here.</EmptyState> : (
-          <ol className="space-y-2">
+        <ol className="space-y-2">
             {submitted.slice(0, 30).map((a) => (
               <li key={a.id}>
                 <Link href={`/quest/results/?id=${a.id}`} className="card-flat flex flex-wrap items-center gap-3 p-3 hover:border-ink">
@@ -165,9 +193,8 @@ export default function ProgressPage() {
                 </Link>
               </li>
             ))}
-          </ol>
-        )}
-      </section>
+        </ol>
+      </section>}
     </div>
   );
 }
