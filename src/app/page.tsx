@@ -13,6 +13,7 @@ import { ErrorNote, Loading, SubjectIcon, useAsync } from "@/components/ui";
 import { GAMES } from "@/content/games";
 import { BOOKS } from "@/content/books";
 import { todaysPick } from "@/content/picks";
+import { CARTOONS, formatDuration } from "@/content/cartoons";
 
 const PLAN_LABELS: Record<string, { label: string; href: string }> = {
   math: { label: "Math", href: "/quest/?subject=math" },
@@ -179,10 +180,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Certificates to aim for. */}
+      {/* 4. Life skill cartoons. */}
+      <section aria-labelledby="watch-h">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="watch-h" className="text-2xl font-bold">Watch &amp; Learn</h2>
+            <p className="text-ink-soft">Short cartoons about everyday life skills, with a quick check after.</p>
+          </div>
+          <Link href="/watch/" className="btn btn-ghost btn-sm">All cartoons</Link>
+        </div>
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          {CARTOONS.slice(0, 3).map((c, i) => (
+            <li key={c.id} className={i === 2 ? "max-lg:hidden" : ""}>
+              <Link href={`/watch/?v=${c.id}`} className="card group block overflow-hidden">
+                <span className="relative block aspect-video bg-paper-deep">
+                  <img src={`/watch/${c.id}.jpg`} alt="" width={640} height={360} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-[1.03]" />
+                  <span className="absolute inset-0 grid place-items-center" aria-hidden="true"><span className="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-white/95 shadow-pop-sm sm:h-14 sm:w-14"><Icon name="play" size={22} /></span></span>
+                  <span className="absolute bottom-1.5 right-1.5 rounded-lg bg-ink/80 px-1.5 py-0.5 text-xs font-bold text-white">{formatDuration(c.duration)}</span>
+                </span>
+                <span className="block p-3 sm:p-4">
+                  <span className="block text-xs font-extrabold uppercase tracking-wide text-ink-mute">{c.emoji} {c.skill}</span>
+                  <span className="block font-display text-base font-bold leading-tight sm:text-xl">{c.title}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 5. Certificates to aim for. */}
       <CertificateShowcase compact />
 
-      {/* 5. Books by Aviana Creation. */}
+      {/* 6. Books by Aviana Creation. */}
       <section aria-labelledby="books-h" className="card bg-sun-50 p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -202,7 +231,7 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* 6. Everything else, small and tidy. */}
+      {/* 7. Everything else, small and tidy. */}
       <section aria-labelledby="more-h">
         <h2 id="more-h" className="mb-3 text-xl font-bold">More to explore</h2>
         <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">

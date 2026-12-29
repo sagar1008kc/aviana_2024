@@ -101,7 +101,7 @@ test("home: Little Learners first, then today, adventures, certificates, books",
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /Ready to play and learn/ })).toBeVisible();
   const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
-  expect(headings.slice(0, 6)).toEqual(["Little Learners", "Today", "Pick an adventure", "Certify today with Avianaa!", "Aviana Creation Books", "More to explore"]);
+  expect(headings.slice(0, 7)).toEqual(["Little Learners", "Today", "Pick an adventure", "Watch & Learn", "Certify today with Avianaa!", "Aviana Creation Books", "More to explore"]);
   // The big play button is in the first screen on every device.
   const play = page.getByRole("link", { name: /Let's play/ });
   await expect(play).toBeInViewport();
@@ -130,6 +130,7 @@ test("navigation reaches every main section", async ({ page }, info) => {
     ["Games", "Ready to play?", false],
     ["Books", "Books for kids and families", info.project.name === "mobile"],
     ["Tools", "Handy tools", true],
+    ["Watch & Learn", "Life skill cartoons", true],
     ["Brain Gym", "Warm up your brain", true],
     ["My Diary", "Daily life & learning journal", true],
     ["My Progress", "Look how you're growing", true],
