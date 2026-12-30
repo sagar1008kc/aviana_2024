@@ -1,7 +1,8 @@
 /**
  * The computer player for Avianaa Chess: alpha-beta search with captures searched to the end (quiescence),
  * piece values and piece-square tables. Three levels, so children aged 8–12 can grow into beating it:
- *  - easy ("Robo Rookie"): looks one move ahead and often picks a so-so move;
+ *  - easy ("Robo Rookie"): for beginners. Looks only at its own move (never at your reply), so it leaves pieces
+ *    loose, often misses your loose pieces, and plays a random sensible move about a third of the time;
  *  - medium ("Robo Knight"): looks two moves ahead, follows captures through, small slips;
  *  - hard ("Robo Master"): thinks deeper (up to 5 moves) within a time budget and plays its best.
  */
@@ -185,7 +186,7 @@ export interface Thought {
 }
 
 const SETTINGS: Record<Level, { depth: number; ms: number; qs: boolean; noise: number; blunder: number }> = {
-  easy: { depth: 1, ms: 400, qs: false, noise: 140, blunder: 0.22 },
+  easy: { depth: 1, ms: 300, qs: false, noise: 260, blunder: 0.35 },
   medium: { depth: 2, ms: 900, qs: true, noise: 35, blunder: 0.04 },
   hard: { depth: 5, ms: 1600, qs: true, noise: 0, blunder: 0 },
 };
@@ -237,7 +238,8 @@ export function think(position: Position, level: Level, seen: string[] = [], ran
   const best = scored[0];
   if (level === "hard") return { move: best.m, score: best.v, depth: reached };
   if (random() < cfg.blunder) {
-    const ok = scored.filter((s) => s.v > best.v - 350);
+    // Easy may skip a free piece; medium only picks among nearly-as-good moves. Neither misses a checkmate.
+    const ok = scored.filter((s) => s.v > best.v - (level === "easy" ? 600 : 350));
     const pick = ok[Math.floor(random() * ok.length)];
     return { move: pick.m, score: pick.v, depth: reached };
   }

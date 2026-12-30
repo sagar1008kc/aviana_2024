@@ -99,6 +99,22 @@
 .chess-sq.sel::after { background: rgba(131, 88, 240, 0.45); box-shadow: inset 0 0 0 3px rgba(79, 34, 184, 0.8); }
 .chess-sq.hint::after { background: rgba(46, 158, 91, 0.35); }
 .chess-sq.check { background: radial-gradient(circle, #ff4d4d 0%, #e53935 35%, rgba(229, 57, 53, 0.25) 70%), var(--dark); }
+/* Easy mode and explanations. */
+.chess-sq.danger::after, .chess-sq.attacker::after, .chess-sq.nope::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.chess-sq.danger::after { box-shadow: inset 0 0 0 4px #e53935; background: rgba(229, 57, 53, 0.16); }
+.chess-sq.attacker::after { box-shadow: inset 0 0 0 4px #e53935; background: repeating-linear-gradient(45deg, rgba(229, 57, 53, 0.28) 0 6px, transparent 6px 12px); }
+.chess-sq.nope::after { background: rgba(229, 57, 53, 0.45); }
+.chess-sq.danger.sel::after { background: rgba(131, 88, 240, 0.45); box-shadow: inset 0 0 0 4px #e53935; }
+.chess-sq.nope-0 .chess-pc, .chess-sq.nope-0::after { animation: chess-nope-a 0.45s; }
+.chess-sq.nope-1 .chess-pc, .chess-sq.nope-1::after { animation: chess-nope-b 0.45s; }
+@keyframes chess-nope-a { 0%, 100% { transform: none; } 25% { transform: translateX(-6%); } 75% { transform: translateX(6%); } }
+@keyframes chess-nope-b { 0%, 100% { transform: none; } 25% { transform: translateX(-6%); } 75% { transform: translateX(6%); } }
+.chess-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 8px 12px; list-style: none; border-radius: 14px; background: #fff; border: 2px solid #ece6ff; font-size: 14px; font-weight: 700; color: #4a4370; }
+.chess-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.chess-legend i { display: inline-block; flex: none; }
+.chess-legend .lg-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(29, 22, 64, 0.45); }
+.chess-legend .lg-dot.risky { background: #f08a00; }
+.chess-legend .lg-danger { width: 16px; height: 16px; border-radius: 3px; box-shadow: inset 0 0 0 3px #e53935; background: rgba(229, 57, 53, 0.16); }
 .chess-sq:focus-visible { outline: none; box-shadow: inset 0 0 0 4px #0b57d0; z-index: 3; --tw-ring-shadow: none; border-radius: 0; }
 
 .chess-rank, .chess-file {
@@ -129,6 +145,8 @@
 
 .chess-dot { position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(29, 22, 64, 0.32); z-index: 3; pointer-events: none; }
 .chess-ring { position: absolute; inset: 6%; border-radius: 50%; border: 5px solid rgba(29, 22, 64, 0.35); z-index: 3; pointer-events: none; }
+.chess-dot.risky { background: #f08a00; box-shadow: 0 0 0 2px #fff8; }
+.chess-ring.risky { border-color: #f08a00; }
 
 .chess-arrow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
 
@@ -166,6 +184,12 @@
 .chess-promo > div button:hover, .chess-promo > div button:focus-visible { background: #ffe38a; }
 .chess-promo .chess-piece { width: 100%; aspect-ratio: 1; height: auto; }
 .chess-link { color: #fff; background: none; border: 0; text-decoration: underline; min-height: 44px; padding: 0 12px; cursor: pointer; font-weight: 700; }
+
+/* The coach's words under the board on phones and tablets. */
+.chess-near { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 8px 12px; border-radius: 14px; background: #fff8ee; border: 2px solid #eedfc6; font-size: 15px; line-height: 1.35; color: #3b345f; }
+.chess-near > span { font-size: 22px; line-height: 1; flex: none; }
+.chess-near.is-why { background: #fff0ed; border-color: #f5b5b0; color: #7f1d1d; }
+@media (min-width: 1024px) { .chess-near { display: none; } }
 
 /* Side panel. */
 .chess-side { display: flex; flex-direction: column; gap: 12px; }
@@ -242,8 +266,14 @@
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .chess-side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
-  .chess-coach, .chess-moves, .chess-help { grid-column: 1 / -1; }
+  .chess-coach, .chess-legend, .chess-moves, .chess-help { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chess-pc.slide, .chess-dots i { animation: none; }
+  .chess-pc.slide, .chess-dots i, .chess-sq.nope .chess-pc, .chess-sq.nope::after { animation: none; }
+}
+
+/* Below that, the side panel's copy of the words stays for screen readers only (it is the live region). */
+@media (max-width: 1023px) {
+  .chess-coach .chess-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chess-coach { align-items: center; min-height: 0; }
 }
