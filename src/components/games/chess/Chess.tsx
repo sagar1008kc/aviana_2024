@@ -3,7 +3,8 @@
 /**
  * Avianaa Chess: play against Robo, a friendly computer, on a wooden board.
  * Tap or drag a piece (or use the arrow keys and Enter); legal moves show as dots, and a coach explains what happened.
- * Three levels for ages 8–12: Robo Rookie (easy), Robo Knight (medium) and Robo Master (hard).
+ * Three levels: Robo Rookie (easy, for beginners: Robo makes mistakes and the board marks safe and risky moves),
+ * Robo Knight (medium) and Robo Master (hard). If a move isn't allowed, the coach says why.
  */
 import "./chess.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -12,13 +13,14 @@ import {
   type Color, type Kind, type Move, type Piece, type Position, type Result,
 } from "@/lib/chess/engine";
 import { hint as hintSync, think, type Level } from "@/lib/chess/ai";
+import { checkers, explainMove, explainStuck, HOW, risky, threatened } from "@/lib/chess/explain";
 import { Confetti, useCelebrate } from "../kit";
 import { PieceSvg } from "./Pieces";
 import { track } from "@/lib/analytics";
 
 const STORE = "avianaa-chess-v1";
 const LEVELS: { id: Level; name: string; robo: string; about: string }[] = [
-  { id: "easy", name: "Easy", robo: "Robo Rookie", about: "Just learning. Great for practice." },
+  { id: "easy", name: "Easy", robo: "Robo Rookie", about: "For beginners: Robo makes mistakes, and the board shows safe moves, risky moves and pieces in danger." },
   { id: "medium", name: "Medium", robo: "Robo Knight", about: "Thinks a couple of moves ahead." },
   { id: "hard", name: "Hard", robo: "Robo Master", about: "Thinks deep. Can you beat it?" },
 ];
@@ -161,6 +163,7 @@ export default function Chess() {
   const legal = useMemo(() => (res.over ? [] : legalMoves(clone(pos))), [pos, res.over]);
   const yourTurn = pos.turn === you && !res.over;
   const robo = LEVELS.find((l) => l.id === level)!;
+  const easy = level === "easy";
 
   const [selected, setSelected] = useState<number | null>(null);
   const [focusSq, setFocusSq] = useState(you === "w" ? 52 : 12);
@@ -170,6 +173,10 @@ export default function Chess() {
   const [coach, setCoach] = useState(() => (moves.length ? "Welcome back! Your game is just as you left it." : startTip(you)));
   const [drag, setDrag] = useState<{ from: number; sx: number; sy: number; x: number; y: number; on: boolean } | null>(null);
   const [instant, setInstant] = useState(false);
+  /** A square that just refused a move: it flashes, while the coach explains why. */
+  const [nope, setNope] = useState<{ sq: number; n: number } | null>(null);
+  /** The piece that caused the last refusal (a guard, a pinning piece, a blocker), outlined until the next move. */
+  const [culprit, setCulprit] = useState<number | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const ask = useRobo();
   const token = useRef(0);
@@ -189,7 +196,10 @@ export default function Chess() {
     const el = boardRef.current?.closest<HTMLElement>(".chess-game");
     if (!el || window.scrollY > 0) return;
     const r = el.querySelector(".chess-main")!.getBoundingClientRect();
-    if (r.bottom <= window.innerHeight) return;
+    // Phones have a tab bar along the bottom: the board and the coach bubble under it should both clear it.
+    const tabs = document.querySelector<HTMLElement>('nav[aria-label="Main"].fixed');
+    const tabH = tabs && getComputedStyle(tabs).display !== "none" ? tabs.getBoundingClientRect().height : 0;
+    if (r.bottom <= window.innerHeight - tabH) return;
     const header = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: Math.max(0, r.top + window.scrollY - header - 12), behavior: reduce ? "auto" : "smooth" });
@@ -217,6 +227,7 @@ export default function Chess() {
     setInstant(fromDrag);
     setSelected(null);
     setHintMove(null);
+    setCulprit(null);
     setSaved((s) => ({ ...s, moves: [...s.moves, uci(m)] }));
     if (soundOn) sound(inCheck(after) ? "check" : m.captured ? "capture" : "move");
     setCoach(moveLine(before, after, m, by, you, robo.robo));
@@ -244,6 +255,15 @@ export default function Chess() {
   }, [pos, res.over, you, level]);
 
   const targets = useMemo(() => (selected === null ? [] : legal.filter((m) => m.from === selected)), [legal, selected]);
+  // Easy mode helpers: risky landing squares, your pieces in danger, and who is giving check.
+  const riskyTo = useMemo(() => new Set(easy ? targets.filter((m) => risky(pos, m)).map((m) => m.to) : []), [easy, targets, pos]);
+  const inDanger = useMemo(() => new Set(easy && yourTurn ? threatened(pos, you) : []), [easy, yourTurn, pos, you]);
+  const attackers = useMemo(() => new Set(!res.over && inCheck(pos) ? checkers(pos) : []), [pos, res.over]);
+  useEffect(() => {
+    if (!nope) return;
+    const t = setTimeout(() => setNope(null), 650);
+    return () => clearTimeout(t);
+  }, [nope]);
 
   const tryMove = (from: number, to: number, fromDrag = false) => {
     const options = legal.filter((m) => m.from === from && m.to === to);
@@ -257,20 +277,43 @@ export default function Chess() {
     return true;
   };
 
+  /** Says why a move isn't allowed and keeps the piece picked, so the child can try another square. */
+  const refuse = (from: number, to: number) => {
+    const why = explainMove(pos, from, to);
+    setCoach(why.text);
+    setCulprit(why.at ?? null);
+    setNope((n) => ({ sq: to, n: (n?.n ?? 0) + 1 }));
+    setSelected(from);
+  };
+
   const tapSquare = (sq: number) => {
     setFocusSq(sq);
     if (promo || !yourTurn) {
       if (!res.over && !yourTurn) setCoach(`${robo.robo} is thinking… wait for your turn.`);
       return;
     }
-    if (selected !== null && selected !== sq && tryMove(selected, sq)) return;
     const x = pos.board[sq];
+    if (selected !== null && selected !== sq) {
+      if (tryMove(selected, sq)) return;
+      if (!x || colorOf(x) !== you) return refuse(selected, sq);
+    }
     if (x && colorOf(x) === you) {
       if (selected === sq) return setSelected(null);
       setSelected(sq);
-      if (!legal.some((m) => m.from === sq)) setCoach(`That ${NAME[kindOf(x)]} can't move right now. Try another piece.`);
+      const mine = legal.filter((m) => m.from === sq);
+      setCulprit(null);
+      if (!mine.length) {
+        const why = explainStuck(pos, sq);
+        setCoach(why.text);
+        setCulprit(why.at ?? null);
+      } else if (easy) {
+        const k = kindOf(x);
+        const safe = mine.filter((m) => !risky(pos, m)).length;
+        setCoach(`${NAME[k][0].toUpperCase()}${NAME[k].slice(1)}: ${HOW[k]}${safe < mine.length ? ` Orange dots are risky: ${robo.robo} could take it there.` : ""}`);
+      }
       return;
     }
+    if (x) setCoach(`That's ${robo.robo}'s ${NAME[kindOf(x)]}. Tap one of your own ${you === "w" ? "white" : "black"} pieces first.`);
     setSelected(null);
   };
 
@@ -307,7 +350,11 @@ export default function Chess() {
     setDrag(null);
     const sq = sqAt(e.clientX, e.clientY);
     if (d?.on) {
-      if (sq >= 0 && sq !== d.from && tryMove(d.from, sq, true)) return;
+      if (sq >= 0 && sq !== d.from) {
+        if (tryMove(d.from, sq, true)) return;
+        const x = pos.board[sq];
+        if (!x || colorOf(x) !== you) return refuse(d.from, sq);
+      }
       setSelected(d.from);
       return;
     }
@@ -334,6 +381,7 @@ export default function Chess() {
     setSelected(null);
     setHintMove(null);
     setPromo(null);
+    setCulprit(null);
     counted.current = "";
     const side = patch.you ?? you;
     update({ ...patch, moves: [] });
@@ -353,6 +401,7 @@ export default function Chess() {
     counted.current = "";
     setSelected(null);
     setHintMove(null);
+    setCulprit(null);
     update({ moves: moves.slice(0, n) });
     setCoach("Move taken back. Try a different idea!");
   };
@@ -416,9 +465,9 @@ export default function Chess() {
                       type="button"
                       data-sq={sq}
                       tabIndex={sq === focusSq ? 0 : -1}
-                      aria-label={`${sqName(sq)}, ${x ? pieceName(x) : "empty"}${target ? (target.captured ? ", can capture" : ", can move here") : ""}`}
+                      aria-label={`${sqName(sq)}, ${x ? pieceName(x) : "empty"}${inDanger.has(sq) ? ", in danger" : ""}${attackers.has(sq) ? ", giving check" : culprit === sq ? ", the reason" : ""}${target ? (target.captured ? ", can capture" : ", can move here") + (riskyTo.has(sq) ? " (risky)" : "") : ""}`}
                       aria-pressed={selected === sq}
-                      className={`chess-sq ${dark ? "dark" : "light"} ${isLast ? "last" : ""} ${selected === sq ? "sel" : ""} ${checkSq === sq ? "check" : ""} ${hintMove && (hintMove.from === sq || hintMove.to === sq) ? "hint" : ""}`}
+                      className={`chess-sq ${dark ? "dark" : "light"} ${isLast ? "last" : ""} ${selected === sq ? "sel" : ""} ${checkSq === sq ? "check" : ""} ${hintMove && (hintMove.from === sq || hintMove.to === sq) ? "hint" : ""} ${inDanger.has(sq) ? "danger" : ""} ${attackers.has(sq) || culprit === sq ? "attacker" : ""} ${nope?.sq === sq ? `nope nope-${nope.n % 2}` : ""}`}
                       onClick={(e) => {
                         if (e.detail === 0) tapSquare(sq); // keyboard; pointer taps are handled on the board
                       }}
@@ -434,7 +483,7 @@ export default function Chess() {
                           <PieceSvg kind={kindOf(x)} white={colorOf(x) === "w"} />
                         </span>
                       )}
-                      {target && <span className={target.captured ? "chess-ring" : "chess-dot"} aria-hidden="true" />}
+                      {target && <span className={`${target.captured ? "chess-ring" : "chess-dot"}${riskyTo.has(sq) ? " risky" : ""}`} aria-hidden="true" />}
                     </button>
                   );
                 })}
@@ -473,6 +522,11 @@ export default function Chess() {
           </div>
         </div>
         <PlayerBar who="you" name="You" color={you} captured={lost[other(you)]} plus={diff} active={yourTurn} />
+        {/* Phones and tablets: the coach's words right under the board, where the child is looking (the side panel is further down). */}
+        <p className={`chess-near ${nope || culprit !== null ? "is-why" : ""}`} aria-hidden="true">
+          <span>{res.over ? (youWon ? "🏆" : res.winner ? "🤖" : "🤝") : thinking ? "🤔" : "🦉"}</span>
+          {coach}
+        </p>
       </div>
 
       <aside className="chess-side">
@@ -483,6 +537,13 @@ export default function Chess() {
             <p role="status" aria-live="polite" className="chess-say">{coach}</p>
           </div>
         </div>
+        {easy && !res.over && (
+          <ul className="chess-legend" aria-label="What the board marks mean">
+            <li><i className="lg-dot" aria-hidden="true" />Safe move</li>
+            <li><i className="lg-dot risky" aria-hidden="true" />Risky: Robo can take it</li>
+            <li><i className="lg-danger" aria-hidden="true" />Your piece in danger</li>
+          </ul>
+        )}
 
         <div className="chess-actions">
           <button type="button" className="btn btn-primary" onClick={() => newGame()}>{res.over ? "Play again" : "New game"}</button>
@@ -540,6 +601,8 @@ export default function Chess() {
           <summary>How to play</summary>
           <ul>
             <li>Tap a piece, then tap a dot to move it. You can also drag pieces, or use the arrow keys and Enter.</li>
+            <li>If a move isn't allowed, the owl tells you why (for example, a king can't take a piece that is protected).</li>
+            <li>New to chess? Play on <b>Easy</b>: Robo makes mistakes, and the board marks safe moves, risky moves and pieces in danger. Undo is always there.</li>
             <li>Win by <b>checkmate</b>: the king is attacked and has no escape.</li>
             <li>Piece points: pawn 1, knight 3, bishop 3, rook 5, queen 9.</li>
             <li>Tips: control the middle, bring out knights and bishops early, castle to keep your king safe, and check what Robo is attacking after every move.</li>

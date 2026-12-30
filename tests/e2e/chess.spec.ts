@@ -30,7 +30,7 @@ test("chess is featured on the games page and fills the page width", async ({ pa
 
 test("you move a pawn, Robo answers, and Undo takes it back", async ({ page }) => {
   await open(page);
-  await expect(page.getByText(/You play White, so you move first/)).toBeVisible();
+  await expect(page.getByRole("status")).toContainText(/You play White, so you move first/);
   await sq(page, "e2").click();
   await expect(sq(page, "e2")).toHaveAttribute("aria-pressed", "true");
   await expect(sq(page, "e4")).toHaveAccessibleName(/can move here/);
@@ -111,6 +111,9 @@ test("pieces can be dragged to their square", async ({ page }) => {
   await open(page);
   // The page brings the whole board into view by itself.
   await expect.poll(async () => { const b = (await page.locator(".chess-board").boundingBox())!; return b.y >= 0 && b.y + b.height <= page.viewportSize()!.height; }).toBe(true);
+  // Wait for that smooth scroll to finish before dragging.
+  let lastY = -1;
+  await expect.poll(async () => { const y = await page.evaluate(() => window.scrollY); const still = y === lastY; lastY = y; return still; }, { intervals: [250] }).toBe(true);
   const from = (await sq(page, "g1").boundingBox())!, to = (await sq(page, "f3").boundingBox())!;
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
   await page.mouse.down();
@@ -142,4 +145,31 @@ test("nothing floats over the board's corner squares", async ({ page }) => {
     const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("[data-sq]")?.getAttribute("aria-label") ?? "", [b.x + b.width / 2, b.y + b.height / 2]);
     expect(hit, name).toMatch(new RegExp(`^${name}, `));
   }
+});
+
+test("Easy mode explains why a move isn't allowed: a king can't take a protected pawn", async ({ page }) => {
+  // 1. e4 d5 2. Ke2 dxe4 3. Ke3 f5: the black pawn on e4 is protected by the pawn on f5.
+  await open(page, { moves: ["e2e4", "d7d5", "e1e2", "d5e4", "e2e3", "f7f5"], you: "w", level: "easy", sound: false });
+  await expect(page.locator(".chess-legend")).toContainText("Risky: Robo can take it");
+  await sq(page, "e3").click();
+  await expect(page.getByRole("status")).toContainText("A king steps one square in any direction");
+  await expect(sq(page, "e4")).not.toHaveAccessibleName(/can capture/);
+  await sq(page, "e4").click();
+  await expect(page.getByRole("status")).toContainText("Your king can't take that pawn: it's protected by the black pawn on f5");
+  // The king stays picked, so the child can try another square right away.
+  await expect(sq(page, "e3")).toHaveAttribute("aria-pressed", "true");
+  await expect(sq(page, "e4")).toHaveClass(/nope/);
+  // The guarding pawn is outlined, so the child can see why.
+  await expect(sq(page, "f5")).toHaveClass(/attacker/);
+  await expect(sq(page, "f5")).toHaveAccessibleName(/the reason/);
+  // Pieces that can't move say why, and wrong pawn moves are explained too.
+  await sq(page, "c1").click();
+  await expect(page.getByRole("status")).toContainText(/bishop is boxed in|bishop can't move like that|in the way/);
+  await sq(page, "a2").click();
+  await sq(page, "b3").click();
+  await expect(page.getByRole("status")).toContainText("A pawn only moves diagonally when it captures");
+  // Tapping one of Robo's pieces with nothing picked says whose it is.
+  await sq(page, "a2").click();
+  await sq(page, "h7").click();
+  await expect(page.getByRole("status")).toContainText("That's Robo Rookie's pawn. Tap one of your own white pieces first.");
 });

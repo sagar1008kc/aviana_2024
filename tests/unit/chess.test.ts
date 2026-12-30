@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fromFen, legalMoves, makeMove, perft, positionKey, result, san, sqFromName, START_FEN, toFen, uci, unmakeMove } from "@/lib/chess/engine";
 import { evaluate, hint, think, type Level } from "@/lib/chess/ai";
+import { checkers, risky, threatened, whyNot, whyStuck } from "@/lib/chess/explain";
 
 const play = (fen: string, id: string) => {
   const p = fromFen(fen);
@@ -117,5 +118,65 @@ describe("Robo, the computer player", () => {
     expect(uci(m)).toBe("h5f7");
     const start = hint(fromFen(START_FEN))!;
     expect(legalMoves(fromFen(START_FEN)).map(uci)).toContain(uci(start));
+  });
+});
+
+describe("chess coach explanations (why a move isn't allowed)", () => {
+  const q = sqFromName;
+  it("a king can't take a protected pawn, and says which piece protects it", () => {
+    const p = fromFen("4k3/8/2p5/3p4/4K3/8/8/8 w - - 0 1");
+    expect(legalMoves(p).some((m) => m.from === q("e4") && m.to === q("d5"))).toBe(false);
+    expect(whyNot(p, q("e4"), q("d5"))).toMatch(/can't take that pawn: it's protected by the black pawn on c6/);
+  });
+  it("a king can't step onto a watched square", () => {
+    const p = fromFen("4k3/8/8/8/8/8/3r4/4K3 w - - 0 1");
+    expect(whyNot(p, q("e1"), q("e2"))).toMatch(/king can't go to e2: the black rook on d2 is watching/);
+    expect(whyNot(p, q("e1"), q("d2"))).toMatch(/can move to d2/); // taking the rook is fine: it isn't protected
+  });
+  it("pinned pieces, check, blocked paths, pawn rules and castling are explained", () => {
+    let p = fromFen("4r1k1/8/8/8/8/8/4N3/4K3 w - - 0 1");
+    expect(whyStuck(p, q("e2"))).toMatch(/shielding your king from the black rook on e8/);
+    p = fromFen("4r1k1/8/8/8/8/8/P7/4K3 w - - 0 1");
+    expect(whyNot(p, q("a2"), q("a3"))).toMatch(/in check from the black rook on e8/);
+    expect(checkers(p)).toEqual([q("e8")]);
+    p = fromFen(START_FEN);
+    expect(whyNot(p, q("c1"), q("e3"))).toMatch(/white pawn on d2 is in the way/);
+    expect(whyNot(p, q("e2"), q("d3"))).toMatch(/diagonally when it captures/);
+    expect(whyNot(p, q("e2"), q("e1"))).toMatch(/Your own king/);
+    expect(whyNot(p, q("g1"), q("g3"))).toMatch(/knight jumps in an L/);
+    expect(whyNot(p, q("e1"), q("g1"))).toMatch(/square between your king and the rook must be empty/);
+    expect(whyStuck(p, q("a1"))).toMatch(/boxed in/);
+    p = fromFen("4kr2/8/8/8/8/8/8/R3K2R w KQ - 0 1");
+    expect(whyNot(p, q("e1"), q("g1"))).toMatch(/pass through f1, which the black rook on f8 is watching/);
+  });
+  it("Easy mode marks risky moves and pieces in danger", () => {
+    const move = (p: ReturnType<typeof fromFen>, id: string) => legalMoves(p).find((m) => uci(m) === id)!;
+    // The white knight on f3 can be taken for free by the black pawn on e4.
+    const p = fromFen("4k3/8/8/8/4p3/5N2/8/4K3 w - - 0 1");
+    expect(threatened(p, "w")).toEqual([q("f3")]);
+    expect(risky(p, move(p, "f3d2"))).toBe(false);
+    // Landing where a pawn takes it for free is risky…
+    const p2 = fromFen("4k3/8/3p4/8/8/5N2/8/4K3 w - - 0 1");
+    expect(risky(p2, move(p2, "f3e5"))).toBe(true);
+    expect(risky(p2, move(p2, "f3d4"))).toBe(false);
+    // …but not when the knight takes a queen there (it wins more than it risks).
+    const p3 = fromFen("4k3/8/3p4/4q3/8/5N2/8/4K3 w - - 0 1");
+    expect(risky(p3, move(p3, "f3e5"))).toBe(false);
+  });
+});
+
+describe("Robo Rookie (Easy) is gentle for beginners", () => {
+  const seeded = (seed: number) => {
+    let s = seed * 7919 + 104729;
+    return () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  };
+  it("often misses a free knight, while Medium nearly always takes it", () => {
+    // Black to move: the white knight on e5 is free for the d6 pawn.
+    const p = fromFen("4k3/8/3p4/4N3/8/8/8/4K3 b - - 0 1");
+    const takes = (level: Level) => Array.from({ length: 40 }, (_, i) => uci(think(p, level, [], seeded(i + 1))!.move) === "d6e5").filter(Boolean).length;
+    const easy = takes("easy");
+    expect(easy).toBeGreaterThan(5);
+    expect(easy).toBeLessThan(34);
+    expect(takes("medium")).toBeGreaterThanOrEqual(36);
   });
 });
